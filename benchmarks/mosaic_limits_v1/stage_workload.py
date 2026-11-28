@@ -6,13 +6,16 @@ CPU losses. Loads use the calibrated single-core costs of this host.
 import gzip
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
 
-from make_manifest import PRODUCTS  # mosaic_v1: fields x bands x sizes
-
 ROOT = Path(__file__).resolve().parent
+if str(ROOT.parent / 'mosaic_v1') not in sys.path:
+    sys.path.insert(0, str(ROOT.parent / 'mosaic_v1'))
+from make_manifest import PRODUCTS  # noqa: E402  (mosaic_v1: fields x bands x sizes)
+
 C = json.loads((ROOT / 'challenge.json').read_text())
 W = C['workload']
 FAMILIES = list(W['families'])

@@ -1,0 +1,32 @@
+{
+ "unit_per_tile": 522,
+ "mean_stage_cost_seconds": 0.5043089528888703,
+ "passes": 3,
+ "cpu_affinity": [
+  0
+ ],
+ "mean_cost_by_size_seconds": {
+  "256": {
+   "projection": 0.36726972983348105,
+   "background": 0.29759419349994687,
+   "delivery": 0.11145949133327804
+  },
+  "640": {
+   "projection": 0.4336093337915751,
+   "background": 0.3447842721666727,
+   "delivery": 0.394644782499995
+  },
+  "1280": {
+   "projection": 0.6289451762916087,
+   "background": 0.5109365250416621,
+   "delivery": 1.449537071541613
+  }
+ },
+ "host": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "kernel": "6.18.44-fc-v880",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "gzip": "gzip 1.12"
+ }
+}
