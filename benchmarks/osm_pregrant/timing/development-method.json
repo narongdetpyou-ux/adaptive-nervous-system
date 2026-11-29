@@ -1,0 +1,13 @@
+{
+  "development_runner_sha256": "7a3bcde5a04372394df1b3eb42941298001bda51f73f3aeb0f9fdebc4b55f966",
+  "same_as_frozen_functions": {
+    "stock_size": "174db77f6addecc6a06bb093d07c1a50c209252db080a2ddc5d2e1c56b13693e",
+    "input_inventory": "d4b4835b66393f1b58e7694b4f3414dc07fdb66ce5098049ae3ace11f1dddda2",
+    "load_oracle": "f0222bca82fed7d5ccaed1bb66d884354e1a5ec5a98d93a3811ed087722fc1da",
+    "choose": "8c02dd5a10156c540f71a978c914cbae76d67a0be559202b9273b7b28aa516d9",
+    "time_run": "5da598ee6e29c7c33f98bf6379c3ee7067b8ef58af18198dfd588c5528afbffd",
+    "check_tables": "314cc9038869acd834aa2f7bc7d216e1d16ad24ba20d220ca1a7c9b0135d50df",
+    "setup_month": "58ca39cf0a33aba27de1d0e0af0ba9c73fb1155b8248180627d0028500de7e55",
+    "dev_size_runs": "ffcfe5e61605d572b3719be6c58d4de75390c2383b2b7d86e69aac86487100c4"
+  }
+}

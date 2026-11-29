@@ -1,0 +1,5 @@
+{
+  "base": "ans_osm_g1_ref",
+  "freeze_sha256": "09ec60c7783700060974880852a670659f8fff6a0d5945bc66189e99b3ce3396",
+  "prefix": "ans_osm_g2_oct"
+}

@@ -1,0 +1,58 @@
+{
+  "planet_osm_line": {
+    "actual": {
+      "rows": 3064347,
+      "sha256": "70f671e454f404c56e54c6335116b2f5ca6c258efa9f7119b9b0318ef1a074c9"
+    },
+    "different_ids": 0,
+    "examples": [],
+    "extra": 0,
+    "missing": 0,
+    "reference": {
+      "rows": 3064347,
+      "sha256": "70f671e454f404c56e54c6335116b2f5ca6c258efa9f7119b9b0318ef1a074c9"
+    }
+  },
+  "planet_osm_point": {
+    "actual": {
+      "rows": 497436,
+      "sha256": "2170eac1647e5635240e1b5d5f0c975d855ebefae36881d9d5ae410cfc301114"
+    },
+    "different_ids": 0,
+    "examples": [],
+    "extra": 0,
+    "missing": 0,
+    "reference": {
+      "rows": 497436,
+      "sha256": "2170eac1647e5635240e1b5d5f0c975d855ebefae36881d9d5ae410cfc301114"
+    }
+  },
+  "planet_osm_polygon": {
+    "actual": {
+      "rows": 2213773,
+      "sha256": "e0388660dc8b022305d7e64c61b70e27f258ecb501047451cd56ef54da530787"
+    },
+    "different_ids": 0,
+    "examples": [],
+    "extra": 0,
+    "missing": 0,
+    "reference": {
+      "rows": 2213773,
+      "sha256": "e0388660dc8b022305d7e64c61b70e27f258ecb501047451cd56ef54da530787"
+    }
+  },
+  "planet_osm_roads": {
+    "actual": {
+      "rows": 123672,
+      "sha256": "1b9d3511bf06b6c1f57719ad9b2b11cbeb044cb5a0c13d749df43900fbe1e6b7"
+    },
+    "different_ids": 0,
+    "examples": [],
+    "extra": 0,
+    "missing": 0,
+    "reference": {
+      "rows": 123672,
+      "sha256": "1b9d3511bf06b6c1f57719ad9b2b11cbeb044cb5a0c13d749df43900fbe1e6b7"
+    }
+  }
+}

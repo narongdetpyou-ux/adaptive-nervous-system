@@ -1,0 +1,18 @@
+{
+  "planet_osm_point": {
+    "rows": 491770,
+    "sha256": "22fabc05dba0988bb7c3348efc45d2f46a61a5768ea76986bac42d89a9cac5f3"
+  },
+  "planet_osm_line": {
+    "rows": 3057891,
+    "sha256": "fc0c62574af71c65e4c92d01d05be8851205b3dda29985585e0649c9a0decd21"
+  },
+  "planet_osm_polygon": {
+    "rows": 2163827,
+    "sha256": "408a7fb506421523e62632914dc0b6beb266cddc7fbb6812e93a04707b09d859"
+  },
+  "planet_osm_roads": {
+    "rows": 122898,
+    "sha256": "e341ae1922c95590e537201cc57c2ae8fb246ab1105d24a0d0446247f0a5a570"
+  }
+}

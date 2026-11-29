@@ -1,0 +1,7 @@
+{
+  "freeze_commit": "edd4139ee2b0da79ee14a3b9fea114140c60d6d8",
+  "freeze_commit_date": "2026-11-30T01:00:20+07:00",
+  "freeze_sha256": "09ec60c7783700060974880852a670659f8fff6a0d5945bc66189e99b3ce3396",
+  "acquisition_started_utc": "2026-11-29T18:00:37+00:00",
+  "acquisition_check": "Verified 64 October downloads against the frozen manifest"
+}

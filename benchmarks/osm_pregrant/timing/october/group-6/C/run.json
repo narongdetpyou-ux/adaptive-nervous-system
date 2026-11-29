@@ -1,0 +1,41 @@
+{
+  "arm": "C",
+  "config": {
+    "seconds_per_byte": 6.690102981074765e-06,
+    "startup_s": 4.559510581053182,
+    "target_gap_s": 17.68514155
+  },
+  "first": 4908,
+  "initial": {
+    "samples": {
+      "planet_osm_line": {
+        "rows": 12,
+        "sha256": "2abf3c50d8303fc723229f2bb7bb94149b48a87405b7386bd921f967dceef2df",
+        "witness_ids": 1
+      },
+      "planet_osm_point": {
+        "rows": 2,
+        "sha256": "3f35876d2faa00b0a1370e71466209e652dff040eaf73254cba17c46ae2d49c1",
+        "tie_node": [],
+        "witness_ids": 2
+      },
+      "planet_osm_polygon": {
+        "rows": 2,
+        "sha256": "24d12f65f22bd322bf268b80c9bddd4bf4ab0204b8522a26f979a3700e2a5551",
+        "witness_ids": 2
+      },
+      "planet_osm_roads": {
+        "rows": 2,
+        "sha256": "2a6db0a5248334572ed4029199c205a1d877dccd826a3a24031579d58e4bef48",
+        "witness_ids": 2
+      }
+    },
+    "state": [
+      4908,
+      "2026-10-01T20:22:06Z",
+      "96700c73e5f3fbae68dd45602a5a29eab03c75ee0d86cc09bd93bf0c9b71f23b"
+    ]
+  },
+  "last": 4939,
+  "policy": "C"
+}

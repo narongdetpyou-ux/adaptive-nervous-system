@@ -1,0 +1,35 @@
+{
+  "archive_sha256": "653f17c598026095d8e2c16598fd727b5a214534bd7126b52213f005006b94b6",
+  "database_collation": "C",
+  "diff_bytes": 6441550,
+  "diffs": 30,
+  "manifest_sha256": "f529396747abb3125eaed115f13525c79178641358d64206debf13d31b553095",
+  "osm2pgsql": "osm2pgsql version 2.1.1",
+  "osmium": "osmium version 1.18.0",
+  "postgis": "3.5.2",
+  "postgresql": "17.12 (Debian 17.12-0+deb13u1)",
+  "psycopg": "3.3.9",
+  "python": "3.12.14",
+  "snapshots": {
+    "4878": {
+      "bytes": 326905982,
+      "file": "thailand-260901.osm.pbf",
+      "md5": "ca050c953a0e916e21267e6b8bc4cb6d",
+      "sequence": 4878,
+      "sha256": "e09812904250c8fc5bed7b444546338766317865e741733229fc714d32ab272f",
+      "timestamp": "2026-09-01T20:20:50Z",
+      "url": "https://download.geofabrik.de/asia/thailand/thailand-260901.osm.pbf"
+    },
+    "4908": {
+      "bytes": 328013944,
+      "file": "thailand-261001.osm.pbf",
+      "md5": "14fcd021dce2d0b27b72628c64b06d80",
+      "sequence": 4908,
+      "sha256": "e7849f6bef08def976f9b2e2e3f18a44ccde5e7d846be53353db6a516465101b",
+      "timestamp": "2026-10-01T20:22:06Z",
+      "url": "https://download.geofabrik.de/asia/thailand/thailand-261001.osm.pbf"
+    }
+  },
+  "states": 31,
+  "style_sha256": "537c28ad9950ce857b0444e107860d1e1c033f70197994a3e32526c6dc062979"
+}
