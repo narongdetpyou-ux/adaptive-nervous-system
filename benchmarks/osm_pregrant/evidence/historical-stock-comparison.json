@@ -1,0 +1,267 @@
+{
+  "planet_osm_point": {
+    "actual": {
+      "rows": 491795,
+      "sha256": "6aefc58fa4459d6873d6ca4a8066ae1115b29291ec565f0c5339ba5392ca1a0e"
+    },
+    "reference": {
+      "rows": 491770,
+      "sha256": "22fabc05dba0988bb7c3348efc45d2f46a61a5768ea76986bac42d89a9cac5f3"
+    },
+    "extra": 25,
+    "missing": 0,
+    "different_ids": 25,
+    "examples": [
+      {
+        "osm_id": 2598501705,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 4987437782,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 5260288372,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 7856667458,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 12814012673,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 12814036111,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 14005539982,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 14142968346,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 14144851661,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 14144851662,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 14144851663,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 14155595630,
+        "extra": 1,
+        "missing": 0
+      }
+    ]
+  },
+  "planet_osm_line": {
+    "actual": {
+      "rows": 3057924,
+      "sha256": "d13fdbacb11a9ca2dbde29047704291037f82de717aea4b63569d13ac9a46be2"
+    },
+    "reference": {
+      "rows": 3057891,
+      "sha256": "fc0c62574af71c65e4c92d01d05be8851205b3dda29985585e0649c9a0decd21"
+    },
+    "extra": 33,
+    "missing": 0,
+    "different_ids": 33,
+    "examples": [
+      {
+        "osm_id": 246393902,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 342671729,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 537486886,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 600159217,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 630166863,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 758874645,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 765646323,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 790521012,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 793519967,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 935221732,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 1034095431,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 1034095434,
+        "extra": 1,
+        "missing": 0
+      }
+    ]
+  },
+  "planet_osm_polygon": {
+    "actual": {
+      "rows": 2163844,
+      "sha256": "87634d1a6e824bde65cbb3a6854a48769523acb45d3b30e5a2ea615e19d60b79"
+    },
+    "reference": {
+      "rows": 2163827,
+      "sha256": "408a7fb506421523e62632914dc0b6beb266cddc7fbb6812e93a04707b09d859"
+    },
+    "extra": 17,
+    "missing": 0,
+    "different_ids": 17,
+    "examples": [
+      {
+        "osm_id": 1460280644,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 1554502319,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 1554821216,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 1554821217,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 1554821218,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 1554821220,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 1554821221,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 1554821222,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 1556538982,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 1556701760,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 1557303197,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 1558743751,
+        "extra": 1,
+        "missing": 0
+      }
+    ]
+  },
+  "planet_osm_roads": {
+    "actual": {
+      "rows": 122903,
+      "sha256": "d5a14041347bf7083b0867d90f093367e58141453365cc2e8e4c251e45e59250"
+    },
+    "reference": {
+      "rows": 122898,
+      "sha256": "e341ae1922c95590e537201cc57c2ae8fb246ab1105d24a0d0446247f0a5a570"
+    },
+    "extra": 5,
+    "missing": 0,
+    "different_ids": 5,
+    "examples": [
+      {
+        "osm_id": 246393902,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 793519967,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 1090966436,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 1090966437,
+        "extra": 1,
+        "missing": 0
+      },
+      {
+        "osm_id": 1554386912,
+        "extra": 1,
+        "missing": 0
+      }
+    ]
+  }
+}

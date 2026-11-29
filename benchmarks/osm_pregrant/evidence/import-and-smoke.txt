@@ -1,0 +1,16 @@
+postgres (PostgreSQL) 17.12 (Debian 17.12-0+deb13u1)
+osm2pgsql version 2.1.1
+osmium version 1.18.0
+Separate reader saw expected row before and after the synthetic update.
+
+Post-creation properties of the two independent PBF imports:
+ans_osm_g1_base
+replication_sequence_number|4878
+replication_timestamp|2026-09-01T20:20:50Z
+style|/usr/share/osm2pgsql/default.style
+version|2.1.1
+ans_osm_g1_ref
+replication_sequence_number|4908
+replication_timestamp|2026-10-01T20:22:06Z
+style|/usr/share/osm2pgsql/default.style
+version|2.1.1
