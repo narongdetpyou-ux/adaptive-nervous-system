@@ -1,0 +1,99 @@
+{
+ "scoring_branches": {
+  "v5_full": {
+   "ticks": 5518,
+   "moves": 612,
+   "share": {
+    "locked": 0.7326930047118522,
+    "v5_selected": 0.11090974990938746,
+    "v5_hold": 0.08028271112722,
+    "warmup": 0.07611453425154041
+   }
+  },
+  "v6_full": {
+   "ticks": 5677,
+   "moves": 59,
+   "share": {
+    "v6_restrained_hold": 0.8381187246785274,
+    "warmup": 0.07398273736128237,
+    "locked": 0.07222124361458516,
+    "v5_selected": 0.006693676237449357,
+    "v5_hold": 0.005284481240091597,
+    "v6_restrained_neutral": 0.0036991368680641184
+   }
+  }
+ },
+ "restraint_reasons_first_seed": {
+  "scoring/steady/101": {
+   "ticks": 66,
+   "first_restrained_tick": 7,
+   "reasons": {
+    "fast_switching+reversal": 59,
+    "none": 7
+   }
+  },
+  "scoring/size_shift/101": {
+   "ticks": 72,
+   "first_restrained_tick": 7,
+   "reasons": {
+    "fast_switching+reversal": 65,
+    "none": 7
+   }
+  },
+  "scoring/fast_shift/101": {
+   "ticks": 66,
+   "first_restrained_tick": 5,
+   "reasons": {
+    "fast_switching+reversal": 61,
+    "none": 5
+   }
+  },
+  "scoring/overload/101": {
+   "ticks": 65,
+   "first_restrained_tick": 6,
+   "reasons": {
+    "fast_switching+reversal": 51,
+    "reversal": 8,
+    "none": 6
+   }
+  },
+  "scoring/stage_fault/101": {
+   "ticks": 70,
+   "first_restrained_tick": 6,
+   "reasons": {
+    "fast_switching+reversal": 49,
+    "none": 15,
+    "reversal": 5,
+    "fast_switching": 1
+   }
+  },
+  "scoring/pulsed_fault/101": {
+   "ticks": 67,
+   "first_restrained_tick": 5,
+   "reasons": {
+    "fast_switching+reversal": 61,
+    "none": 5,
+    "reversal": 1
+   }
+  },
+  "scoring/underload/101": {
+   "ticks": 65,
+   "first_restrained_tick": 6,
+   "reasons": {
+    "fast_switching+reversal": 46,
+    "reversal": 13,
+    "none": 6
+   }
+  }
+ },
+ "restraint_reasons_first_seed_pooled": {
+  "ticks": 471,
+  "restrained_ticks": 420,
+  "reasons": {
+   "fast_switching+reversal": 392,
+   "none": 51,
+   "reversal": 27,
+   "fast_switching": 1
+  }
+ }
+}

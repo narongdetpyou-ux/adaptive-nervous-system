@@ -1,0 +1,53 @@
+{
+ "files": {
+  "challenge.json": "e8145e23defbe0b1ed4f08e78896ad4b02381cf6f6c44a8f5615b2e8896ae9f8",
+  "stage_engine.py": "7a0a200f941bebb1df9d7eae67237754f8d22a9a2cbd44c7426e07e5e391683c",
+  "stage_science.py": "3202cc3bb9705accc78b1dbf68482bb587bc74847149c32b7aaa9aea116b3e0e",
+  "stage_live.py": "3b2404ee9b1ee174c2eefe04094077022191c322bdb37e56f662a630be131e11",
+  "stage_measure.py": "8bea647b427b6c8956da67e04a3ab0d2f9842ec99ebe3e4dcf98889deee5ceff",
+  "stage_workload.py": "27c0a2a323e1f6dca9875227869b00fed1b734f652f0c9d2ba9d52dc1cba4be8",
+  "stage_profile.py": "bc4e2513c75340c37ee21659e9bacbd1c9998d4a934bcc486a40ba9e1f6b29d2",
+  "profile.json": "374d1b7621a37ec25a70e8dbe94cfbe950166b14ce31d1eb913191edae3acd46",
+  "calibration.json": "d585f82431083d04906c57972dcbb593132bfb51f15eb84bdf53c5caad727671",
+  "workloads.json.gz": "1d5ecbb7216805033997a5f935e70d4bff57fb31d83cc1ca74c964b0bf5b3d74",
+  "results/selection.json": "0e749c1071289ec02d1de1a9bd10181d610b163fe1963e7d5c87adfed57ef34d",
+  "../mosaic_v1/science.py": "65909143060c5692f6a173c5b788bfb65e96012944bd814a1035ff8e885ba10a",
+  "../mosaic_v1/make_manifest.py": "f09ad76cce3bbe9fc004fb5a415757610d14511f8401b8a5c00ce754290314c7",
+  "../mosaic_v1/challenge.json": "d6bf167186a8c73d88f8e460d47a66acd4ba91485e2f86cbdf3b76fb7b84f10d",
+  "../mosaic_v1/catalog.json": "ed6dd7e6117917411bb90cdb408c775e22a21dcb6c25e907ff9f0de8ae38df89",
+  "../mosaic_v1/profile.json": "0b14aeee08d9327bbb5d65cc9b1c469b9ecafc2f3c1f88a1a2ae942cf8760e99"
+ },
+ "tools": {
+  "mProjExec": "5262f08c1cc795853d20e7d255e1976b1c1d3e2b379be46949a5cb6e15c33638",
+  "mImgtbl": "280f167d78d6d75e42bb4b8d66546d82f82df3ae099850fd12b8d6912d21f35a",
+  "mOverlaps": "b49d6e06ceccfe359f95dd0d7106f305456735b0a13798155b3ac2d45da0b26d",
+  "mDiffExec": "634463978a4ee0f5c86e90ad81d7b4a2e766cc530d569cebb4b5a15e2b92b4ba",
+  "mFitExec": "c658b0ff029d516add95a85ca29aa9d8439f2d64a30ba69d39e544284c216bda",
+  "mBgModel": "64a369d43b6ee976c31e0d0b6f81d2e67b9aba33c1d965dad6f09f9c139d5262",
+  "mBgExec": "3fbd0f9dba149e8792cb5ce5b389920f05d9038d2860c33bc5b81aba504a7625",
+  "mAdd": "cce6592d732a607258247cf4b97b885dfd06bf5857c2471952e403cd551f186f",
+  "mViewer": "bafac1f1586c6f071149be987e06172fd223cc8f669b9eec5e2a86b24cc724f9",
+  "gzip": "afea077ce127d4fa9ad410d3066ba2b54dea19c0b44f04adf56c72d5f7b7a9bb"
+ },
+ "simulation_freezes": {
+  "freeze_v4.py": {
+   "returncode": 0,
+   "tail": [
+    "}"
+   ]
+  },
+  "v5_freeze.py": {
+   "returncode": 0,
+   "tail": [
+    "}"
+   ]
+  },
+  "v6_freeze.py": {
+   "returncode": 0,
+   "tail": [
+    "}"
+   ]
+  }
+ },
+ "git_head": "45eda641759023e97acf5d352d775beb51ee2f44"
+}

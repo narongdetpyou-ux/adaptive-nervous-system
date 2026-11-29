@@ -1,0 +1,120 @@
+{
+  "version": "mosaic-stage-limits-v1",
+  "status": "predeclared before any workload manifest, calibration profile, development replay or controller run on this benchmark existed",
+  "parent_main_commit": "e292e868b973eeeca5348a87d63fce896a93a100",
+  "problem": "In Mosaic Queue v1 every CPU slot could run any stage, so the stage split only reordered work: holding the split fixed changed mean latency from 16.037416 s to 16.037483 s. ANS studies systems where each stage owns its resources and the split decides which stage becomes the bottleneck. Without such a real workload the project cannot say whether ANS moves help outside its simulation.",
+  "goal": "Build a fixed real-image benchmark in which each pipeline stage runs under its own CPU limit, so the split of four CPUs between stages changes request latency, and test the frozen V6 Full controller on it against fixed splits.",
+  "candidate": "v6_full exactly as frozen in simulation/v6_freeze_record.json at commit 15b4d45ab4a758d2c1b678e4a7ca2e894a30aea2, default V6Config, built by v6_simulation.make_controller('v6_full', REGIME_CONFIGS['legacy_instant']). No parameter is tuned on this benchmark.",
+  "scope": "A result certifies this workload on this host only. The ANS simulation promotion gates stay separate and unchanged. No production claim.",
+
+  "science": {
+    "inputs": "The 132 pinned 2MASS All-Sky Atlas frames of benchmarks/mosaic_v1/catalog.json (NASA/IPAC IRSA), verified by SHA-256; the 72 products of Mosaic Queue v1 (8 fields x 3 bands x 256/640/1280 pixels, 0.20 deg).",
+    "stages": {
+      "0_projection": "mProjExec of one frame (mosaic_v1/science.project)",
+      "1_background": "mImgtbl, mOverlaps, mDiffExec, mFitExec, mBgModel, mBgExec (mosaic_v1/science.background)",
+      "2_delivery": "mAdd coadd (mosaic_v1/science.finish), then mViewer -ct 1 -gray final/m.fits -1s max gaussian-log -out final/preview.png, then gzip -n -6 -k final/m.fits"
+    },
+    "why_delivery_is_heavier_than_v1": "A download product is a compressed FITS plus a PNG preview. Measured on this host before this declaration, single core: delivery costs 0.11 s for 256-pixel tiles and 1.39 s for 1280-pixel tiles, while projection costs 0.36 s and 0.62 s. The size mix therefore moves the bottleneck between projection and delivery without any injected fault.",
+    "integrity": "Every delivered tile must reproduce four reference SHA-256 values: m.fits and m_area.fits (equal to the Mosaic Queue v1 references) and preview.png and m.fits.gz (calibration references)."
+  },
+
+  "physics": {
+    "cpus": "logical CPUs 0-3 for all stage work; nothing else is scheduled there during live runs",
+    "stage_limits": "cgroup v1 CFS bandwidth per stage under /sys/fs/cgroup/cpu: cpu.cfs_period_us = 100000 and cpu.cfs_quota_us = round(100000 * limit_s). Every Montage, mViewer or gzip process joins its stage group before exec.",
+    "staff_to_cpu": "Controllers allocate 207 staff units; limit_s = staff_s * 4 / 207 CPUs. Minimum 10 staff per stage. Start 69/69/69.",
+    "concurrency": "At most ceil(limit_s) tasks of stage s run at once. Running tasks are never stopped; a lower cap only blocks new starts.",
+    "order_within_stage": "First in, first out by (request arrival time, request id, tile index, frame index). Identical for every arm, so arms differ only in the split.",
+    "injected_capacity_loss": "Families stage_fault and pulsed_fault multiply the kernel quota of one stage by a factor f < 1 for a declared interval, like a noisy neighbour taking part of that stage's CPU. Controllers are never told f and always observe their committed staff.",
+    "shared_reference": "Arm 'shared' has no stage limits: at most 4 running tasks over all stages, ordered by (request arrival, request id, tile, later stage first, frame). It measures the cost of partitioning and is never a gate.",
+    "replay_model": "Each stage is a processor-sharing server with capacity limit_s * f_s(t); each running task progresses at min(1, capacity / running tasks) CPU; task demand is its median single-core time in profile.json. Live runs use the kernel and real processes instead."
+  },
+
+  "control_interface": {
+    "tick_seconds": 10,
+    "regime": "legacy_instant (fluid staff, no transit, no startup, unlimited buffers, no sensor lag, dwell 8 ticks, minimum 10, budget 207): a CPU limit change takes effect within one 100 ms period.",
+    "work_unit": "One tile = U units, U = round(200 * c * 207 / (4 * 10)), where c is the mean single-core stage cost per tile over the 72 calibration products and the three stages, equal weights. A stage with the mean cost then processes 200 units per staff unit per tick, the simulation's nominal productivity.",
+    "observations": "At each tick boundary k > 0 the controller first receives observe(k-1, committed staff during tick k-1, flow during tick k-1, queue at boundary k); then decide(k, queue at boundary k, last <= 5 observed queues, committed staff, arrivals during tick k-1). Queue_s = U times uncompleted mosaic-equivalents at stage s (waiting or running); a projected frame counts 1/n_frames of its tile. Flow_s = U times mosaic-equivalents completed at stage s. Arrivals = U times tiles admitted. These follow the Mosaic Queue v1 adapter. The controller sees nothing else: no service profile, no family, no fault, no future arrival.",
+    "actuation": "The applied change is v4_environment.project_action(committed staff, raw proposal, legacy_instant); new quotas are written immediately after decide."
+  },
+
+  "workload": {
+    "tiles_per_request": [1, 1, 1, 2, 2, 3, 4, 8],
+    "tile_product": "field and band uniform over the 24 field-band pairs; size drawn from the family's mix",
+    "mixes": {"uniform": [0.3333333333333333, 0.3333333333333333, 0.3333333333333334], "small_heavy": [0.72, 0.22, 0.06], "large_heavy": [0.06, 0.22, 0.72]},
+    "load_definition": "rho = expected arrival CPU demand / 4 CPUs, using profile.json single-core costs and the active mix. For a family whose mix changes, one constant tile rate gives the declared time-averaged rho.",
+    "arrival_process": "Arrivals occur during ticks [0, 64) (640 s). The request count is the integral of the intensity, rounded; request times are drawn independently from the normalised intensity and sorted. An episode ends when every tile is delivered.",
+    "families": {
+      "steady": "uniform mix, rho 0.65",
+      "size_shift": "mix alternates small_heavy / large_heavy every 16 ticks, starting small_heavy; time-averaged rho 0.65",
+      "fast_shift": "same as size_shift with 4-tick phases",
+      "overload": "uniform mix, rho 1.10 during ticks [8, 40), rho 0.40 otherwise",
+      "stage_fault": "uniform mix, rho 0.60; one stage drawn uniformly per stream keeps f = 0.5 during ticks [16, 48)",
+      "pulsed_fault": "uniform mix, rho 0.60; eight 3-tick pulses with f = 0.3 starting at ticks 4, 12, ..., 60, each on a stage drawn uniformly",
+      "underload": "uniform mix, rho 0.30"
+    },
+    "rng": "numpy.random.default_rng(SeedSequence([20261129, family index, seed, split code])) with split codes smoke 0, development 1, scoring 2, live 3"
+  },
+
+  "splits": {
+    "smoke": {"seeds": [9], "use": "wiring and unit checks only; any arm may run; never used for a design or selection decision"},
+    "development": {"seeds": [11, 23, 37], "use": "relevance check and static_best selection, fixed splits only (static grid, static, shared)"},
+    "scoring": {"seeds": [101, 211, 307, 401, 503, 601, 701, 809, 907, 1009, 1103, 1201], "use": "all arms, after the freeze"},
+    "live": {"seed": 1789, "families": ["size_shift", "stage_fault", "fast_shift"], "arms": ["static", "static_best", "capacity_balance", "v6_full"], "order": "for each family in the listed order, arms in the listed order, one at a time on CPUs 0-3 with a fresh scratch directory", "safety_cap": "a live run that has not delivered every tile 40 minutes after its start stops; that arm's live evidence is then incomplete"}
+  },
+
+  "arms": {
+    "static": "69/69/69, never moves (the simulation's Static)",
+    "static_best": "the fixed split chosen on development by the selection rule; never moves",
+    "capacity_v2": "frozen simulation baseline",
+    "capacity_balance": "frozen simulation baseline",
+    "v3_full": "frozen simulation baseline",
+    "v4_hybrid": "frozen simulation baseline",
+    "v5_full": "frozen simulation baseline",
+    "v6_full": "candidate",
+    "shared": "reference without stage limits"
+  },
+  "baseline_construction": "v5_simulation.make_controller(name, REGIME_CONFIGS['legacy_instant']) for capacity_v2, capacity_balance, v3_full, v4_hybrid and v5_full, unchanged; static and static_best use no controller.",
+
+  "static_best_selection": "Grid: staff splits that are multiples of 9 units with every stage >= 18 (171 splits). Choose the lowest development pooled mean request latency, then pooled p95, then the split tuple. Only the development split is used.",
+
+  "metrics": {
+    "latency": "per request, from scheduled arrival to delivery of its last tile, seconds",
+    "pooling": "all requests of all streams in a split pooled; percentiles are numpy linear percentiles",
+    "family": "the same statistics per family"
+  },
+
+  "relevance_hypothesis": {
+    "R1": "On development, static_best pooled mean latency <= 0.85 x static pooled mean latency: choosing the split changes latency by at least 15 percent.",
+    "role": "Reported as supported or not. It never changes the V6 decision. If it is not supported the report must say that this benchmark does not show a large effect of the split."
+  },
+
+  "gates": {
+    "replay_mean_vs_static_max": 0.90,
+    "replay_p95_vs_static_max": 1.00,
+    "replay_mean_vs_static_best_max": 1.00,
+    "each_family_mean_vs_static_max": 1.05,
+    "each_family_p99_vs_static_max": 1.10,
+    "live_mean_vs_static_max": 0.90,
+    "live_p95_vs_static_max": 1.00,
+    "integrity": "complete evidence for every declared stream and live run; every live tile reproduces its four reference hashes; every tick's written quotas equal staff * 4 / 207 * f for each stage; controllers receive only the declared observations; frozen V5 and V6 verification passes"
+  },
+  "aggregation": "Replay gates use the 84 scoring streams; live gates pool the three live runs per arm. PASS only if every gate holds. Missing or incomplete evidence => NOT_EVALUATED, never PASS. A breached gate => FAIL. No gate, threshold, family, seed or arm changes after this declaration; any amendment must be committed before the freeze with its reason and must not use scoring, live or candidate results.",
+
+  "order": [
+    "commit this declaration",
+    "implement the engine, live runner, controller adapter and tests; smoke runs may use any arm for wiring only",
+    "calibrate profile.json on CPU 0 (median of three single-core passes), derive U, generate workloads.json.gz",
+    "development: fixed splits only; select static_best; report R1",
+    "freeze: freeze_record.json with SHA-256 of the engine, profile, manifests, this declaration, mosaic_v1/science.py and the Montage binaries; v5_freeze.py and v6_freeze.py --verify",
+    "scoring replay for every arm; live runs in the declared order",
+    "evaluate, recompute independently, report every result including the ones that get worse"
+  ],
+  "host": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz, 4 logical CPUs",
+    "kernel": "6.18.44-fc-v880",
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "montage": "6.1 Debian binaries, identical SHA-256 to benchmarks/mosaic_v1/host.txt; mViewer bafac1f1586c6f071149be987e06172fd223cc8f669b9eec5e2a86b24cc724f9",
+    "gzip": "1.12"
+  }
+}
