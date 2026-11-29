@@ -2,6 +2,8 @@
 
 This benchmark asks whether moving CPU between pipeline stages, as ANS controllers do, shortens real image-processing requests when every stage runs under its own CPU limit. [challenge.json](challenge.json) fixed the goal, physics, workload families, seeds, arms and gates before any data or controller run existed. The Thai report is [RESULTS_TH.md](RESULTS_TH.md).
 
+**Result: the split matters (the best fixed split cuts mean latency by 41 to 53 percent against the even split), but V6 Full FAILS 5 of 19 gates with complete evidence ([decision.json](results/decision.json)).** Its restraint signal is active in most ticks on noisy real observations, so it barely moves and holds near the even split. Replay mean is 0.976 of the even split (gate 0.90) and 2.06 times the best fixed split. Over the three live runs it is 13.7 percent slower than the even split.
+
 ## Why a second mosaic benchmark
 
 In Mosaic Queue v1 any of the four CPU slots could run any stage, so the stage split only reordered work and holding it fixed changed mean latency by less than 0.0001 s. Here each stage is a cgroup with a kernel CPU limit (CFS quota), like services with CPU limits. A stage cannot borrow idle CPU from another stage, so the split decides which stage becomes the bottleneck.
@@ -36,4 +38,12 @@ python stage_evaluate.py
 python stage_check.py
 ```
 
-`stage_check.py` recomputes the decision independently, re-checks every live output hash and replays one scoring stream per family again.
+`stage_check.py` recomputes the decision independently, re-checks every live output hash and replays one scoring stream per family again. `python stage_diagnose_v6.py` writes the descriptive V6 diagnosis (`results/v6_diagnosis.json`).
+
+## Result files
+
+- `results/scoring-ARM.json.gz`: replay latencies, moves and decision branches for the 84 scoring streams.
+- `results/live-ARM.json.gz`: the replay of the three live streams, for comparison with the real runs.
+- `results/live-FAMILY-ARM.json`: a real run, with per-request latency, every tile's four output hashes, and a per-tick ledger of staff, written and read-back quotas, cpuacct usage and throttling.
+- `results/live_attempts.json`: every official live attempt. The first attempt of run 12 stopped when the session's machine stopped and was rerun from the start.
+- `results/selection.json`, `results/decision.json`, `results/independent_check.json`: development selection, the decision and its independent recomputation.
