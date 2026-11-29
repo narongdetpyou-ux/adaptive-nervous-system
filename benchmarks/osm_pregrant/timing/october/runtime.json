@@ -1,0 +1,13 @@
+{
+  "affinity_cpus": 5,
+  "machine": "x86_64",
+  "osmium": "4.3.2",
+  "pg_settings": {
+    "maintenance_work_mem": "192MB",
+    "shared_buffers": "256MB"
+  },
+  "postgis": "3.5.2",
+  "psycopg": "3.3.9",
+  "python": "3.12.14",
+  "server_version": "17.12 (Debian 17.12-0+deb13u1)"
+}
