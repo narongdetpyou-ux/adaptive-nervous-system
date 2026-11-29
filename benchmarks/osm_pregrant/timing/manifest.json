@@ -1,0 +1,588 @@
+{
+  "snapshots": [
+    {
+      "file": "thailand-260901.osm.pbf",
+      "url": "https://download.geofabrik.de/asia/thailand/thailand-260901.osm.pbf",
+      "bytes": 326905982,
+      "md5": "ca050c953a0e916e21267e6b8bc4cb6d",
+      "sha256": "e09812904250c8fc5bed7b444546338766317865e741733229fc714d32ab272f",
+      "sequence": 4878,
+      "timestamp": "2026-09-01T20:20:50Z"
+    },
+    {
+      "file": "thailand-261001.osm.pbf",
+      "url": "https://download.geofabrik.de/asia/thailand/thailand-261001.osm.pbf",
+      "bytes": 328013944,
+      "md5": "14fcd021dce2d0b27b72628c64b06d80",
+      "sha256": "e7849f6bef08def976f9b2e2e3f18a44ccde5e7d846be53353db6a516465101b",
+      "sequence": 4908,
+      "timestamp": "2026-10-01T20:22:06Z"
+    },
+    {
+      "file": "thailand-261101.osm.pbf",
+      "url": "https://download.geofabrik.de/asia/thailand/thailand-261101.osm.pbf",
+      "bytes": 329645367,
+      "md5": "4d083fe58e1c09e27d2c031dcc11f8d6",
+      "sha256": "e6e178c15fc4131f1581be23f4be6662ff38b367b66115f9a8d7b8c9b9530304",
+      "sequence": 4939,
+      "timestamp": "2026-11-01T21:21:36Z"
+    }
+  ],
+  "states": [
+    {
+      "sequence": 4878,
+      "timestamp": "2026-09-01T20:20:50Z",
+      "state_sha256": "d81b96c5fa57db6b47eaad7c1a7c9aa4130dfa59fda0c9c01435e7509f5fcca9",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/878.state.txt"
+    },
+    {
+      "sequence": 4879,
+      "timestamp": "2026-09-02T20:20:51Z",
+      "state_sha256": "b86634c3aed36d249bd1d64143b779eefcdcb1e4236879b7822e7747b8c29d0d",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/879.state.txt",
+      "bytes": 260728,
+      "sha256": "3987b6508708970a9341bf9befb9be858d0c605a8d731c95e3a7eac6b6ee728b",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/879.osc.gz"
+    },
+    {
+      "sequence": 4880,
+      "timestamp": "2026-09-03T20:21:51Z",
+      "state_sha256": "c0552f1b7050696fcf133bb18dcc3be7712e884b0330435ac702302db3c97011",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/880.state.txt",
+      "bytes": 138407,
+      "sha256": "11a04177564467c5d9226e24a614fd77bf9b76a6b96b1b90570558a72c4f46f8",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/880.osc.gz"
+    },
+    {
+      "sequence": 4881,
+      "timestamp": "2026-09-04T20:21:21Z",
+      "state_sha256": "e00d7dc7ca7fd3c6d9163dd55d73e89509359a6e3b8381d179111cce7ac8a851",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/881.state.txt",
+      "bytes": 143584,
+      "sha256": "042e4e0a2599d9697c9ddd75b722458fb7f4ca7a4827cc0a8bbaf6d286525947",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/881.osc.gz"
+    },
+    {
+      "sequence": 4882,
+      "timestamp": "2026-09-05T20:22:06Z",
+      "state_sha256": "010ce7418c9528e61d0c7ae53d2edda63a759157eacbc0daed9eda690a3a919f",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/882.state.txt",
+      "bytes": 123856,
+      "sha256": "3bf5bd204400e8b6394759210ae5b9344289235c225eee460980a28c46fe7e07",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/882.osc.gz"
+    },
+    {
+      "sequence": 4883,
+      "timestamp": "2026-09-06T20:21:35Z",
+      "state_sha256": "ba1d8abbcbe573eb8c1f1dfbda607c98f36cd6ce1ca01b670b295c2ffd360b99",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/883.state.txt",
+      "bytes": 367301,
+      "sha256": "1a8bcbfcc6a009a733975c5c6f59532be2e25f10166294938cc6e1e7c55f4679",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/883.osc.gz"
+    },
+    {
+      "sequence": 4884,
+      "timestamp": "2026-09-07T20:21:20Z",
+      "state_sha256": "3223a157e4d60e0548c0cde7fad53956d1546417a5507cd18fc9b4d81eb9d7e2",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/884.state.txt",
+      "bytes": 134818,
+      "sha256": "d0169c63b6e4f98a3fcd7c30c57535be9ab9d6cb8269a91cef0065806ca27f62",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/884.osc.gz"
+    },
+    {
+      "sequence": 4885,
+      "timestamp": "2026-09-08T20:21:01Z",
+      "state_sha256": "05894b49266c664f85d6293ecfdaff564dca42f4b079a5727014c6a85f118a91",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/885.state.txt",
+      "bytes": 179949,
+      "sha256": "6b1f44f3e61f21445e839bbb072a850a60f057fdd0a6f426351242a4cb5a3c17",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/885.osc.gz"
+    },
+    {
+      "sequence": 4886,
+      "timestamp": "2026-09-09T20:21:20Z",
+      "state_sha256": "7a149101044d2a06377e50d4040c8d116f3a9aab46b49e34724626c39cf958e1",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/886.state.txt",
+      "bytes": 277109,
+      "sha256": "beca0c8e07ec00a95279ff3e2c8f77333d304919afd536128e609a620914db16",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/886.osc.gz"
+    },
+    {
+      "sequence": 4887,
+      "timestamp": "2026-09-10T20:21:06Z",
+      "state_sha256": "5437b6f3d8f308ed6d098c2bb87fd569e5029d9f45de9e925dc9ba61cd1cb18f",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/887.state.txt",
+      "bytes": 143176,
+      "sha256": "a0778331addc04eaffcaa24c8114c6364bdcb83cbe1ab5d11b47273358796de6",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/887.osc.gz"
+    },
+    {
+      "sequence": 4888,
+      "timestamp": "2026-09-11T20:22:01Z",
+      "state_sha256": "c0f2460cdf1d8b02af8998c70afb947e35e683e75aaee438d1154850eda35ae7",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/888.state.txt",
+      "bytes": 155576,
+      "sha256": "c0b29d4250f5f6ac305f1abd49de70ba15bc355e9c8c3c00e642debfcd4a1bb0",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/888.osc.gz"
+    },
+    {
+      "sequence": 4889,
+      "timestamp": "2026-09-12T20:21:58Z",
+      "state_sha256": "deff1a41179ad78ed0e587d7d45f455d301fd6693237bb4ea9e8055ea83f8e64",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/889.state.txt",
+      "bytes": 109589,
+      "sha256": "86ef2cf3a9944eb89cd7d0e30e448b62bb790bd4525c8fdbb288b890c454fb19",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/889.osc.gz"
+    },
+    {
+      "sequence": 4890,
+      "timestamp": "2026-09-13T20:21:20Z",
+      "state_sha256": "0dc59a090df0037a1fa2f2f537469ce328fd64ea58cf57cc6728ddab4ec7dcb1",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/890.state.txt",
+      "bytes": 76741,
+      "sha256": "99c4527d4be71de72067b69c048fff339323649c1b2ddd98222d626e6fa661cb",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/890.osc.gz"
+    },
+    {
+      "sequence": 4891,
+      "timestamp": "2026-09-14T20:21:51Z",
+      "state_sha256": "2cc3cac61946432d8d709d1d56f2677e44acb148ed110aaf8f766f4997f4e9bf",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/891.state.txt",
+      "bytes": 230076,
+      "sha256": "2011b89e6ed0761f420ddb72ae58ac37d0ef9775f678ba403cc8ce26ef944776",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/891.osc.gz"
+    },
+    {
+      "sequence": 4892,
+      "timestamp": "2026-09-15T20:20:37Z",
+      "state_sha256": "d9a70ab9c58e1657ef679118dd836030b6b4dcc758c45830ca5359f3f7e01310",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/892.state.txt",
+      "bytes": 194146,
+      "sha256": "6caf1b2d5df53d8fcad73d5fbef5f45e209e96771bebef928f137a819ff531af",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/892.osc.gz"
+    },
+    {
+      "sequence": 4893,
+      "timestamp": "2026-09-16T20:21:21Z",
+      "state_sha256": "9d1e369c1b41d889cf4d411cf1ad44265fb20bf1d2c389d3152fd2144c7f6773",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/893.state.txt",
+      "bytes": 404282,
+      "sha256": "6b97559f32fa8ba07a0989267d56dd3d82cffcd54894becf3daedf3154046ca0",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/893.osc.gz"
+    },
+    {
+      "sequence": 4894,
+      "timestamp": "2026-09-17T20:21:05Z",
+      "state_sha256": "cddfe6015ab3aeba24fafc32e8be94a558243a4b83c4756d9f403a0fb4dda7ac",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/894.state.txt",
+      "bytes": 302304,
+      "sha256": "ea1471780d3942544ae4ce4808c3fa009ec0ad03e5c2a507f583cf71a3d741c6",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/894.osc.gz"
+    },
+    {
+      "sequence": 4895,
+      "timestamp": "2026-09-18T20:21:10Z",
+      "state_sha256": "1fca290fc9defe15526ed46263c76696d5d939df0b0280da1e1d3e898caf37ab",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/895.state.txt",
+      "bytes": 219907,
+      "sha256": "79648d6c58f5a9726e29442901cf51837f53b568495681445ca12ac4649a8a2b",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/895.osc.gz"
+    },
+    {
+      "sequence": 4896,
+      "timestamp": "2026-09-19T20:22:34Z",
+      "state_sha256": "73e12b26c20b27144040c8535b32b8d509f07189422c3a882a6e6c17cbfe49fb",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/896.state.txt",
+      "bytes": 221803,
+      "sha256": "bd982cbd48318fb87fdf47bf3b2b2ccb7d783d5dce0ebf9ce93dce8f9f9ee0af",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/896.osc.gz"
+    },
+    {
+      "sequence": 4897,
+      "timestamp": "2026-09-20T20:22:06Z",
+      "state_sha256": "2dd7e8c96adb5cae29d4ecc92216d981c4463cfb38efda129818287418ffa7ca",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/897.state.txt",
+      "bytes": 184240,
+      "sha256": "83bdb5aac4734070b707dbf5108fe3a571d74ee02a4f7b571368a38110ee3bf9",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/897.osc.gz"
+    },
+    {
+      "sequence": 4898,
+      "timestamp": "2026-09-21T20:21:51Z",
+      "state_sha256": "e7f7895b8dc8ada42286a0dbe75e2a9dc4a3b311134ab9b375ebf471ae3b88a8",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/898.state.txt",
+      "bytes": 277300,
+      "sha256": "64dd69b6781109d61579fe62d4cfd10fd7ee102453bb34875d8bc605eab243fe",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/898.osc.gz"
+    },
+    {
+      "sequence": 4899,
+      "timestamp": "2026-09-22T20:22:59Z",
+      "state_sha256": "efe5b8164bd5a8c896946fd3ebb0dd5f8810b413b38a52ffe3b891460195cebe",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/899.state.txt",
+      "bytes": 221559,
+      "sha256": "bace9a16d7b762f846561c7635c88597b2c97166edfee1f07c61f6f3869496eb",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/899.osc.gz"
+    },
+    {
+      "sequence": 4900,
+      "timestamp": "2026-09-23T20:22:04Z",
+      "state_sha256": "c4cddc78f493545826ed16048a59423978e393b9e887844ae09eba5f481ac7b3",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/900.state.txt",
+      "bytes": 196761,
+      "sha256": "0de6a41f0ac96edf1e545cba0490d7d49b8c50faea456602e87a588b3428401b",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/900.osc.gz"
+    },
+    {
+      "sequence": 4901,
+      "timestamp": "2026-09-24T20:21:20Z",
+      "state_sha256": "1742488567ec09214a81f4446d0c93cd3529d41302c3848aa6d2437d49ad7951",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/901.state.txt",
+      "bytes": 309774,
+      "sha256": "6280b58c55fb81e36c982d2cfc344a6f0f64d7b744866ea04c9311e3c10c1e3e",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/901.osc.gz"
+    },
+    {
+      "sequence": 4902,
+      "timestamp": "2026-09-25T20:24:36Z",
+      "state_sha256": "2adf97fba594695765f6be567ded9e5a73fcbf485a192388b8fd4ba30160ac96",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/902.state.txt",
+      "bytes": 259086,
+      "sha256": "119d64d416c7ad4635a901578c79b7f6b16fdf5ebbffda733406997f803ed043",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/902.osc.gz"
+    },
+    {
+      "sequence": 4903,
+      "timestamp": "2026-09-26T20:22:51Z",
+      "state_sha256": "c57c447463c2a5ed39f40c62a70c2649b880c97ca32de6d78dbd3c1eccadfde1",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/903.state.txt",
+      "bytes": 91992,
+      "sha256": "6518c252da81eba2db4bad55b91b83d310d3eea2db898065f81247ca5298830e",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/903.osc.gz"
+    },
+    {
+      "sequence": 4904,
+      "timestamp": "2026-09-27T20:23:36Z",
+      "state_sha256": "78bb0ff179cb481060a36400c62f06cb26359fc4e611876ebdaa67ebc56d5341",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/904.state.txt",
+      "bytes": 267491,
+      "sha256": "3096d9a14a314a7ce50a431854fe725bf9bacc7827f6ccedcf4336a5b1f0099c",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/904.osc.gz"
+    },
+    {
+      "sequence": 4905,
+      "timestamp": "2026-09-28T20:23:05Z",
+      "state_sha256": "3bfd9751f5f843555e08e4b35aaabdd9b30dbc04d76aae93e04d10d07ec2041e",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/905.state.txt",
+      "bytes": 361121,
+      "sha256": "d138bed1f0ef543f40fd9b853a76d3b22e72072234ed0b407ee8b8f40771cfa5",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/905.osc.gz"
+    },
+    {
+      "sequence": 4906,
+      "timestamp": "2026-09-29T20:22:51Z",
+      "state_sha256": "af284c8409874b3ebff8f1e098cb0df1c6516c85abc34846194e358a8b45ac81",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/906.state.txt",
+      "bytes": 270106,
+      "sha256": "3eeff63e11b2479bd905f55a174319fd39943d56cf9e867eb902d2144df08c03",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/906.osc.gz"
+    },
+    {
+      "sequence": 4907,
+      "timestamp": "2026-09-30T20:22:42Z",
+      "state_sha256": "7264e4d92bcbd8a870c2ce37234ae9d1fc7077397474a858618eebb1f7d0d83e",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/907.state.txt",
+      "bytes": 219134,
+      "sha256": "7748b945f29696b59cfd92286fd6eb047406d325f329441a83e3c4846b4a5037",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/907.osc.gz"
+    },
+    {
+      "sequence": 4908,
+      "timestamp": "2026-10-01T20:22:06Z",
+      "state_sha256": "96700c73e5f3fbae68dd45602a5a29eab03c75ee0d86cc09bd93bf0c9b71f23b",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/908.state.txt",
+      "bytes": 99634,
+      "sha256": "cff9f6d70e22ea751909282ad209ce83b993592f852f711b3dbdf0368dfeb007",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/908.osc.gz"
+    },
+    {
+      "sequence": 4909,
+      "timestamp": "2026-10-02T20:21:34Z",
+      "state_sha256": "36a6225b446e7cd2a83bf951b909867d553381199660c371db2840f779453509",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/909.state.txt",
+      "bytes": 126247,
+      "sha256": "61a070196906404e6e237a3f177cef39c6847f511086ec5538f60d2ac2b3cf89",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/909.osc.gz"
+    },
+    {
+      "sequence": 4910,
+      "timestamp": "2026-10-03T20:20:50Z",
+      "state_sha256": "e1f47c0d03ce08802e1caea4be385d4f0ec2df0d359c7bf1b5200185b7f7abb2",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/910.state.txt",
+      "bytes": 304229,
+      "sha256": "ef0d0e4886f6691bbd16cadaf6fbef6b3895caf5ea1613fc0600badc8c29326f",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/910.osc.gz"
+    },
+    {
+      "sequence": 4911,
+      "timestamp": "2026-10-04T20:20:21Z",
+      "state_sha256": "c7a0d791c436f3bd9a73181489394d90f6cbbfc343e6797cf3962240f0ae658c",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/911.state.txt",
+      "bytes": 357872,
+      "sha256": "3a1e95f0915199c4f0c158317e4828e7a661d4d9c6652e0fd2acdf31366d5b2c",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/911.osc.gz"
+    },
+    {
+      "sequence": 4912,
+      "timestamp": "2026-10-05T20:21:35Z",
+      "state_sha256": "e6e0b7d874f3169c7c6a41a8cb524f0459c640988a9f8ac19a1d956a425f2e17",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/912.state.txt",
+      "bytes": 252556,
+      "sha256": "af5c8a43d416dabec6cfd2a311c3010ff4e49c632ff968e222ec53c3a6df9617",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/912.osc.gz"
+    },
+    {
+      "sequence": 4913,
+      "timestamp": "2026-10-06T20:21:06Z",
+      "state_sha256": "929761847a714fc5039d5c5a59e6bcdf393852fd6008aeac1afee50187d4c0ee",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/913.state.txt",
+      "bytes": 385147,
+      "sha256": "91a5d65ddb55f65671083914c0ecf99c4696ab0d5ca973c1f67d1c03ac8bbf73",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/913.osc.gz"
+    },
+    {
+      "sequence": 4914,
+      "timestamp": "2026-10-07T20:20:35Z",
+      "state_sha256": "bc7d4340db71442b8d800a17f0cbe74edcdbb03ca5bc20df821502421551ae3c",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/914.state.txt",
+      "bytes": 339716,
+      "sha256": "3879adeb4aede953a1e37191c6101014f17a0ba6956918da2336e585541ffd18",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/914.osc.gz"
+    },
+    {
+      "sequence": 4915,
+      "timestamp": "2026-10-08T20:21:06Z",
+      "state_sha256": "88b4028c226217600e06afe29bde441ed054ce71963348a6e081fd8b601b4875",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/915.state.txt",
+      "bytes": 245730,
+      "sha256": "205046fc071295dace9a2567fda910df57bcb9a2fb206b13821fb2fd25928e96",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/915.osc.gz"
+    },
+    {
+      "sequence": 4916,
+      "timestamp": "2026-10-09T20:21:04Z",
+      "state_sha256": "0dfdc4464149f7aaed09e08b798c21e32408fc0d7f110b8f628d96c738ce4dde",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/916.state.txt",
+      "bytes": 294924,
+      "sha256": "6132455059b423273aa5283978cd76e412da20a60f9482e7d0c3fe77f02862d9",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/916.osc.gz"
+    },
+    {
+      "sequence": 4917,
+      "timestamp": "2026-10-10T20:21:21Z",
+      "state_sha256": "1c90bf245f54c98190568648ee5caf638140d046c09e2fe54908f6201191cda8",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/917.state.txt",
+      "bytes": 165727,
+      "sha256": "551099f302f695b75bfbb66248d5d58fee8c021fb070bb11bd4e7fe4f550be4d",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/917.osc.gz"
+    },
+    {
+      "sequence": 4918,
+      "timestamp": "2026-10-11T20:21:06Z",
+      "state_sha256": "5ad61f76eae7ae0f3e9a8c7c976ae742e36d06fff804112b54835a03556a8c92",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/918.state.txt",
+      "bytes": 148589,
+      "sha256": "a45467a47524bbcc9cb400eae4865f5c9460455d90fc4eeb6f43b83c77155dff",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/918.osc.gz"
+    },
+    {
+      "sequence": 4919,
+      "timestamp": "2026-10-12T20:21:35Z",
+      "state_sha256": "0b24162156258ff9be23b26c74e38f41a2d723fc7cb94483b46d5a94fabdd072",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/919.state.txt",
+      "bytes": 446172,
+      "sha256": "b881cd2bfdd0460b6418e0e99a950dbfc6565027aa6bde09b40e18edbb9efda8",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/919.osc.gz"
+    },
+    {
+      "sequence": 4920,
+      "timestamp": "2026-10-13T20:21:31Z",
+      "state_sha256": "6c7b67ebb3f3643c431c22a474d2e255d88b781c1b7b38eee74e89f8747d2489",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/920.state.txt",
+      "bytes": 433244,
+      "sha256": "16809263a79c5cb3b25b8e2ee58201fc399365f6169424e413ce1f035d92f727",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/920.osc.gz"
+    },
+    {
+      "sequence": 4921,
+      "timestamp": "2026-10-14T20:21:12Z",
+      "state_sha256": "86c26e407072912dcc635f21662803231fda2de040880b05bdb820d7caec6888",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/921.state.txt",
+      "bytes": 185446,
+      "sha256": "bbb9dfd4b7c7a2530d2dd1122d3ab8059dbbdc870d94cb000057f40d38ba0897",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/921.osc.gz"
+    },
+    {
+      "sequence": 4922,
+      "timestamp": "2026-10-15T20:21:00Z",
+      "state_sha256": "420b22c865939048792ff0b0f65f6a4ed9f45a4ccc4090249f6ecd6e5967d9b5",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/922.state.txt",
+      "bytes": 354342,
+      "sha256": "488e9d293eaa58266527130bf1e6758f52cdee636ffd9ac5b4997df1701d0227",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/922.osc.gz"
+    },
+    {
+      "sequence": 4923,
+      "timestamp": "2026-10-16T20:21:21Z",
+      "state_sha256": "ad5b0878b83a00839f09491f0f774857aeda9d5e985cfb15652d4033b7810260",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/923.state.txt",
+      "bytes": 689381,
+      "sha256": "452f0674cd7a9cd15a335b6c358a3a21af0c2ffbf7a3900d9b415bf7a43302e5",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/923.osc.gz"
+    },
+    {
+      "sequence": 4924,
+      "timestamp": "2026-10-17T20:20:51Z",
+      "state_sha256": "76f432ceb05cb39b34416a5f65817425abaa5642b1a26d26b7789683d41df9bb",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/924.state.txt",
+      "bytes": 233636,
+      "sha256": "112c25cbddc795a02d2c9d8e5065a4ff32dfd82151031830ea73d32c9247bb01",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/924.osc.gz"
+    },
+    {
+      "sequence": 4925,
+      "timestamp": "2026-10-18T20:25:06Z",
+      "state_sha256": "cfafaf2fc7c2f9e06a5a5a224d8232891af70fcf7b598c1ae91723db19716b60",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/925.state.txt",
+      "bytes": 277231,
+      "sha256": "ae98dcb86bd90f997717e590893ede5a9b5a3b60a5a20ae0466f107a15286479",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/925.osc.gz"
+    },
+    {
+      "sequence": 4926,
+      "timestamp": "2026-10-19T20:21:11Z",
+      "state_sha256": "067a512874c61334de8ffd541b5b438ef38c2fd3335f7e9f30a857c5a6565fca",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/926.state.txt",
+      "bytes": 378488,
+      "sha256": "e19ba2124254adbf2d4d72b0836dbc98145df62bc6ad632a18c28c8a2cb46e8c",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/926.osc.gz"
+    },
+    {
+      "sequence": 4927,
+      "timestamp": "2026-10-20T20:23:47Z",
+      "state_sha256": "5358a703a4c0f0ebc5d18c160860b695067bdd210a2e0e5ab5c4ed6a5e5d52c1",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/927.state.txt",
+      "bytes": 174190,
+      "sha256": "8731489c8b0b00e1346a5a7d6f79fbf634a6bc3a8f95be7e86bb65da4606aec9",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/927.osc.gz"
+    },
+    {
+      "sequence": 4928,
+      "timestamp": "2026-10-21T20:21:46Z",
+      "state_sha256": "3b57eedcaeaabceebdcce2972fd6560b952dc760c75c6cd29797f0a0b5d8e34a",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/928.state.txt",
+      "bytes": 401520,
+      "sha256": "a22079a285a3833daec5d90aac2191831cd1246569d1f03e63a242a0868202cc",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/928.osc.gz"
+    },
+    {
+      "sequence": 4929,
+      "timestamp": "2026-10-22T20:21:33Z",
+      "state_sha256": "55422640c738c8739d262d17af13468a499cf787b225ed22a980b3ebb3711165",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/929.state.txt",
+      "bytes": 400428,
+      "sha256": "0f43c509bf4808c2e207b19f2734a3412576dc4506713141321431daaa61df5a",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/929.osc.gz"
+    },
+    {
+      "sequence": 4930,
+      "timestamp": "2026-10-23T20:20:51Z",
+      "state_sha256": "1739419dcec6c4e6d57cf55f7092fa5fa841fcbf028b90c9305cbb4d9aa76632",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/930.state.txt",
+      "bytes": 360048,
+      "sha256": "266490a4c0b6c7475aff902f466a7a459a840a6a59bcb4c0569a5d927987423e",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/930.osc.gz"
+    },
+    {
+      "sequence": 4931,
+      "timestamp": "2026-10-24T20:20:51Z",
+      "state_sha256": "d2263e5a2ba615f178ae4fe13699b365eb211d46771a5c94d710de6674397892",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/931.state.txt",
+      "bytes": 93998,
+      "sha256": "036d680ab9908393c91432da863f9f83cefb9c6255dc3ef433ea1710f20e8d15",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/931.osc.gz"
+    },
+    {
+      "sequence": 4932,
+      "timestamp": "2026-10-25T21:21:21Z",
+      "state_sha256": "f582d3a4dcd118d7482ec96ca22dffb594411caa7933220a00d94b87630a691d",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/932.state.txt",
+      "bytes": 321814,
+      "sha256": "fae37ef0409a22d5e0803267bc72a80db32852529051b7447db7054a2d3f43fd",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/932.osc.gz"
+    },
+    {
+      "sequence": 4933,
+      "timestamp": "2026-10-26T21:24:46Z",
+      "state_sha256": "fef32be833c733e3e87d44188f517c4c4ddc7c492d19cab73164c70a19d831cd",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/933.state.txt",
+      "bytes": 412090,
+      "sha256": "54230f3832aa695ea15c8005270cb2acda8375043f987c3a0df65fcad1c4142f",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/933.osc.gz"
+    },
+    {
+      "sequence": 4934,
+      "timestamp": "2026-10-27T21:23:59Z",
+      "state_sha256": "10d5e59ce68d79b499522c6b1ac2432bbf7c7ced9ff0354331a9a97fcd9725d5",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/934.state.txt",
+      "bytes": 262016,
+      "sha256": "c7eb6abcb3f4e7878f1ae5b28217c98e374c5ec209298c4532149f567c615bea",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/934.osc.gz"
+    },
+    {
+      "sequence": 4935,
+      "timestamp": "2026-10-28T21:21:02Z",
+      "state_sha256": "ec6d713b2fed026853bdc049ed6182adf3af53cf315017cc2dbc1a3784cd2177",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/935.state.txt",
+      "bytes": 371432,
+      "sha256": "4cf8a44f3e17d975218cf597305cc86f99b61203750b54d4fba0b7cd4f82c100",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/935.osc.gz"
+    },
+    {
+      "sequence": 4936,
+      "timestamp": "2026-10-29T21:21:26Z",
+      "state_sha256": "70873b99b42b0c662f5ea716375c91f3ad4860f012d5b656d26529b565c02af1",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/936.state.txt",
+      "bytes": 128989,
+      "sha256": "6b6a2e131cf80b8227be5c3d8c5690fa63ad456e0e8db396aba36588beb21efd",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/936.osc.gz"
+    },
+    {
+      "sequence": 4937,
+      "timestamp": "2026-10-30T21:24:51Z",
+      "state_sha256": "f0913657e8670193e81d89baf3abd442bb4b88bd72593828f1cf35bb1736832b",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/937.state.txt",
+      "bytes": 254074,
+      "sha256": "13e9d0f60488df4ca435ba0f03cc1a7e76b02bc4a380a5335c187134df48b6bb",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/937.osc.gz"
+    },
+    {
+      "sequence": 4938,
+      "timestamp": "2026-10-31T21:23:06Z",
+      "state_sha256": "a8ce25b203805a84576d76a99ba252bb397fe9386526cbdbff68197f33d44cdd",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/938.state.txt",
+      "bytes": 312457,
+      "sha256": "9f74ae51d88744369a9ac70555a47ec4432f19c0ab7948f8f481c52387327ac8",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/938.osc.gz"
+    },
+    {
+      "sequence": 4939,
+      "timestamp": "2026-11-01T21:21:36Z",
+      "state_sha256": "ef196708721945966f7c95ab1a1252dbb777ce77a20842e066a7eec15ae8f61e",
+      "state_url": "https://download.geofabrik.de/asia/thailand/updates/000/004/939.state.txt",
+      "bytes": 201572,
+      "sha256": "8b3653af98439b6359c920b05f92bec44209f10efb5332a8e2f4d1571984a54c",
+      "url": "https://download.geofabrik.de/asia/thailand/updates/000/004/939.osc.gz"
+    }
+  ]
+}

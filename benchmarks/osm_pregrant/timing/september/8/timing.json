@@ -1,0 +1,159 @@
+{
+  "batches": [
+    {
+      "bytes": 1625752,
+      "decision_ns": 2746418295669,
+      "first": 4879,
+      "last": 4886,
+      "reader": {
+        "samples": {
+          "planet_osm_line": {
+            "rows": 194,
+            "sha256": "bde7df0f15f2474ba07f417f2b931de3111b2c42fc43f872a38b41ca5d84b50e",
+            "witness_ids": 31
+          },
+          "planet_osm_point": {
+            "rows": 27,
+            "sha256": "7166ae8aefc20f4df43b5307dc6a63c475b1b9cdb3638bcc62e8e54b3774b798",
+            "tie_node": [],
+            "witness_ids": 34
+          },
+          "planet_osm_polygon": {
+            "rows": 52,
+            "sha256": "cfc521b6302998b943ca08a9d5a9a55d1997ac142429faf3c03a69cca0030ec9",
+            "witness_ids": 33
+          },
+          "planet_osm_roads": {
+            "rows": 73,
+            "sha256": "d4520539555127e49a52e97d78a4eebc2ad2ac5057e11d6c553126ce0fec6f30",
+            "witness_ids": 32
+          }
+        },
+        "state": [
+          4886,
+          "2026-09-09T20:21:20Z",
+          "7a149101044d2a06377e50d4040c8d116f3a9aab46b49e34724626c39cf958e1"
+        ]
+      },
+      "ready_ns": 2762579472389,
+      "seconds": 16.16117703
+    },
+    {
+      "bytes": 1615890,
+      "decision_ns": 2762579548753,
+      "first": 4887,
+      "last": 4894,
+      "reader": {
+        "samples": {
+          "planet_osm_line": {
+            "rows": 321,
+            "sha256": "42c878f40c6e3671c78a55a568fff952c6645cdaf63d546e65de1642df333294",
+            "witness_ids": 54
+          },
+          "planet_osm_point": {
+            "rows": 48,
+            "sha256": "f31f9824971d665c561afe932c1e2c379ac2d034781d31377658b5206f181841",
+            "tie_node": [],
+            "witness_ids": 65
+          },
+          "planet_osm_polygon": {
+            "rows": 119,
+            "sha256": "4b3c744160b5667301582e93991ca32bb100258a51ea65694af17f6dab8be169",
+            "witness_ids": 62
+          },
+          "planet_osm_roads": {
+            "rows": 132,
+            "sha256": "b04a35ebfe1ce30dffe2cc7e33ea3d1c0eeacd09bb47da69bb0a7601b525bb04",
+            "witness_ids": 58
+          }
+        },
+        "state": [
+          4894,
+          "2026-09-17T20:21:05Z",
+          "cddfe6015ab3aeba24fafc32e8be94a558243a4b83c4756d9f403a0fb4dda7ac"
+        ]
+      },
+      "ready_ns": 2776573186042,
+      "seconds": 13.993713653
+    },
+    {
+      "bytes": 1890430,
+      "decision_ns": 2776573234074,
+      "first": 4895,
+      "last": 4902,
+      "reader": {
+        "samples": {
+          "planet_osm_line": {
+            "rows": 371,
+            "sha256": "d54dd8b91c088e9e6db20bddfadbc83d49fc4014f1b0f092712f165cef71fffc",
+            "witness_ids": 80
+          },
+          "planet_osm_point": {
+            "rows": 76,
+            "sha256": "171d5fa12e523c7a6817665cfc2c79c0cc0702ef2cbed96ad0b8ccc1bdc68df7",
+            "tie_node": [],
+            "witness_ids": 97
+          },
+          "planet_osm_polygon": {
+            "rows": 154,
+            "sha256": "2d806ef48ec87ffdf2e9bc0e7e49f250ac62e85080b5acc4e5922f0a522f17eb",
+            "witness_ids": 93
+          },
+          "planet_osm_roads": {
+            "rows": 210,
+            "sha256": "f2818305906882e2a5b416134541031a049edae125179be1f5f8d05a8c3caa34",
+            "witness_ids": 87
+          }
+        },
+        "state": [
+          4902,
+          "2026-09-25T20:24:36Z",
+          "2adf97fba594695765f6be567ded9e5a73fcbf485a192388b8fd4ba30160ac96"
+        ]
+      },
+      "ready_ns": 2794258327592,
+      "seconds": 17.68514155
+    },
+    {
+      "bytes": 1309478,
+      "decision_ns": 2794258551438,
+      "first": 4903,
+      "last": 4908,
+      "reader": {
+        "samples": {
+          "planet_osm_line": {
+            "rows": 422,
+            "sha256": "aeb641af2aedb3ac3e8ba7766b70f02425e383e8f7868b12455e05c373e98281",
+            "witness_ids": 96
+          },
+          "planet_osm_point": {
+            "rows": 96,
+            "sha256": "7abc830d67eee497441ceb10bccc9bd854ac5d5ee046c3d71d92e54916161356",
+            "tie_node": [],
+            "witness_ids": 120
+          },
+          "planet_osm_polygon": {
+            "rows": 181,
+            "sha256": "02210d2fcdcda718f0b44f5d1987f6d0b3111c64d0c4951fabd11001bf79f8e4",
+            "witness_ids": 114
+          },
+          "planet_osm_roads": {
+            "rows": 224,
+            "sha256": "49803f09cd7a422a007f8ab6e836408cf8098c2d47be1a576551b2810a5c24f8",
+            "witness_ids": 101
+          }
+        },
+        "state": [
+          4908,
+          "2026-10-01T20:22:06Z",
+          "96700c73e5f3fbae68dd45602a5a29eab03c75ee0d86cc09bd93bf0c9b71f23b"
+        ]
+      },
+      "ready_ns": 2807070595984,
+      "seconds": 12.812268392
+    }
+  ],
+  "max_gap_s": 17.68514155,
+  "policy": "8",
+  "total_s": 60.652300625
+}

@@ -1,0 +1,67 @@
+{
+  "ablation_scope": "C/C0 compares choices in September only. October tests A/B/C with no history-effect claim.",
+  "cache": "No flush. Clone the same immutable staging base and reader seed before each timed run.",
+  "config": {
+    "seconds_per_byte": 6.690102981074765e-06,
+    "startup_s": 4.559510581053182,
+    "target_gap_s": 17.68514155
+  },
+  "created_utc": "2026-11-29T18:00:12+00:00",
+  "development_input_sha256": {
+    "1/timing.json": "18bf88fc48d0f7454eade0075c3ffe597b3a89d8a7f02d4e3d4438bf52303b51",
+    "2/timing.json": "bddc7647888544ad03b34238866934ef1e94e043098eb42bcfdbeadc56eebbc7",
+    "4/timing.json": "9d995bc75e620c2c4890d16fb3c74171308bb1509152c994206591e42bd40594",
+    "8/timing.json": "71eb8bfb61d9fde961dcd60c11323431320e3c7209de3ff9cc58b718958bdf70",
+    "inventory.json": "f9888d9402c6e0a211111b1fe166dacbc0ca23f4a320b027da31cfe32457966a",
+    "runtime.json": "5a72f3b0c313cd4cacfe01e8f180aa50bd86a9fd71cb20f7eca8037ae6c1ab9a",
+    "standard/timing.json": "de9a35fb1e483a5f011c7e13c20bca331a764f772d21c2f41e033365d8436d55"
+  },
+  "files": {
+    "experiment.py": "c36ab2f9dc77bcad1691d9a022ea242b3848548b8e7233bd7cfb17b8ab208c33",
+    "fetch_inputs.py": "3297c9d8271c7270a4924a32199dd07abeab6261c7510de82ed7ccd5ee85d017",
+    "fingerprint.py": "c6de9e4f1f5a0e2da5f45363ea98babd58831fb3eee5e28e144c4773a3f8e815",
+    "gate1.py": "b6146e2be13b578e1411ac4c60fc58611979e655e0ce2ec78319bb9bcbffd37d",
+    "inputs.py": "309cb8bcd2c45f54f0b4a153e560df8db5924c87d68e87664e45f70fdf09e51d",
+    "merge_in_order.py": "a2071914dd0e7c03c2d61e395bcbfbe90bb3b7edb4f6898657050a5cc01a2520",
+    "policy.py": "f90df08694c75bc448c5d6f614694c166ffbf78c6cfa051cada4e847794ece45",
+    "publish.py": "f16423586958f100ffcdaa8e65d70e32eebea2ea63fa4a05280c13024181afbc",
+    "stage_october.py": "e6fc73ee0d3ca077fd576e4e6791246534efc8f4074a2e4ee637353f0cbd90ea",
+    "verify_timing.py": "7248e20e3c5647d1eacc70a9d5c0f629907ebd4571e1f89edf2b5e7f5c958145"
+  },
+  "fixed": 8,
+  "held_out": [
+    4908,
+    4939
+  ],
+  "machine": "adaptive-nervous-system / AMD EPYC 9V74 80-Core Processor / 5 CPUs / 17179869184 byte cgroup memory / prepared Docker volume",
+  "manifest_sha256": "f529396747abb3125eaed115f13525c79178641358d64206debf13d31b553095",
+  "orders": [
+    "ABC",
+    "ACB",
+    "BAC",
+    "BCA",
+    "CAB",
+    "CBA"
+  ],
+  "prepared_image_id": "sha256:8f0ee72ac1fead24035c4e376e586895da992622727826cd167e742d340cbc90",
+  "runtime": {
+    "affinity_cpus": 5,
+    "machine": "x86_64",
+    "osmium": "4.3.2",
+    "pg_settings": {
+      "maintenance_work_mem": "192MB",
+      "shared_buffers": "256MB"
+    },
+    "postgis": "3.5.2",
+    "psycopg": "3.3.9",
+    "python": "3.12.14",
+    "server_version": "17.12 (Debian 17.12-0+deb13u1)"
+  },
+  "thresholds": {
+    "G_C_A": 0.8,
+    "G_C_B": 1.0,
+    "T_C_A": 1.05,
+    "T_C_B": 1.05
+  },
+  "within_budget": false
+}

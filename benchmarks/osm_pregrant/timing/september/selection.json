@@ -1,0 +1,9 @@
+{
+  "config": {
+    "seconds_per_byte": 6.690102981074765e-06,
+    "startup_s": 4.559510581053182,
+    "target_gap_s": 17.68514155
+  },
+  "fixed": 8,
+  "within_budget": false
+}

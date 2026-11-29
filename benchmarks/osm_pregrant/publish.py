@@ -14,7 +14,7 @@ import psycopg
 from psycopg import sql
 
 from fingerprint import TABLES
-from inputs import FIRST, LAST, STYLE_SHA, September, digest, require
+from inputs import STYLE_SHA, September, digest, require
 from merge_in_order import merge
 
 STYLE = Path("/usr/share/osm2pgsql/default.style")
@@ -96,13 +96,21 @@ def record_revision(conn, inputs, first, last):
                  (first, last, state["timestamp"], state["state_sha256"]))
 
 
-def initialize(inputs, base, live, stage):
-    """Create disposable test databases from the successfully imported, immutable 4878 base."""
-    require(len({base, live, stage}) == 3, "Use three distinct database names")
-    inputs.verify_range(FIRST, FIRST)
+def initialize_stage(base, stage):
     clone(stage, base)
     with connect(stage) as conn:
         install_journal(conn)
+
+
+def initialize(inputs, base, live, stage):
+    """Create disposable reader and staging databases from the same immutable base."""
+    require(len({base, live, stage}) == 3, "Use three distinct database names")
+    initialize_stage(base, stage)
+    initialize_reader(inputs, base, live, stage)
+
+
+def initialize_reader(inputs, base, live, stage):
+    inputs.verify_range(inputs.first, inputs.first)
     subprocess.run(["createdb", live], check=True)
     with connect(live) as conn:
         conn.execute("""
@@ -110,8 +118,8 @@ def initialize(inputs, base, live, stage):
             CREATE EXTENSION hstore;
             CREATE SCHEMA ans_publication;
             CREATE TABLE ans_publication.revisions (
-                first_seq integer NOT NULL CHECK (first_seq BETWEEN 4878 AND 4908),
-                last_seq integer PRIMARY KEY CHECK (last_seq BETWEEN first_seq AND 4908),
+                first_seq integer NOT NULL CHECK (first_seq >= 0),
+                last_seq integer PRIMARY KEY CHECK (last_seq >= first_seq),
                 state_time timestamptz NOT NULL,
                 state_sha256 text NOT NULL
             );
@@ -119,7 +127,7 @@ def initialize(inputs, base, live, stage):
                 singleton boolean PRIMARY KEY CHECK (singleton),
                 base_db name NOT NULL,
                 stage_db name NOT NULL,
-                pending_end integer CHECK (pending_end BETWEEN 4879 AND 4908),
+                pending_end integer,
                 ready boolean NOT NULL DEFAULT false,
                 CHECK (NOT ready OR pending_end IS NOT NULL)
             );
@@ -147,7 +155,7 @@ def initialize(inputs, base, live, stage):
     with connect(live) as conn:
         for statement, in indexes:
             conn.execute(statement)
-        record_revision(conn, inputs, FIRST, FIRST)
+        record_revision(conn, inputs, inputs.first, inputs.first)
 
 
 def copy_rows(source, target, query, destination):
@@ -179,7 +187,7 @@ def rebuild_stage(conn, base, stage, inputs, style, writer_fd):
     rows = conn.execute("""
         SELECT first_seq, last_seq FROM ans_publication.revisions WHERE last_seq > %s
         ORDER BY last_seq
-    """, (FIRST,)).fetchall()
+    """, (inputs.first,)).fetchall()
     for first, last in rows:
         inputs.verify_range(first, last)
         append_ordered(stage, inputs, first, last, style, writer_fd)
@@ -201,7 +209,7 @@ def publish(inputs, live, end, style=STYLE, fail_at=None):
     with local_writer(live) as writer_fd, connect(live, autocommit=True) as conn:
         conn.execute("SELECT pg_advisory_lock(%s)", (LOCK_KEY,))
         current = revision(conn)[0]
-        require(FIRST < end <= LAST, f"Outside update range: {end}")
+        require(inputs.first < end <= inputs.last, f"Outside update range: {end}")
         if end <= current:
             require(conn.execute("SELECT 1 FROM ans_publication.revisions WHERE last_seq = %s",
                                  (end,)).fetchone(), f"No published boundary at {end}")

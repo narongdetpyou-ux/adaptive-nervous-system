@@ -1,4 +1,4 @@
-"""Verify only the September development inputs and their upstream provenance."""
+"""Verify regional replication data against the pinned upstream manifest."""
 
 import gzip
 import json
@@ -26,26 +26,26 @@ def require(condition, message):
         raise ValueError(message)
 
 
-class September:
-    def __init__(self, directory, archive=None):
+class Replication:
+    def __init__(self, directory, first, last):
         self.root = Path(directory).resolve()
         self.replication = self.root / "replication"
-        self.archive = archive if archive is not None else self.root / ARCHIVE
+        self.first, self.last = first, last
         raw = (self.root / "manifest.json").read_bytes()
         require(sha256(raw).hexdigest() == MANIFEST_SHA, "Unexpected manifest")
         manifest = json.loads(raw)
         self.states = {row["sequence"]: row for row in manifest["states"]
-                       if FIRST <= row["sequence"] <= LAST}
+                       if first <= row["sequence"] <= last}
         self.snapshots = {row["sequence"]: row for row in manifest["snapshots"]
-                          if row["sequence"] in (FIRST, LAST)}
-        require(list(self.states) == list(range(FIRST, LAST + 1)), "Incomplete state range")
-        require(set(self.snapshots) == {FIRST, LAST}, "Missing September snapshot")
+                          if row["sequence"] in (first, last)}
+        require(list(self.states) == list(range(first, last + 1)), "Incomplete state range")
+        require(set(self.snapshots) == {first, last}, "Missing boundary snapshot")
 
     def path(self, sequence, suffix):
         return (self.replication / sequence_path(sequence)).with_suffix(suffix)
 
     def verify_range(self, first, last):
-        require(FIRST <= first <= last <= LAST, f"Outside September: {first}–{last}")
+        require(self.first <= first <= last <= self.last, f"Outside replay window: {first}–{last}")
         for sequence in range(first, last + 1):
             row = self.states[sequence]
             state = self.path(sequence, ".state.txt")
@@ -56,7 +56,7 @@ class September:
             require(int(fields["sequenceNumber"]) == sequence and
                     fields["timestamp"].replace(r"\:", ":") == row["timestamp"],
                     f"State contents: {state}")
-            if sequence > FIRST:
+            if sequence > self.first:
                 change = self.path(sequence, ".osc.gz")
                 require(change.stat().st_size == row["bytes"] and digest(change) == row["sha256"],
                         f"Change bytes or hash: {change}")
@@ -65,12 +65,7 @@ class September:
                         pass
 
     def verify(self, style):
-        self.verify_range(FIRST, LAST)
-        archive = self.archive
-        require(digest(archive) == ARCHIVE_SHA, "September ZIP hash mismatch")
-        with ZipFile(archive) as bundle:
-            require(sha256(bundle.read("benchmark/manifest.json")).hexdigest() == MANIFEST_SHA,
-                    "Archive manifest differs")
+        self.verify_range(self.first, self.last)
         require(digest(style) == STYLE_SHA, "Unexpected osm2pgsql default.style")
         for sequence, row in self.snapshots.items():
             path = self.root / row["file"]
@@ -86,6 +81,20 @@ class September:
                     f"Unexpected PBF header: {path}")
         return {"snapshots": self.snapshots, "states": len(self.states),
                 "diffs": len(self.states) - 1,
-                "diff_bytes": sum(row.get("bytes", 0) for row in self.states.values()),
-                "archive_sha256": ARCHIVE_SHA, "manifest_sha256": MANIFEST_SHA,
+                "diff_bytes": sum(row["bytes"] for seq, row in self.states.items() if seq > self.first),
+                "manifest_sha256": MANIFEST_SHA,
                 "style_sha256": STYLE_SHA}
+
+
+class September(Replication):
+    def __init__(self, directory, archive=None):
+        super().__init__(directory, FIRST, LAST)
+        self.archive = archive if archive is not None else self.root / ARCHIVE
+
+    def verify(self, style):
+        archive = self.archive
+        require(digest(archive) == ARCHIVE_SHA, "September ZIP hash mismatch")
+        with ZipFile(archive) as bundle:
+            require(sha256(bundle.read("benchmark/manifest.json")).hexdigest() == MANIFEST_SHA,
+                    "Archive manifest differs")
+        return {**super().verify(style), "archive_sha256": ARCHIVE_SHA}
