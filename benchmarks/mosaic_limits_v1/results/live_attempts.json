@@ -1,11 +1,24 @@
 {
  "note": "Every official live attempt in the declared order. Only complete attempts produce a results/live-FAMILY-ARM.json file.",
  "attempts": [
-  {"run": 12, "family": "fast_shift", "arm": "v6_full", "attempt": 1,
-   "started_utc": "2026-11-29T00:51:24Z", "last_scratch_write_utc": "2026-11-29T00:55:10Z",
+  {
+   "run": 12,
+   "family": "fast_shift",
+   "arm": "v6_full",
+   "attempt": 1,
+   "started_utc": "2026-11-29T00:51:24Z",
+   "last_scratch_write_utc": "2026-11-29T00:55:10Z",
    "outcome": "interrupted about 4 minutes in when the session's machine stopped (uptime reset to 0 at 06:45 UTC); no result file was written and no partial data is used",
-   "after_restart": "same CPU model (Intel Xeon @ 2.30GHz, 4 logical CPUs), same kernel 6.18.44-fc-v880; stage_freeze.py --verify passed; cgroup cpu and cpuacct writable"},
-  {"run": 12, "family": "fast_shift", "arm": "v6_full", "attempt": 2,
-   "started_utc": "see results/live-fast_shift-v6_full.json", "outcome": "rerun from the start under the declared conditions"}
+   "after_restart": "same CPU model (Intel Xeon @ 2.30GHz, 4 logical CPUs), same kernel 6.18.44-fc-v880; stage_freeze.py --verify passed; cgroup cpu and cpuacct writable"
+  },
+  {
+   "run": 12,
+   "family": "fast_shift",
+   "arm": "v6_full",
+   "attempt": 2,
+   "started_utc": "2026-11-29T06:46:38Z",
+   "finished_utc": "2026-11-29T06:57:44Z",
+   "outcome": "complete: 655 s, 1042 tiles, all outputs matched"
+  }
  ]
 }
