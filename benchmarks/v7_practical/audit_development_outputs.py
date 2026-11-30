@@ -1,7 +1,6 @@
 """Recompute OCR-D development coverage, output hashes and CER from saved workspaces."""
 
 import argparse
-from decimal import Decimal, ROUND_HALF_EVEN
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -13,21 +12,13 @@ from run_ocr_development import STAGES, check_outputs, page_id, verify_manifest
 
 
 PROFILE = re.compile(r"Executing processor '[^']+' took ([0-9.]+)s \(wall\) ([0-9.]+)s \(CPU\)")
-ORIENTATION_QUANTUM = Decimal('0.00001')
 
 
-def canonical_output(path, *, normalize_orientation=False):
+def canonical_output(path):
     root = ET.parse(path).getroot()
     for child in list(root):
         if child.tag.rsplit('}', 1)[-1] == 'Metadata':
             root.remove(child)
-    if normalize_orientation:
-        for node in root.iter():
-            angle = node.get('orientation')
-            if angle is None:
-                continue
-            value = Decimal(angle).quantize(ORIENTATION_QUANTUM, rounding=ROUND_HALF_EVEN)
-            node.set('orientation', format(value.copy_abs() if value.is_zero() else value, 'f'))
     xml = ET.canonicalize(ET.tostring(root, encoding='unicode'))
     return sha256(xml.encode()).hexdigest()
 

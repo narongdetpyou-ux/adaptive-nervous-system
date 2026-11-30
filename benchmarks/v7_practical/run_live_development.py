@@ -1,7 +1,6 @@
 """Release genuine development pages into a live, CPU-constrained OCR-D pipeline."""
 
 import argparse
-import csv
 import heapq
 import json
 import os
@@ -25,7 +24,31 @@ from v4_environment import REGIME_CONFIGS, project_action
 
 ENVIRONMENT = REGIME_CONFIGS['legacy_instant']
 NO_CONTROLLER = {'static_equal', 'static_calibrated', 'static_best_dev', 'shared_fifo', 'v7_moves_off'}
-OCR_CANONICALIZATION = 'page-xml-orientation-5dp-v1'
+OCR_CANONICALIZATION = 'page-xml-excluding-metadata-v1'
+
+
+def read_independent_reference(directory, manifest, pages, models):
+    summary_path = directory / 'summary.json'
+    summary = json.loads(summary_path.read_text())
+    if (summary['archive_sha256'] != manifest['archive_sha256'] or summary['validation_members_read'] != 0
+            or summary['workspace_page_limit'] != 1 or summary['model_sha256'] != models
+            or summary['host']['kernel'] != platform.release()
+            or summary['host']['cpus'] != sorted(os.sched_getaffinity(0))):
+        raise ValueError('Expected a per-page reference from this runner with the same inputs and models')
+    expected_pages = {(page['ppn'], page['page']) for page in pages}
+    expected = {}
+    for work in summary['results_by_work']:
+        for row in work['pages']:
+            key = work['ppn'], row['page']
+            if key not in expected_pages:
+                continue
+            path = directory / row['ocr_path']
+            if key in expected or digest(path) != row['ocr_sha256']:
+                raise ValueError(f'Duplicated or modified independent OCR result: {key}')
+            expected[key] = canonical_output(path)
+    if expected.keys() != expected_pages:
+        raise ValueError('The independent OCR reference lacks requested pages')
+    return expected, digest(summary_path)
 
 
 def initialize_pages(data, output, pages):
@@ -50,7 +73,7 @@ def finish_page(directory, page, expected):
     if len(files) != 1 or files[0].pageId != page_id(page):
         raise ValueError(f'OCR output does not match the page ID: {directory}')
     path = directory / files[0].local_filename
-    canonical = canonical_output(path, normalize_orientation=True)
+    canonical = canonical_output(path)
     if canonical != expected:
         evidence = directory / 'ocr-mismatch'
         evidence.mkdir()
@@ -192,6 +215,7 @@ def main():
     parser.add_argument('--work', required=True, action='append', help='One or more complete development PPNs')
     parser.add_argument('--arm', required=True)
     parser.add_argument('--unit', required=True)
+    parser.add_argument('--reference', type=Path, required=True)
     parser.add_argument('--staff', type=float, nargs=3, default=[69, 69, 69])
     parser.add_argument('--policy-seed', type=int, default=11)
     parser.add_argument('--timeout', type=int, default=1800)
@@ -213,12 +237,12 @@ def main():
     os.environ.update(TESSDATA_PREFIX=str(tessdata), OMP_THREAD_LIMIT='1', OMP_NUM_THREADS='1',
                       OPENBLAS_NUM_THREADS='1', MKL_NUM_THREADS='1')
     profile = json.loads((ROOT / 'development_ocr_summary.json').read_text())
-    if any(digest(tessdata / f) != h for f, h in profile['ocr_environment']['model_sha256'].items()):
+    models = {file.name: digest(file) for file in sorted(tessdata.glob('*.traineddata'))}
+    if models != profile['ocr_environment']['model_sha256']:
         raise ValueError('The model hashes differ from the development reference')
-    with (ROOT / 'development_orientation_hashes.csv').open(newline='') as f:
-        expected = {(r['ppn'], int(r['page'])): r['ocr_canonical_sha256'] for r in csv.DictReader(f)}
-    output.mkdir(parents=True)
     pages = [page for ppn in args.work for page in sorted(works[ppn], key=lambda x: x['page'])]
+    expected, reference_sha256 = read_independent_reference(args.reference, manifest, pages, models)
+    output.mkdir(parents=True)
     workspaces = initialize_pages(data, output, pages)
     tick_seconds = protocol['controller_interface']['tick_seconds']
     mean_cpu = sum(profile['stage_cpu_seconds'].values()) / (3 * profile['pages_checked'])
@@ -232,6 +256,7 @@ def main():
     result.update({
         'archive_sha256': manifest['archive_sha256'], 'works': args.work, 'validation_members_read': 0,
         'ocr_canonicalization': OCR_CANONICALIZATION,
+        'reference_summary_sha256': reference_sha256,
         'kernel': platform.release(), 'cpu_affinity': sorted(os.sched_getaffinity(0)), 'units_per_page': units_per_page,
         'policy_seed': args.policy_seed, 'tick_seconds': tick_seconds,
     })

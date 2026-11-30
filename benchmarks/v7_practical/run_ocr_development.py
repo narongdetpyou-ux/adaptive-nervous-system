@@ -129,15 +129,17 @@ def main():
     parser.add_argument('tessdata', type=Path)
     parser.add_argument('output', type=Path)
     parser.add_argument('--jobs', type=int, choices=(1, 2, 3, 4), default=4)
-    parser.add_argument('--work', help='Run one declared development PPN for setup checks')
+    parser.add_argument('--work', action='append', help='Run only the selected development PPNs')
     parser.add_argument('--workspace-page-limit', type=int, help='Split development output into smaller METS workspaces')
     args = parser.parse_args()
     if args.workspace_page_limit is not None and args.workspace_page_limit < 1:
         parser.error('--workspace-page-limit must be positive')
     data, tessdata, output = (p.resolve() for p in (args.development, args.tessdata, args.output))
     manifest, works = verify_manifest(data)
-    if args.work is not None:
-        works = {args.work: works[args.work]}
+    if args.work:
+        if len(set(args.work)) != len(args.work) or not set(args.work) <= works.keys():
+            parser.error('--work must select unique development PPNs')
+        works = {ppn: works[ppn] for ppn in args.work}
     for _, processor, *_ in STAGES:
         if shutil.which(processor) is None:
             raise FileNotFoundError(f'Activate the OCR-D environment: {processor} not found')

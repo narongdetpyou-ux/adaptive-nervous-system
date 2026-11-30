@@ -7,13 +7,15 @@ on:
       - .github/workflows/v7-ocr-development.yml
       - benchmarks/v7_practical/audit_development_outputs.py
       - benchmarks/v7_practical/cgroup_ocr.py
-      - benchmarks/v7_practical/development_orientation_hashes.csv
       - benchmarks/v7_practical/run_live_development.py
       - benchmarks/v7_practical/run_ocr_development.py
       - benchmarks/v7_practical/screen_development.py
 
 permissions:
   contents: read
+
+env:
+  LC_ALL: C.UTF-8
 
 concurrency:
   group: v7-ocr-development
@@ -62,11 +64,9 @@ jobs:
           python -m pip freeze > .v7-local/diagnostics/requirements.txt
           python -c 'from tesserocr import tesseract_version; print(tesseract_version())' > .v7-local/diagnostics/tesseract.txt
           python benchmarks/v7_practical/run_ocr_development.py \
-            .v7-local/development .v7-local/tessdata .v7-local/diagnostics/grouped \
-            --jobs 1 --work PPN749899069
-          python benchmarks/v7_practical/run_ocr_development.py \
-            .v7-local/development .v7-local/tessdata .v7-local/diagnostics/per-page \
-            --jobs 1 --work PPN749899069 --workspace-page-limit 1
+            .v7-local/development .v7-local/tessdata .v7-local/diagnostics/reference \
+            --jobs 4 --workspace-page-limit 1 --work PPN749899069 --work PPN799145335 \
+            --work PPN879249315 --work PPN781556694 --work PPN735780412
       - name: Run real OCR-D under kernel quotas
         run: |
           source .v7-local/venv/bin/activate
@@ -77,11 +77,12 @@ jobs:
             local service_args=(
               --wait --pipe --collect --quiet --unit="$service"
               --property=Delegate=cpu --property="User=$(id -un)"
-              --working-directory="$GITHUB_WORKSPACE" --setenv="PATH=$PATH"
+              --working-directory="$GITHUB_WORKSPACE" --setenv="PATH=$PATH" --setenv="LC_ALL=$LC_ALL"
             )
             local run_args=(
               "$GITHUB_WORKSPACE/.v7-local/venv/bin/python" benchmarks/v7_practical/run_live_development.py
               .v7-local/development .v7-local/tessdata ".v7-local/timing/$batch-$arm"
+              --reference .v7-local/diagnostics/reference
               --unit "$service" --arm "$arm"
             )
             sudo systemd-run "${service_args[@]}" "${run_args[@]}" "$@"

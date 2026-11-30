@@ -25,7 +25,7 @@ def summarize(root):
                     or record['validation_members_read'] != 0 or len(record['pages']) != page_count
                     or observed != expected or any(record[key] != reference[key] for key in (
                         'archive_sha256', 'cpu_affinity', 'kernel', 'works', 'units_per_page', 'tick_seconds',
-                        'ocr_canonicalization',
+                        'ocr_canonicalization', 'reference_summary_sha256',
                     ))):
                 raise ValueError(f'Unmatched or invalid live arm: {name}/{arm}')
         candidate = records['v7_candidate']
