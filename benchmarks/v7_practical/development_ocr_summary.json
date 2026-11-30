@@ -1,0 +1,586 @@
+{
+  "status": "DEVELOPMENT_COMPLETE",
+  "proof_status": "NOT_EVALUATED",
+  "source_doi": "10.5281/zenodo.17395956",
+  "archive_sha256": "19490ee8b2f945d44bbbca053f931c0e18678513838f486184e4a325c3223975",
+  "validation_members_read": 0,
+  "work_count": 19,
+  "pages_checked": 121,
+  "character_edits": 37987,
+  "reference_graphemes": 227145,
+  "development_cer": 0.16723678707433579,
+  "ocr_environment": {
+    "versions": {
+      "ocrd": "3.13.3",
+      "ocrd-tesserocr": "0.21.2",
+      "tesserocr": "2.13.0",
+      "dinglehopper": "0.11.0"
+    },
+    "native_tesseract": "tesseract 5.5.4",
+    "model_sha256": {
+      "Fraktur.traineddata": "29a867a25f1b00a5e9827356582515619d5102688bc1d14015789c78941116ee",
+      "eng.traineddata": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+      "osd.traineddata": "9cf5d576fcc47564f11265841e5ca839001e7e6f38ff7f7aacf46d15a96b00ff"
+    },
+    "stages": {
+      "binarize": [
+        "ocrd-tesserocr-binarize",
+        "-I",
+        "OCR-D-IMG",
+        "-O",
+        "OCR-D-BIN"
+      ],
+      "layout": [
+        "ocrd-tesserocr-segment",
+        "-I",
+        "OCR-D-BIN",
+        "-O",
+        "OCR-D-SEG",
+        "-P",
+        "find_tables",
+        "false",
+        "-P",
+        "shrink_polygons",
+        "true"
+      ],
+      "recognize": [
+        "ocrd-tesserocr-recognize",
+        "-I",
+        "OCR-D-SEG",
+        "-O",
+        "OCR-D-OCR",
+        "-P",
+        "model",
+        "Fraktur",
+        "-P",
+        "segmentation_level",
+        "none",
+        "-P",
+        "textequiv_level",
+        "line"
+      ]
+    }
+  },
+  "mode": "sharded",
+  "canonical_repeat": {
+    "ppn": "PPN749899069",
+    "matched_pages": 4,
+    "total_pages": 4
+  },
+  "stage_quotas_applied_to_ocr": false,
+  "workspaces": [
+    {
+      "ppn": "PPN657601357",
+      "layout": "single_workspace",
+      "page_count": 4,
+      "workspaces": [
+        {
+          "workspace": "PPN657601357",
+          "durations": {
+            "binarize": {
+              "processor_wall_seconds": 2.700735,
+              "processor_cpu_seconds": 2.682708
+            },
+            "layout": {
+              "processor_wall_seconds": 22.5021,
+              "processor_cpu_seconds": 22.357624
+            },
+            "recognize": {
+              "processor_wall_seconds": 17.120443,
+              "processor_cpu_seconds": 17.059203
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ppn": "PPN68232602X",
+      "layout": "single_workspace",
+      "page_count": 4,
+      "workspaces": [
+        {
+          "workspace": "PPN68232602X",
+          "durations": {
+            "binarize": {
+              "processor_wall_seconds": 3.906345,
+              "processor_cpu_seconds": 3.791208
+            },
+            "layout": {
+              "processor_wall_seconds": 13.533927,
+              "processor_cpu_seconds": 13.457059
+            },
+            "recognize": {
+              "processor_wall_seconds": 11.454366,
+              "processor_cpu_seconds": 11.435298
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ppn": "PPN688358799",
+      "layout": "single_workspace",
+      "page_count": 4,
+      "workspaces": [
+        {
+          "workspace": "PPN688358799",
+          "durations": {
+            "binarize": {
+              "processor_wall_seconds": 2.508609,
+              "processor_cpu_seconds": 2.482132
+            },
+            "layout": {
+              "processor_wall_seconds": 13.975943,
+              "processor_cpu_seconds": 13.925205
+            },
+            "recognize": {
+              "processor_wall_seconds": 12.88054,
+              "processor_cpu_seconds": 12.82746
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ppn": "PPN699887615",
+      "layout": "single_workspace",
+      "page_count": 4,
+      "workspaces": [
+        {
+          "workspace": "PPN699887615",
+          "durations": {
+            "binarize": {
+              "processor_wall_seconds": 3.660964,
+              "processor_cpu_seconds": 3.612269
+            },
+            "layout": {
+              "processor_wall_seconds": 19.272615,
+              "processor_cpu_seconds": 19.229653
+            },
+            "recognize": {
+              "processor_wall_seconds": 18.447951,
+              "processor_cpu_seconds": 18.364818
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ppn": "PPN715370375",
+      "layout": "single_workspace",
+      "page_count": 4,
+      "workspaces": [
+        {
+          "workspace": "PPN715370375",
+          "durations": {
+            "binarize": {
+              "processor_wall_seconds": 2.525545,
+              "processor_cpu_seconds": 2.512883
+            },
+            "layout": {
+              "processor_wall_seconds": 32.798096,
+              "processor_cpu_seconds": 32.748539
+            },
+            "recognize": {
+              "processor_wall_seconds": 21.726882,
+              "processor_cpu_seconds": 21.66114
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ppn": "PPN73075507X",
+      "layout": "single_workspace",
+      "page_count": 4,
+      "workspaces": [
+        {
+          "workspace": "PPN73075507X",
+          "durations": {
+            "binarize": {
+              "processor_wall_seconds": 2.522234,
+              "processor_cpu_seconds": 2.511443
+            },
+            "layout": {
+              "processor_wall_seconds": 13.123914,
+              "processor_cpu_seconds": 13.079712
+            },
+            "recognize": {
+              "processor_wall_seconds": 9.29039,
+              "processor_cpu_seconds": 9.261518
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ppn": "PPN735780412",
+      "layout": "sharded",
+      "page_count": 49,
+      "workspaces": [
+        {
+          "workspace": "PPN735780412-001",
+          "durations": {
+            "binarize": {
+              "processor_wall_seconds": 23.81233,
+              "processor_cpu_seconds": 23.620587
+            },
+            "layout": {
+              "processor_wall_seconds": 180.722186,
+              "processor_cpu_seconds": 180.236514
+            },
+            "recognize": {
+              "processor_wall_seconds": 98.080087,
+              "processor_cpu_seconds": 97.691437
+            }
+          }
+        },
+        {
+          "workspace": "PPN735780412-002",
+          "durations": {
+            "binarize": {
+              "processor_wall_seconds": 34.876439,
+              "processor_cpu_seconds": 34.337205
+            },
+            "layout": {
+              "processor_wall_seconds": 213.408337,
+              "processor_cpu_seconds": 211.610784
+            },
+            "recognize": {
+              "processor_wall_seconds": 97.291709,
+              "processor_cpu_seconds": 97.25443
+            }
+          }
+        },
+        {
+          "workspace": "PPN735780412-003",
+          "durations": {
+            "binarize": {
+              "processor_wall_seconds": 23.713253,
+              "processor_cpu_seconds": 23.649911
+            },
+            "layout": {
+              "processor_wall_seconds": 127.027556,
+              "processor_cpu_seconds": 126.651592
+            },
+            "recognize": {
+              "processor_wall_seconds": 102.125552,
+              "processor_cpu_seconds": 101.70399
+            }
+          }
+        },
+        {
+          "workspace": "PPN735780412-004",
+          "durations": {
+            "binarize": {
+              "processor_wall_seconds": 29.106162,
+              "processor_cpu_seconds": 28.960313
+            },
+            "layout": {
+              "processor_wall_seconds": 147.744292,
+              "processor_cpu_seconds": 147.35067
+            },
+            "recognize": {
+              "processor_wall_seconds": 85.813588,
+              "processor_cpu_seconds": 85.560603
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ppn": "PPN749899069",
+      "layout": "single_workspace",
+      "page_count": 4,
+      "workspaces": [
+        {
+          "workspace": "PPN749899069",
+          "durations": {
+            "binarize": {
+              "processor_wall_seconds": 2.136991,
+              "processor_cpu_seconds": 2.121006
+            },
+            "layout": {
+              "processor_wall_seconds": 14.38671,
+              "processor_cpu_seconds": 14.370009
+            },
+            "recognize": {
+              "processor_wall_seconds": 9.607648,
+              "processor_cpu_seconds": 9.57787
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ppn": "PPN77478492X",
+      "layout": "single_workspace",
+      "page_count": 4,
+      "workspaces": [
+        {
+          "workspace": "PPN77478492X",
+          "durations": {
+            "binarize": {
+              "processor_wall_seconds": 3.175029,
+              "processor_cpu_seconds": 3.17212
+            },
+            "layout": {
+              "processor_wall_seconds": 42.361036,
+              "processor_cpu_seconds": 42.285692
+            },
+            "recognize": {
+              "processor_wall_seconds": 22.498852,
+              "processor_cpu_seconds": 22.432135
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ppn": "PPN781556694",
+      "layout": "single_workspace",
+      "page_count": 4,
+      "workspaces": [
+        {
+          "workspace": "PPN781556694",
+          "durations": {
+            "binarize": {
+              "processor_wall_seconds": 3.812983,
+              "processor_cpu_seconds": 3.800123
+            },
+            "layout": {
+              "processor_wall_seconds": 23.189803,
+              "processor_cpu_seconds": 22.908854
+            },
+            "recognize": {
+              "processor_wall_seconds": 17.718624,
+              "processor_cpu_seconds": 17.641382
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ppn": "PPN799145335",
+      "layout": "single_workspace",
+      "page_count": 4,
+      "workspaces": [
+        {
+          "workspace": "PPN799145335",
+          "durations": {
+            "binarize": {
+              "processor_wall_seconds": 3.44652,
+              "processor_cpu_seconds": 3.427496
+            },
+            "layout": {
+              "processor_wall_seconds": 21.735111,
+              "processor_cpu_seconds": 21.685662
+            },
+            "recognize": {
+              "processor_wall_seconds": 18.664056,
+              "processor_cpu_seconds": 18.631414
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ppn": "PPN816221448",
+      "layout": "single_workspace",
+      "page_count": 4,
+      "workspaces": [
+        {
+          "workspace": "PPN816221448",
+          "durations": {
+            "binarize": {
+              "processor_wall_seconds": 1.689952,
+              "processor_cpu_seconds": 1.678131
+            },
+            "layout": {
+              "processor_wall_seconds": 13.644323,
+              "processor_cpu_seconds": 13.60286
+            },
+            "recognize": {
+              "processor_wall_seconds": 11.91126,
+              "processor_cpu_seconds": 11.88004
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ppn": "PPN821874276",
+      "layout": "single_workspace",
+      "page_count": 4,
+      "workspaces": [
+        {
+          "workspace": "PPN821874276",
+          "durations": {
+            "binarize": {
+              "processor_wall_seconds": 3.64003,
+              "processor_cpu_seconds": 3.626654
+            },
+            "layout": {
+              "processor_wall_seconds": 16.24903,
+              "processor_cpu_seconds": 16.238997
+            },
+            "recognize": {
+              "processor_wall_seconds": 15.166787,
+              "processor_cpu_seconds": 15.165534
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ppn": "PPN82603893X",
+      "layout": "single_workspace",
+      "page_count": 4,
+      "workspaces": [
+        {
+          "workspace": "PPN82603893X",
+          "durations": {
+            "binarize": {
+              "processor_wall_seconds": 2.582678,
+              "processor_cpu_seconds": 2.56235
+            },
+            "layout": {
+              "processor_wall_seconds": 18.246352,
+              "processor_cpu_seconds": 18.169274
+            },
+            "recognize": {
+              "processor_wall_seconds": 14.460193,
+              "processor_cpu_seconds": 14.392552
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ppn": "PPN829371303",
+      "layout": "single_workspace",
+      "page_count": 4,
+      "workspaces": [
+        {
+          "workspace": "PPN829371303",
+          "durations": {
+            "binarize": {
+              "processor_wall_seconds": 3.681295,
+              "processor_cpu_seconds": 3.658935
+            },
+            "layout": {
+              "processor_wall_seconds": 20.848287,
+              "processor_cpu_seconds": 20.793651
+            },
+            "recognize": {
+              "processor_wall_seconds": 16.745818,
+              "processor_cpu_seconds": 16.66389
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ppn": "PPN835086410",
+      "layout": "single_workspace",
+      "page_count": 4,
+      "workspaces": [
+        {
+          "workspace": "PPN835086410",
+          "durations": {
+            "binarize": {
+              "processor_wall_seconds": 1.791959,
+              "processor_cpu_seconds": 1.772133
+            },
+            "layout": {
+              "processor_wall_seconds": 17.884758,
+              "processor_cpu_seconds": 17.837553
+            },
+            "recognize": {
+              "processor_wall_seconds": 13.054462,
+              "processor_cpu_seconds": 13.04517
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ppn": "PPN84633089X",
+      "layout": "single_workspace",
+      "page_count": 4,
+      "workspaces": [
+        {
+          "workspace": "PPN84633089X",
+          "durations": {
+            "binarize": {
+              "processor_wall_seconds": 1.873404,
+              "processor_cpu_seconds": 1.863785
+            },
+            "layout": {
+              "processor_wall_seconds": 16.304613,
+              "processor_cpu_seconds": 16.249577
+            },
+            "recognize": {
+              "processor_wall_seconds": 12.152314,
+              "processor_cpu_seconds": 12.113562
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ppn": "PPN85859577X",
+      "layout": "single_workspace",
+      "page_count": 4,
+      "workspaces": [
+        {
+          "workspace": "PPN85859577X",
+          "durations": {
+            "binarize": {
+              "processor_wall_seconds": 2.305214,
+              "processor_cpu_seconds": 2.262671
+            },
+            "layout": {
+              "processor_wall_seconds": 24.972738,
+              "processor_cpu_seconds": 24.903885
+            },
+            "recognize": {
+              "processor_wall_seconds": 18.013976,
+              "processor_cpu_seconds": 17.990285
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ppn": "PPN879249315",
+      "layout": "single_workspace",
+      "page_count": 4,
+      "workspaces": [
+        {
+          "workspace": "PPN879249315",
+          "durations": {
+            "binarize": {
+              "processor_wall_seconds": 3.502144,
+              "processor_cpu_seconds": 3.490571
+            },
+            "layout": {
+              "processor_wall_seconds": 20.655383,
+              "processor_cpu_seconds": 20.623493
+            },
+            "recognize": {
+              "processor_wall_seconds": 11.72328,
+              "processor_cpu_seconds": 11.713665
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "stage_cpu_seconds": {
+    "binarize": 161.596634,
+    "layout": 1030.316859,
+    "recognize": 654.067396
+  },
+  "audit_sha256": "e8ea6754a74a1cc584c40a522aef657428ec0b76f6057ce064437120455ffd30"
+}

@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "kernel": "7.0.0-1020-azure",
+  "cpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "initial": [
+    {
+      "stage": "stage-a",
+      "cpu_max": "20000 100000",
+      "cpu_seconds": 0.420981,
+      "wall_seconds": 2.11727,
+      "throttled_periods": 21
+    },
+    {
+      "stage": "stage-b",
+      "cpu_max": "80000 100000",
+      "cpu_seconds": 1.615395,
+      "wall_seconds": 2.11727,
+      "throttled_periods": 20
+    }
+  ],
+  "swapped": [
+    {
+      "stage": "stage-a",
+      "cpu_max": "80000 100000",
+      "cpu_seconds": 1.626845,
+      "wall_seconds": 2.098496,
+      "throttled_periods": 19
+    },
+    {
+      "stage": "stage-b",
+      "cpu_max": "20000 100000",
+      "cpu_seconds": 0.424753,
+      "wall_seconds": 2.098496,
+      "throttled_periods": 21
+    }
+  ],
+  "run_url": "https://github.com/narongdetpyou-ux/adaptive-nervous-system/actions/runs/46429125087/job/141883830931",
+  "commit": "d86411176c0acbc404a5fcea8630efd2bcae7c20"
+}

@@ -77,26 +77,11 @@ def page_id(page):
     return f'P{page["page"]:08}'
 
 
-def run_work(job):
-    data, output, ppn, pages = job
-    directory = output / ppn
-    workspace = Resolver().workspace_from_nothing(str(directory))
-    img = directory / 'OCR-D-IMG'
-    img.mkdir()
-    for page in pages:
-        pid = page_id(page)
-        name = f'OCR-D-IMG/{pid}.tif'
-        shutil.copyfile(data / page['tif']['file'], directory / name)
-        workspace.add_file(
-            'OCR-D-IMG', page_id=pid, file_id=f'OCR-D-IMG_{pid}', local_filename=name, mimetype='image/tiff',
-        )
-    workspace.save_mets()
-
-    durations = {stage[0]: run_stage(directory, stage) for stage in STAGES}
+def check_outputs(data, output, directory, pages):
     completed = Resolver().workspace_from_url(str(directory / 'mets.xml'))
     files = list(completed.mets.find_files(fileGrp='OCR-D-OCR'))
     if len(files) != len(pages) or {file.pageId for file in files} != {page_id(page) for page in pages}:
-        raise ValueError(f'OCR output does not match the input page inventory for {ppn}')
+        raise ValueError(f'OCR output does not match the input page inventory for {directory.name}')
     by_id = {file.pageId: file for file in files}
     results = []
     for page in pages:
@@ -114,8 +99,28 @@ def run_work(job):
             'ocr_path': str(file.relative_to(output)), 'cer': cer if n_chars else None,
             'character_edits': edits, 'cer_denominator': n_chars,
         })
-    print(f'{ppn}: {len(results)} PAGE-XML outputs checked', flush=True)
-    return {'ppn': ppn, 'durations': durations, 'pages': results}
+    return results
+
+
+def run_work(job):
+    data, output, ppn, workspace_id, pages = job
+    directory = output / workspace_id
+    workspace = Resolver().workspace_from_nothing(str(directory))
+    img = directory / 'OCR-D-IMG'
+    img.mkdir()
+    for page in pages:
+        pid = page_id(page)
+        name = f'OCR-D-IMG/{pid}.tif'
+        shutil.copyfile(data / page['tif']['file'], directory / name)
+        workspace.add_file(
+            'OCR-D-IMG', page_id=pid, file_id=f'OCR-D-IMG_{pid}', local_filename=name, mimetype='image/tiff',
+        )
+    workspace.save_mets()
+
+    durations = {stage[0]: run_stage(directory, stage) for stage in STAGES}
+    results = check_outputs(data, output, directory, pages)
+    print(f'{workspace_id}: {len(results)} PAGE-XML outputs checked', flush=True)
+    return {'ppn': ppn, 'workspace': workspace_id, 'durations': durations, 'pages': results}
 
 
 def main():
@@ -125,7 +130,10 @@ def main():
     parser.add_argument('output', type=Path)
     parser.add_argument('--jobs', type=int, choices=(1, 2, 3, 4), default=4)
     parser.add_argument('--work', help='Run one declared development PPN for setup checks')
+    parser.add_argument('--workspace-page-limit', type=int, help='Split development output into smaller METS workspaces')
     args = parser.parse_args()
+    if args.workspace_page_limit is not None and args.workspace_page_limit < 1:
+        parser.error('--workspace-page-limit must be positive')
     data, tessdata, output = (p.resolve() for p in (args.development, args.tessdata, args.output))
     manifest, works = verify_manifest(data)
     if args.work is not None:
@@ -144,7 +152,12 @@ def main():
     if 'Fraktur.traineddata' not in models or 'osd.traineddata' not in models:
         raise ValueError('The development configuration requires Fraktur and osd models')
     output.mkdir(parents=True)
-    jobs = [(data, output, ppn, pages) for ppn, pages in sorted(works.items())]
+    jobs = []
+    for ppn, pages in sorted(works.items()):
+        size = args.workspace_page_limit or len(pages)
+        for start in range(0, len(pages), size):
+            workspace_id = f'{ppn}-{1 + start // size:03}' if size < len(pages) else ppn
+            jobs.append((data, output, ppn, workspace_id, pages[start:start + size]))
     started = perf_counter()
     with ProcessPoolExecutor(max_workers=args.jobs) as pool:
         results = list(pool.map(run_work, jobs))
@@ -165,7 +178,9 @@ def main():
         'model_sha256': models,
         'stages': {name: [tool, '-I', group_in, '-O', group_out, *config]
                    for name, tool, group_in, group_out, config in STAGES},
-        'jobs': args.jobs, 'works_completed': len(results), 'pages_completed': len(results_pages),
+        'jobs': args.jobs, 'workspace_page_limit': args.workspace_page_limit,
+        'works_completed': len({work['ppn'] for work in results}), 'workspaces_completed': len(results),
+        'pages_completed': len(results_pages),
         'wall_seconds_including_setup_and_scoring': round(duration, 6),
         'development_cer': aggregate / denominator if denominator else None,
         'cer_denominator': denominator, 'results_by_work': results,

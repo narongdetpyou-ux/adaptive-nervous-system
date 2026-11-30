@@ -1,0 +1,143 @@
+{
+  "mode": "archived_observations_only",
+  "moves_applied": 0,
+  "runs": {
+    "fast_shift": {
+      "proposals": [],
+      "reasons": {
+        "insufficient_samples": 2,
+        "no_safe_pair": 40,
+        "warmup_or_dwell": 24
+      },
+      "ticks": 66
+    },
+    "size_shift": {
+      "proposals": [
+        {
+          "delta": [
+            -7.0,
+            0.0,
+            7.0
+          ],
+          "donor_headroom_units": 29.773025,
+          "from_stage": 0,
+          "reason": "corroborated_cpu_pressure",
+          "tick": 36,
+          "to_stage": 2
+        },
+        {
+          "delta": [
+            -7.0,
+            0.0,
+            7.0
+          ],
+          "donor_headroom_units": 23.077045,
+          "from_stage": 0,
+          "reason": "corroborated_cpu_pressure",
+          "tick": 37,
+          "to_stage": 2
+        },
+        {
+          "delta": [
+            0.0,
+            -7.0,
+            7.0
+          ],
+          "donor_headroom_units": 28.968272,
+          "from_stage": 1,
+          "reason": "corroborated_cpu_pressure",
+          "tick": 41,
+          "to_stage": 2
+        },
+        {
+          "delta": [
+            0.0,
+            -7.0,
+            7.0
+          ],
+          "donor_headroom_units": 60.351538,
+          "from_stage": 1,
+          "reason": "corroborated_cpu_pressure",
+          "tick": 42,
+          "to_stage": 2
+        },
+        {
+          "delta": [
+            0.0,
+            -7.0,
+            7.0
+          ],
+          "donor_headroom_units": 32.50193,
+          "from_stage": 1,
+          "reason": "corroborated_cpu_pressure",
+          "tick": 43,
+          "to_stage": 2
+        },
+        {
+          "delta": [
+            0.0,
+            -7.0,
+            7.0
+          ],
+          "donor_headroom_units": 77.0,
+          "from_stage": 1,
+          "reason": "corroborated_cpu_pressure",
+          "tick": 67,
+          "to_stage": 2
+        },
+        {
+          "delta": [
+            0.0,
+            -7.0,
+            7.0
+          ],
+          "donor_headroom_units": 77.0,
+          "from_stage": 1,
+          "reason": "corroborated_cpu_pressure",
+          "tick": 68,
+          "to_stage": 2
+        },
+        {
+          "delta": [
+            0.0,
+            -7.0,
+            7.0
+          ],
+          "donor_headroom_units": 77.0,
+          "from_stage": 1,
+          "reason": "corroborated_cpu_pressure",
+          "tick": 69,
+          "to_stage": 2
+        },
+        {
+          "delta": [
+            0.0,
+            -7.0,
+            7.0
+          ],
+          "donor_headroom_units": 77.0,
+          "from_stage": 1,
+          "reason": "corroborated_cpu_pressure",
+          "tick": 70,
+          "to_stage": 2
+        }
+      ],
+      "reasons": {
+        "corroborated_cpu_pressure": 9,
+        "insufficient_samples": 2,
+        "no_safe_pair": 50,
+        "warmup_or_dwell": 10
+      },
+      "ticks": 71
+    },
+    "stage_fault": {
+      "proposals": [],
+      "reasons": {
+        "insufficient_samples": 2,
+        "no_safe_pair": 60,
+        "warmup_or_dwell": 3
+      },
+      "ticks": 65
+    }
+  }
+}
