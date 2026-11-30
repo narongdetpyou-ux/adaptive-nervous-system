@@ -25,6 +25,7 @@ from v4_environment import REGIME_CONFIGS, project_action
 
 ENVIRONMENT = REGIME_CONFIGS['legacy_instant']
 NO_CONTROLLER = {'static_equal', 'static_calibrated', 'static_best_dev', 'shared_fifo', 'v7_moves_off'}
+OCR_CANONICALIZATION = 'page-xml-orientation-5dp-v1'
 
 
 def initialize_pages(data, output, pages):
@@ -49,7 +50,7 @@ def finish_page(directory, page, expected):
     if len(files) != 1 or files[0].pageId != page_id(page):
         raise ValueError(f'OCR output does not match the page ID: {directory}')
     path = directory / files[0].local_filename
-    canonical = canonical_output(path)
+    canonical = canonical_output(path, normalize_orientation=True)
     if canonical != expected:
         evidence = directory / 'ocr-mismatch'
         evidence.mkdir()
@@ -214,7 +215,7 @@ def main():
     profile = json.loads((ROOT / 'development_ocr_summary.json').read_text())
     if any(digest(tessdata / f) != h for f, h in profile['ocr_environment']['model_sha256'].items()):
         raise ValueError('The model hashes differ from the development reference')
-    with (ROOT / 'development_page_hashes.csv').open(newline='') as f:
+    with (ROOT / 'development_orientation_hashes.csv').open(newline='') as f:
         expected = {(r['ppn'], int(r['page'])): r['ocr_canonical_sha256'] for r in csv.DictReader(f)}
     output.mkdir(parents=True)
     pages = [page for ppn in args.work for page in sorted(works[ppn], key=lambda x: x['page'])]
@@ -230,6 +231,7 @@ def main():
         groups.close()
     result.update({
         'archive_sha256': manifest['archive_sha256'], 'works': args.work, 'validation_members_read': 0,
+        'ocr_canonicalization': OCR_CANONICALIZATION,
         'kernel': platform.release(), 'cpu_affinity': sorted(os.sched_getaffinity(0)), 'units_per_page': units_per_page,
         'policy_seed': args.policy_seed, 'tick_seconds': tick_seconds,
     })

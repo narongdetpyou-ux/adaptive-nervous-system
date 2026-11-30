@@ -7,6 +7,7 @@ on:
       - .github/workflows/v7-ocr-development.yml
       - benchmarks/v7_practical/audit_development_outputs.py
       - benchmarks/v7_practical/cgroup_ocr.py
+      - benchmarks/v7_practical/development_orientation_hashes.csv
       - benchmarks/v7_practical/run_live_development.py
       - benchmarks/v7_practical/run_ocr_development.py
       - benchmarks/v7_practical/screen_development.py
