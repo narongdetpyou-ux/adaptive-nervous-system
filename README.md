@@ -108,6 +108,8 @@ python benchmarks/mosaic_v1/check_results.py
 
 ทุกรุ่นทดลองในแบบจำลอง เปิดเอกสารของรุ่นเก่าเมื่อต้องการรายละเอียดเท่านั้น
 
+[วิวัฒนาการของโปรเจกต์ Adaptive Nervous System (ANS)](docs/PROJECT_EVOLUTION_TH.md) เล่าประวัติตั้งแต่รุ่นแรกจนถึงการทดลอง Mosaic และ OSM พร้อมลิงก์หลักฐาน
+
 | รุ่น | สิ่งที่ลอง | ผล | เอกสาร |
 |---|---|---|---|
 | v0.1 | ตัวตัดสินใจ ABC Causal Service บน Neuron Flow | มีงานค้างมากกว่าการไม่ย้าย (Static) 45.69% การสำรวจตัวกรองภายหลังพบงานค้างมากกว่า Static 3.56% | [README_v010.md](simulation/README_v010.md) |
@@ -138,6 +140,7 @@ python benchmarks/mosaic_v1/check_results.py
 | [`benchmarks/mosaic_limits_v1/`](benchmarks/mosaic_limits_v1/README.md) | ชุดทดสอบ Mosaic Stage Limits v1 ที่แต่ละขั้นมีขีดจำกัด CPU ของตัวเอง รวมประกาศเกณฑ์ บันทึกการตรึง ผลจำลองซ้ำ และผลรันจริง 12 รอบ |
 | [`benchmarks/osm_pregrant/`](benchmarks/osm_pregrant/README.md) | ตัวเผยแพร่แผนที่ OSM ตามลำดับ ชุดทดสอบเริ่มซ้ำ และหลักฐานเปรียบเทียบนโยบายกันยายน–ตุลาคม |
 | [`pilots/`](pilots/m101/README.md) | pilot ภาพ M101 ที่ใช้กำหนดชุดทดสอบ |
+| [`docs/`](docs/PROJECT_EVOLUTION_TH.md) | รายงานประวัติที่ครอบคลุมหลายรุ่นและหลายชุดทดลอง |
 | `.github/` | CI, แม่แบบ PR และ Dependabot |
 
 ที่รากมีเพียงโฟลเดอร์ข้างบน, หน้านี้ (`README.md`), `LICENSE`, `AGENTS.md`, `CONTRIBUTING.md`, `.gitattributes` และ `.gitignore`
