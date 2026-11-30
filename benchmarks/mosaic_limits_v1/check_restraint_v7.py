@@ -106,7 +106,7 @@ def development(workers):
     }
     return {
         'streams': len(trials), 'arms': summaries, 'checks': checks, 'advance': all(checks.values()),
-        'calibration': {'products': len(profile), 'split': split, 'mean_cpu_seconds_per_tile': means},
+        'calibration': {'products': len(profile), 'split': split, 'mean_single_core_seconds_per_tile': means},
     }
 
 

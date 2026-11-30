@@ -269,7 +269,7 @@
       }
     },
     "calibration": {
-      "mean_cpu_seconds_per_tile": [
+      "mean_single_core_seconds_per_tile": [
         0.47660807997222165,
         0.38443833023609386,
         0.6518804484582953
