@@ -18,8 +18,6 @@ import numpy as np
 
 from cgroup_ocr import CPU_COUNT
 from pool_policy import RemainingWorkPolicy
-from run_live_development import finish_page, initialize_pages, read_independent_reference
-from run_ocr_development import ROOT, STAGES, digest, verify_manifest
 
 
 ARMS = ('cli_fifo', 'pool_fifo', 'v7_pool')
@@ -54,6 +52,8 @@ def log_stage(path):
 
 
 def worker_stage(directory, stage, reuse):
+    from run_ocr_development import STAGES
+
     name, command, group_in, group_out, parameters = STAGES[stage]
     args = ['-m', 'mets.xml', '-I', group_in, '-O', group_out, *parameters]
     started = process_time()
@@ -81,6 +81,9 @@ def children_cpu_seconds():
 
 
 def run_batch(arm, pages, directories, reference, timeout):
+    from run_live_development import finish_page
+    from run_ocr_development import STAGES
+
     queues = [list(range(len(pages))), [], []]
     running = [{}, {}, {}]
     done = {}
@@ -152,6 +155,10 @@ def main():
         parser.error('Set affinity to exactly four logical CPUs for all methods and the reference')
     os.environ.update(TESSDATA_PREFIX=str(tessdata), OMP_THREAD_LIMIT='1', OMP_NUM_THREADS='1',
                       OPENBLAS_NUM_THREADS='1', MKL_NUM_THREADS='1')
+    # tesserocr resolves its default data directory when the module is imported.
+    from run_live_development import initialize_pages, read_independent_reference
+    from run_ocr_development import ROOT, digest, verify_manifest
+
     manifest, works = verify_manifest(data)
     models = {file.name: digest(file) for file in sorted(tessdata.glob('*.traineddata'))}
     profile = json.loads((ROOT / 'development_ocr_summary.json').read_text())
