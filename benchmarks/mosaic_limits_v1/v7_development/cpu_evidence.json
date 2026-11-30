@@ -1,0 +1,330 @@
+{
+  "fast_shift/capacity_balance": {
+    "decision_branches_with_a_possible_move": {
+      "locked": 1
+    },
+    "first_tick_by_direction": {
+      "background->delivery": 21,
+      "projection->delivery": 21
+    },
+    "headroom_intervals_by_stage": {
+      "background": 7,
+      "delivery": 7,
+      "projection": 9
+    },
+    "intervals_with_a_possible_move": 1,
+    "measured_intervals": 64,
+    "possible_moves_by_direction": {
+      "background->delivery": 1,
+      "projection->delivery": 1
+    },
+    "pressure_intervals_by_stage": {
+      "delivery": 27,
+      "projection": 23
+    },
+    "unmeasured_intervals": 0,
+    "work_units_per_cpu_second": {
+      "background": 1395.509,
+      "delivery": 796.365,
+      "projection": 1110.45
+    }
+  },
+  "fast_shift/static": {
+    "decision_branches_with_a_possible_move": {
+      "fixed": 1
+    },
+    "first_tick_by_direction": {
+      "background->delivery": 21,
+      "projection->delivery": 21
+    },
+    "headroom_intervals_by_stage": {
+      "background": 8,
+      "delivery": 3,
+      "projection": 14
+    },
+    "intervals_with_a_possible_move": 1,
+    "measured_intervals": 65,
+    "possible_moves_by_direction": {
+      "background->delivery": 1,
+      "projection->delivery": 1
+    },
+    "pressure_intervals_by_stage": {
+      "delivery": 38,
+      "projection": 8
+    },
+    "unmeasured_intervals": 0,
+    "work_units_per_cpu_second": {
+      "background": 1416.411,
+      "delivery": 802.583,
+      "projection": 1121.773
+    }
+  },
+  "fast_shift/static_best": {
+    "decision_branches_with_a_possible_move": {},
+    "first_tick_by_direction": {},
+    "headroom_intervals_by_stage": {
+      "background": 6,
+      "delivery": 6,
+      "projection": 8
+    },
+    "intervals_with_a_possible_move": 0,
+    "measured_intervals": 64,
+    "possible_moves_by_direction": {},
+    "pressure_intervals_by_stage": {
+      "background": 12,
+      "delivery": 11,
+      "projection": 18
+    },
+    "unmeasured_intervals": 0,
+    "work_units_per_cpu_second": {
+      "background": 1328.982,
+      "delivery": 792.489,
+      "projection": 1075.452
+    }
+  },
+  "fast_shift/v6_full": {
+    "decision_branches_with_a_possible_move": {},
+    "first_tick_by_direction": {},
+    "headroom_intervals_by_stage": {
+      "background": 7,
+      "delivery": 4,
+      "projection": 11
+    },
+    "intervals_with_a_possible_move": 0,
+    "measured_intervals": 65,
+    "possible_moves_by_direction": {},
+    "pressure_intervals_by_stage": {
+      "background": 1,
+      "delivery": 35,
+      "projection": 14
+    },
+    "unmeasured_intervals": 0,
+    "work_units_per_cpu_second": {
+      "background": 1394.275,
+      "delivery": 782.274,
+      "projection": 1094.799
+    }
+  },
+  "size_shift/capacity_balance": {
+    "decision_branches_with_a_possible_move": {
+      "locked": 1
+    },
+    "first_tick_by_direction": {
+      "background->projection": 60
+    },
+    "headroom_intervals_by_stage": {
+      "background": 11,
+      "delivery": 14,
+      "projection": 9
+    },
+    "intervals_with_a_possible_move": 1,
+    "measured_intervals": 65,
+    "possible_moves_by_direction": {
+      "background->projection": 1
+    },
+    "pressure_intervals_by_stage": {
+      "delivery": 16,
+      "projection": 31
+    },
+    "unmeasured_intervals": 0,
+    "work_units_per_cpu_second": {
+      "background": 1361.394,
+      "delivery": 814.774,
+      "projection": 1092.313
+    }
+  },
+  "size_shift/static": {
+    "decision_branches_with_a_possible_move": {
+      "fixed": 6
+    },
+    "first_tick_by_direction": {
+      "background->delivery": 42,
+      "projection->delivery": 36
+    },
+    "headroom_intervals_by_stage": {
+      "background": 16,
+      "delivery": 10,
+      "projection": 16
+    },
+    "intervals_with_a_possible_move": 6,
+    "measured_intervals": 69,
+    "possible_moves_by_direction": {
+      "background->delivery": 4,
+      "projection->delivery": 5
+    },
+    "pressure_intervals_by_stage": {
+      "delivery": 42,
+      "projection": 3
+    },
+    "unmeasured_intervals": 0,
+    "work_units_per_cpu_second": {
+      "background": 1327.307,
+      "delivery": 793.147,
+      "projection": 1059.451
+    }
+  },
+  "size_shift/static_best": {
+    "decision_branches_with_a_possible_move": {
+      "fixed": 2
+    },
+    "first_tick_by_direction": {
+      "projection->delivery": 36
+    },
+    "headroom_intervals_by_stage": {
+      "background": 8,
+      "delivery": 7,
+      "projection": 11
+    },
+    "intervals_with_a_possible_move": 2,
+    "measured_intervals": 66,
+    "possible_moves_by_direction": {
+      "projection->delivery": 2
+    },
+    "pressure_intervals_by_stage": {
+      "background": 6,
+      "delivery": 16,
+      "projection": 10
+    },
+    "unmeasured_intervals": 0,
+    "work_units_per_cpu_second": {
+      "background": 1324.297,
+      "delivery": 795.597,
+      "projection": 1062.841
+    }
+  },
+  "size_shift/v6_full": {
+    "decision_branches_with_a_possible_move": {
+      "v6_restrained_hold": 9
+    },
+    "first_tick_by_direction": {
+      "background->delivery": 41,
+      "projection->delivery": 36
+    },
+    "headroom_intervals_by_stage": {
+      "background": 17,
+      "delivery": 9,
+      "projection": 18
+    },
+    "intervals_with_a_possible_move": 9,
+    "measured_intervals": 70,
+    "possible_moves_by_direction": {
+      "background->delivery": 7,
+      "projection->delivery": 6
+    },
+    "pressure_intervals_by_stage": {
+      "delivery": 46,
+      "projection": 2
+    },
+    "unmeasured_intervals": 0,
+    "work_units_per_cpu_second": {
+      "background": 1379.31,
+      "delivery": 809.912,
+      "projection": 1095.919
+    }
+  },
+  "stage_fault/capacity_balance": {
+    "decision_branches_with_a_possible_move": {},
+    "first_tick_by_direction": {},
+    "headroom_intervals_by_stage": {
+      "background": 2,
+      "delivery": 2,
+      "projection": 1
+    },
+    "intervals_with_a_possible_move": 0,
+    "measured_intervals": 65,
+    "possible_moves_by_direction": {},
+    "pressure_intervals_by_stage": {
+      "background": 34,
+      "delivery": 5,
+      "projection": 41
+    },
+    "unmeasured_intervals": 0,
+    "work_units_per_cpu_second": {
+      "background": 1370.078,
+      "delivery": 839.585,
+      "projection": 1107.797
+    }
+  },
+  "stage_fault/static": {
+    "decision_branches_with_a_possible_move": {
+      "fixed": 1
+    },
+    "first_tick_by_direction": {
+      "projection->background": 37
+    },
+    "headroom_intervals_by_stage": {
+      "background": 4,
+      "delivery": 2,
+      "projection": 6
+    },
+    "intervals_with_a_possible_move": 1,
+    "measured_intervals": 64,
+    "possible_moves_by_direction": {
+      "projection->background": 1
+    },
+    "pressure_intervals_by_stage": {
+      "background": 29,
+      "delivery": 23,
+      "projection": 12
+    },
+    "unmeasured_intervals": 0,
+    "work_units_per_cpu_second": {
+      "background": 1362.009,
+      "delivery": 828.532,
+      "projection": 1097.01
+    }
+  },
+  "stage_fault/static_best": {
+    "decision_branches_with_a_possible_move": {
+      "fixed": 1
+    },
+    "first_tick_by_direction": {
+      "projection->background": 53,
+      "projection->delivery": 53
+    },
+    "headroom_intervals_by_stage": {
+      "delivery": 2,
+      "projection": 4
+    },
+    "intervals_with_a_possible_move": 1,
+    "measured_intervals": 64,
+    "possible_moves_by_direction": {
+      "projection->background": 1,
+      "projection->delivery": 1
+    },
+    "pressure_intervals_by_stage": {
+      "background": 41,
+      "delivery": 6,
+      "projection": 14
+    },
+    "unmeasured_intervals": 0,
+    "work_units_per_cpu_second": {
+      "background": 1388.021,
+      "delivery": 843.902,
+      "projection": 1124.161
+    }
+  },
+  "stage_fault/v6_full": {
+    "decision_branches_with_a_possible_move": {},
+    "first_tick_by_direction": {},
+    "headroom_intervals_by_stage": {
+      "background": 4,
+      "delivery": 1,
+      "projection": 5
+    },
+    "intervals_with_a_possible_move": 0,
+    "measured_intervals": 64,
+    "possible_moves_by_direction": {},
+    "pressure_intervals_by_stage": {
+      "background": 28,
+      "delivery": 23,
+      "projection": 13
+    },
+    "unmeasured_intervals": 0,
+    "work_units_per_cpu_second": {
+      "background": 1381.849,
+      "delivery": 836.335,
+      "projection": 1112.336
+    }
+  }
+}
