@@ -1,0 +1,352 @@
+{
+  "source_doi": "10.5281/zenodo.17395956",
+  "verified_csv_sha256": {
+    "OCR-D-GT-VD-SBB-filelisting.csv": "4b507166903a056dea985e60a21b23ab55140e52bc3faaa35a9c932b3522831f",
+    "MappingDirectoryName-PPN.csv": "12aa8100c7d8ac59dfbd73ef37e5e885f3c69084a5cf23904dd002aa3909be73"
+  },
+  "listing_directory_aliases": {
+    "glauanno_66072944X_Erster_Teil_I": "glauanno_66072944X_Erster Teil I"
+  },
+  "paired_page_paths": 348,
+  "distinct_works": 67,
+  "development": {
+    "works": [
+      {
+        "ppn": "PPN735780412",
+        "page_count": 49
+      },
+      {
+        "ppn": "PPN749899069",
+        "page_count": 4
+      },
+      {
+        "ppn": "PPN799145335",
+        "page_count": 4
+      },
+      {
+        "ppn": "PPN879249315",
+        "page_count": 4
+      },
+      {
+        "ppn": "PPN781556694",
+        "page_count": 4
+      },
+      {
+        "ppn": "PPN77478492X",
+        "page_count": 4
+      },
+      {
+        "ppn": "PPN688358799",
+        "page_count": 4
+      },
+      {
+        "ppn": "PPN816221448",
+        "page_count": 4
+      },
+      {
+        "ppn": "PPN68232602X",
+        "page_count": 4
+      },
+      {
+        "ppn": "PPN73075507X",
+        "page_count": 4
+      },
+      {
+        "ppn": "PPN835086410",
+        "page_count": 4
+      },
+      {
+        "ppn": "PPN829371303",
+        "page_count": 4
+      },
+      {
+        "ppn": "PPN821874276",
+        "page_count": 4
+      },
+      {
+        "ppn": "PPN84633089X",
+        "page_count": 4
+      },
+      {
+        "ppn": "PPN85859577X",
+        "page_count": 4
+      },
+      {
+        "ppn": "PPN715370375",
+        "page_count": 4
+      },
+      {
+        "ppn": "PPN657601357",
+        "page_count": 4
+      },
+      {
+        "ppn": "PPN82603893X",
+        "page_count": 4
+      },
+      {
+        "ppn": "PPN699887615",
+        "page_count": 4
+      }
+    ],
+    "page_count": 121
+  },
+  "validation": {
+    "page_count": 227,
+    "batches": [
+      {
+        "id": "sbb-01",
+        "works": [
+          {
+            "ppn": "PPN842599541",
+            "page_count": 4
+          },
+          {
+            "ppn": "PPN799370460",
+            "page_count": 4
+          },
+          {
+            "ppn": "PPN672987120",
+            "page_count": 4
+          },
+          {
+            "ppn": "PPN66333134X",
+            "page_count": 4
+          }
+        ]
+      },
+      {
+        "id": "sbb-02",
+        "works": [
+          {
+            "ppn": "PPN74728217X",
+            "page_count": 4
+          },
+          {
+            "ppn": "PPN66072944X",
+            "page_count": 39
+          },
+          {
+            "ppn": "PPN88125679X",
+            "page_count": 4
+          },
+          {
+            "ppn": "PPN742472647",
+            "page_count": 4
+          }
+        ]
+      },
+      {
+        "id": "sbb-03",
+        "works": [
+          {
+            "ppn": "PPN893988510",
+            "page_count": 4
+          },
+          {
+            "ppn": "PPN665514506",
+            "page_count": 4
+          },
+          {
+            "ppn": "PPN1004849222",
+            "page_count": 4
+          },
+          {
+            "ppn": "PPN770830013",
+            "page_count": 4
+          }
+        ]
+      },
+      {
+        "id": "sbb-04",
+        "works": [
+          {
+            "ppn": "PPN644501537",
+            "page_count": 4
+          },
+          {
+            "ppn": "PPN73862926X",
+            "page_count": 4
+          },
+          {
+            "ppn": "PPN742567524",
+            "page_count": 4
+          },
+          {
+            "ppn": "PPN837425875",
+            "page_count": 4
+          }
+        ]
+      },
+      {
+        "id": "sbb-05",
+        "works": [
+          {
+            "ppn": "PPN789765837",
+            "page_count": 4
+          },
+          {
+            "ppn": "PPN665546211",
+            "page_count": 4
+          },
+          {
+            "ppn": "PPN775844071",
+            "page_count": 4
+          },
+          {
+            "ppn": "PPN718448162",
+            "page_count": 4
+          }
+        ]
+      },
+      {
+        "id": "sbb-06",
+        "works": [
+          {
+            "ppn": "PPN664669336",
+            "page_count": 4
+          },
+          {
+            "ppn": "PPN875683061",
+            "page_count": 4
+          },
+          {
+            "ppn": "PPN816125724",
+            "page_count": 4
+          },
+          {
+            "ppn": "PPN774039221",
+            "page_count": 4
+          }
+        ]
+      },
+      {
+        "id": "sbb-07",
+        "works": [
+          {
+            "ppn": "PPN788606417",
+            "page_count": 4
+          },
+          {
+            "ppn": "PPN771639139",
+            "page_count": 4
+          },
+          {
+            "ppn": "PPN737984279",
+            "page_count": 4
+          },
+          {
+            "ppn": "PPN833990977",
+            "page_count": 4
+          }
+        ]
+      },
+      {
+        "id": "sbb-08",
+        "works": [
+          {
+            "ppn": "PPN852712081",
+            "page_count": 4
+          },
+          {
+            "ppn": "PPN729714144",
+            "page_count": 4
+          },
+          {
+            "ppn": "PPN853804893",
+            "page_count": 4
+          },
+          {
+            "ppn": "PPN782940536",
+            "page_count": 4
+          }
+        ]
+      },
+      {
+        "id": "sbb-09",
+        "works": [
+          {
+            "ppn": "PPN667769218",
+            "page_count": 4
+          },
+          {
+            "ppn": "PPN689809840",
+            "page_count": 4
+          },
+          {
+            "ppn": "PPN766680207",
+            "page_count": 4
+          },
+          {
+            "ppn": "PPN895882426",
+            "page_count": 4
+          }
+        ]
+      },
+      {
+        "id": "sbb-10",
+        "works": [
+          {
+            "ppn": "PPN873039610",
+            "page_count": 4
+          },
+          {
+            "ppn": "PPN630991022",
+            "page_count": 4
+          },
+          {
+            "ppn": "PPN722029500",
+            "page_count": 4
+          },
+          {
+            "ppn": "PPN82562360X",
+            "page_count": 4
+          }
+        ]
+      },
+      {
+        "id": "sbb-11",
+        "works": [
+          {
+            "ppn": "PPN768169569",
+            "page_count": 4
+          },
+          {
+            "ppn": "PPN833603019",
+            "page_count": 4
+          },
+          {
+            "ppn": "PPN65691484X",
+            "page_count": 4
+          },
+          {
+            "ppn": "PPN796229600",
+            "page_count": 4
+          }
+        ]
+      },
+      {
+        "id": "sbb-12",
+        "works": [
+          {
+            "ppn": "PPN877641137",
+            "page_count": 4
+          },
+          {
+            "ppn": "PPN828690723",
+            "page_count": 4
+          },
+          {
+            "ppn": "PPN648826694",
+            "page_count": 4
+          },
+          {
+            "ppn": "PPN867083778",
+            "page_count": 4
+          }
+        ]
+      }
+    ]
+  },
+  "validation_file_contents_checked": false,
+  "ocr_benchmark_started": false
+}

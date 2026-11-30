@@ -1,0 +1,98 @@
+{
+  "protocol": "ans-v7-practical-ocr-d-v1",
+  "state": "DRAFT_BEFORE_DEVELOPMENT",
+  "proof_status": "NOT_EVALUATED",
+  "base_commit": "49af3fed9b470bc6402499109672b7ac17fb1c4e",
+  "candidate": {
+    "id": "v7_candidate",
+    "implementation_commit": null,
+    "freeze_receipt": null
+  },
+  "source": {
+    "name": "OCR-D-GT-VD-SBB",
+    "doi": "10.5281/zenodo.17395956",
+    "record": "https://zenodo.org/records/17395956",
+    "license": "CC-BY-4.0",
+    "archive": "OCR-D-GT-VD-SBB.zip",
+    "published_archive_md5": "757b1fb86979b97847ef86795f06d660",
+    "listing": {
+      "filename": "OCR-D-GT-VD-SBB-filelisting.csv",
+      "sha256": "4b507166903a056dea985e60a21b23ab55140e52bc3faaa35a9c932b3522831f"
+    },
+    "ppn_mapping": {
+      "filename": "MappingDirectoryName-PPN.csv",
+      "sha256": "12aa8100c7d8ac59dfbd73ef37e5e885f3c69084a5cf23904dd002aa3909be73"
+    },
+    "listing_directory_aliases": {
+      "glauanno_66072944X_Erster_Teil_I": "glauanno_66072944X_Erster Teil I"
+    },
+    "pages": 348,
+    "works": 67,
+    "release": "Whole archive work groups in a locally released batch; all listed pages are ready at the measured start of that batch."
+  },
+  "split": {
+    "group_key": "SBB PPN",
+    "salt": "ans-v7-practical-ocr-d-v1",
+    "development_works": 19,
+    "validation_works": 48,
+    "works_per_validation_batch": 4,
+    "validation_batches": 12,
+    "rule": "Development gets the 49-page work and the first 18 four-page works ordered by SHA-256(salt + colon + PPN), with PPN as tiebreaker. Validation gets the other 47 four-page works and the 39-page work. Order validation works by the same hash and take successive groups of four."
+  },
+  "controller_interface": {
+    "pipeline": ["page_preparation", "layout", "text_recognition_and_export"],
+    "cpu_budget": "4 pinned logical CPUs on one host; host, topology, memory, disk, OS and container digests fixed before opening validation",
+    "staff_budget": 207,
+    "tick_seconds": 5,
+    "adaptive_initial_staff": [69, 69, 69],
+    "minimum_stage_staff": 10,
+    "host_receipt": null
+  },
+  "historical_controllers": [
+    {"id": "v01_abc", "version": "v0.1", "implementation": "simulation/simulation.py"},
+    {"id": "v01_persistent", "version": "v0.1 follow-up", "implementation": "simulation/followup.py"},
+    {"id": "capacity_v2", "version": "v0.2", "implementation": "simulation/v5_simulation.py"},
+    {"id": "v3_full", "version": "v0.3", "implementation": "simulation/v5_simulation.py"},
+    {"id": "v4_hybrid", "version": "v0.4 selected", "implementation": "simulation/v5_simulation.py"},
+    {"id": "v5_full", "version": "v0.5", "implementation": "simulation/v5_simulation.py"},
+    {"id": "v6_full", "version": "v0.6", "implementation": "simulation/v6_simulation.py"}
+  ],
+  "other_comparators": [
+    "capacity_balance",
+    "static_equal",
+    "static_calibrated",
+    "static_best_dev",
+    "shared_fifo",
+    "ocrd_native_parallel",
+    "v7_moves_off"
+  ],
+  "measurement": {
+    "paired_blocks_per_batch": 3,
+    "v01_policy_seeds_by_block": [11, 29, 47],
+    "order_seed": 703041,
+    "order_rule": "Use Python random.Random initialized by the integer SHA-256 of order_seed:batch_id:block_number. Sort arm IDs before shuffling blocks 1 and 3. Block 2 reverses block 1 exactly.",
+    "statistics_seed": 703042,
+    "bootstrap_draws": 20000,
+    "percentile_method": "NumPy linear",
+    "independent_rerun_batch": "sbb-01",
+    "primary": "P95 of elapsed time from actual batch release until each page's verified outputs are durably visible",
+    "secondary": ["P99 page completion", "all-pages makespan", "completion of last page within each work", "CPU time", "allocations and move count", "CER"],
+    "pairing": "Median of three complete runs per batch per arm; paired ratios to each comparator across 12 disjoint batches."
+  },
+  "development_baseline_selection": {
+    "static_best_dev": "Choose from the 171 nine-unit grid splits with at least 18 units per stage. Rank by median per-batch P95, then median makespan, then lexicographic allocation.",
+    "ocrd_native_parallel": "Choose from one through four built-in workers using the same development ranking; break exact ties by smaller worker count."
+  },
+  "gates": {
+    "required_validation_batches": 12,
+    "minimum_batches_with_pressure_and_donor_evidence": 3,
+    "p95_median_ratio_max": 0.85,
+    "p95_simultaneous_one_sided_confidence": 0.95,
+    "p95_simultaneous_upper_ratio_max": 0.95,
+    "p99_median_ratio_max": 1.0,
+    "makespan_median_ratio_max": 1.0,
+    "makespan_any_batch_ratio_max": 1.05,
+    "required_correct_pages_fraction": 1.0,
+    "maximum_cer_increase": 0.0
+  }
+}
