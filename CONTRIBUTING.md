@@ -34,8 +34,10 @@ hash หรือหลักฐานเดิมเพื่อให้ผล
   อยู่ในโฟลเดอร์นี้ และตรึงไว้ใน `v5_freeze_record.json` และ `v6_freeze_record.json` แล้ว
   งานรุ่นใหม่ของแบบจำลอง เช่น `v7_*.py` และ `test_v7_*.py` ให้วางในโฟลเดอร์นี้ข้างโมดูลเดิม
 - `benchmarks/` และ `pilots/` เก็บงานที่รันจริงบนเครื่อง แต่ละงานอยู่ในโฟลเดอร์ของตัวเอง
-- ที่รากเหลือเพียง `README.md` (หน้าแรกของ repository), `LICENSE` (MIT), `.github/` (CI, แม่แบบ PR และ Dependabot),
+- `docs/` เก็บรายงานประวัติที่ครอบคลุมหลายรุ่นและหลายชุดทดลอง
+- ไฟล์ที่รากคือ `README.md` (หน้าแรกของ repository), `LICENSE` (MIT),
   `AGENTS.md`, `CONTRIBUTING.md`, `.gitattributes` และ `.gitignore` ซึ่ง git อ่านจากรากหรือ GitHub แสดงจากราก
+- `.github/` เก็บ CI, แม่แบบ PR และ Dependabot
 
 ซอร์สถูกย้ายเข้า `simulation/` เมื่อ 25 พฤศจิกายน 2026 ด้วย `git mv` เท่านั้น
 `simulation/test_source_layout.py` ตรวจว่าไฟล์ทั้ง 199 ไฟล์ที่ `SOURCE_IMPORT_MANIFEST.json`
