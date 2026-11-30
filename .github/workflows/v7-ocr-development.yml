@@ -1,0 +1,96 @@
+name: V7 OCR live development
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/v7-ocr-development.yml
+      - benchmarks/v7_practical/cgroup_ocr.py
+      - benchmarks/v7_practical/run_live_development.py
+      - benchmarks/v7_practical/screen_development.py
+
+permissions:
+  contents: read
+
+concurrency:
+  group: v7-ocr-development
+  cancel-in-progress: true
+
+jobs:
+  live-development:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'research/v7-practical-proof'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - name: Check out candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up OCR-D runtime
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v6.2.0
+        with:
+          python-version: '3.12.14'
+      - name: Build runtime and prepare declared development works
+        run: |
+          mkdir -p .v7-local/tessdata .v7-local/timing
+          python -m venv .v7-local/venv
+          source .v7-local/venv/bin/activate
+          python -m pip install -r benchmarks/v7_practical/requirements-ocr-development.txt
+          base=https://zenodo.org/records/17395956/files
+          for file in OCR-D-GT-VD-SBB.zip OCR-D-GT-VD-SBB-filelisting.csv MappingDirectoryName-PPN.csv; do
+            curl -fLsS --retry 3 --retry-delay 3 --max-time 600 "$base/$file?download=1" -o ".v7-local/$file"
+          done
+          curl -fLsS --retry 3 https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/main/script/Fraktur.traineddata -o .v7-local/tessdata/Fraktur.traineddata
+          for model in eng osd; do
+            curl -fLsS --retry 3 "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/$model.traineddata" -o ".v7-local/tessdata/$model.traineddata"
+          done
+          inputs=(
+            .v7-local/OCR-D-GT-VD-SBB.zip
+            .v7-local/OCR-D-GT-VD-SBB-filelisting.csv
+            .v7-local/MappingDirectoryName-PPN.csv
+            .v7-local/development
+          )
+          python benchmarks/v7_practical/prepare_development.py "${inputs[@]}"
+      - name: Run real OCR-D under kernel quotas
+        run: |
+          source .v7-local/venv/bin/activate
+          run_arm() {
+            local batch="$1" arm="$2"
+            shift 2
+            local service="ans-v7-probe-live-$batch-$arm.service"
+            local service_args=(
+              --wait --pipe --collect --quiet --unit="$service"
+              --property=Delegate=cpu --property="User=$(id -un)"
+              --working-directory="$GITHUB_WORKSPACE" --setenv="PATH=$PATH"
+            )
+            local run_args=(
+              "$GITHUB_WORKSPACE/.v7-local/venv/bin/python" benchmarks/v7_practical/run_live_development.py
+              .v7-local/development .v7-local/tessdata ".v7-local/timing/$batch-$arm"
+              --unit "$service" --arm "$arm"
+            )
+            sudo systemd-run "${service_args[@]}" "${run_args[@]}" "$@"
+          }
+          run_arm smoke v7_candidate --work PPN749899069
+          run_arm smoke v6_full --work PPN749899069
+          short_works=(--work PPN749899069 --work PPN799145335 --work PPN879249315 --work PPN781556694)
+          for arm in v7_moves_off shared_fifo v7_candidate static_calibrated; do
+            extra=()
+            if [[ "$arm" == static_calibrated ]]; then extra=(--staff 18 116 73); fi
+            run_arm short "$arm" "${short_works[@]}" "${extra[@]}"
+          done
+          for arm in static_calibrated v7_candidate shared_fifo v7_moves_off; do
+            extra=()
+            if [[ "$arm" == static_calibrated ]]; then extra=(--staff 18 116 73); fi
+            run_arm long "$arm" --work PPN735780412 "${extra[@]}"
+          done
+          python benchmarks/v7_practical/screen_development.py .v7-local/timing | tee .v7-local/timing/development-screen.json
+      - name: Save timing and decision receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: v7-ocr-development
+          path: |
+            .v7-local/timing/**/timing.json
+            .v7-local/timing/development-screen.json
+          if-no-files-found: warn
+          include-hidden-files: true
