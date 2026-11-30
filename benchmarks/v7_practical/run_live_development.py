@@ -51,7 +51,21 @@ def finish_page(directory, page, expected):
     path = directory / files[0].local_filename
     canonical = canonical_output(path)
     if canonical != expected:
-        raise ValueError(f'Canonical OCR differs from the independent development reference: {directory}')
+        evidence = directory / 'ocr-mismatch'
+        evidence.mkdir()
+        receipt = {
+            'ppn': page['ppn'],
+            'page': page['page'],
+            'input_sha256': page['tif']['sha256'],
+            'expected_canonical_sha256': expected,
+            'actual_canonical_sha256': canonical,
+            'actual_sha256': digest(path),
+        }
+        (evidence / 'receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
+        shutil.copyfile(path, evidence / 'ocr.xml')
+        for name, *_ in STAGES:
+            shutil.copyfile(directory / f'{name}.log', evidence / f'{name}.log')
+        raise ValueError(f'Canonical OCR differs from the independent development reference: {receipt}')
     # The recorded completion comes after the result and METS are durable.
     for artifact in (path, directory / 'mets.xml'):
         with artifact.open('rb') as f:
