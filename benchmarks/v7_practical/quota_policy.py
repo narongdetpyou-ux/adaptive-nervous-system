@@ -17,12 +17,14 @@ from v4_environment import project_action
 TRANSFER_UNITS = 7
 
 
-def propose(environment, samples, committed_staff, last_move_tick):
+def propose(environment, samples, committed_staff, last_move_tick, *, closed_batch=False):
     """Return a legal proposed transfer and its reasoning, using three trailing samples.
 
     Samples contain (ledger, queue record) with cumulative CPU nanoseconds,
     throttled periods, and quota values in microseconds per 100 ms.
     The caller only advances last_move_tick after an applied quota readback.
+    For a closed batch, the queue includes waiting and running work and all
+    pages have been released before the first sample.
     """
     if len(samples) < REQUIRED_INTERVALS + 1:
         return np.zeros(3), {'reason': 'insufficient_samples'}
@@ -33,7 +35,10 @@ def propose(environment, samples, committed_staff, last_move_tick):
     if ([ledger['tick'] for ledger, _ in window] != expected_ticks
             or [row['tick'] for _, row in window] != expected_ticks):
         return np.zeros(3), {'reason': 'nonconsecutive_samples'}
-    if tick < environment.warmup_minutes or tick - last_move_tick < environment.dwell_minutes:
+    if tick < environment.warmup_minutes:
+        return np.zeros(3), {'reason': 'warmup_or_dwell'}
+    in_dwell = tick - last_move_tick < environment.dwell_minutes
+    if in_dwell and not closed_batch:
         return np.zeros(3), {'reason': 'warmup_or_dwell'}
 
     pressure = set(STAGES)
@@ -52,6 +57,27 @@ def propose(environment, samples, committed_staff, last_move_tick):
 
     staff = np.asarray(committed_staff, dtype=float)
     safe_to_release = staff * (1 - peak_share / DONOR_UTILIZATION)
+    queues = window[-1][1]['queue']
+    if closed_batch and pressure:
+        # A stage is finished only once both it and all stages feeding it are empty.
+        # Retain the minimum reservation required by the live cgroup budget.
+        drained = [
+            i for i, name in enumerate(STAGES)
+            if name in donors and all(not any(row['queue'][:i + 1]) for _, row in window)
+            and min(safe_to_release[i], staff[i] - environment.minimum_staff) >= TRANSFER_UNITS
+        ]
+        if drained:
+            donor = max(drained, key=lambda i: (staff[i], -i))
+            recipient = max((i for i, name in enumerate(STAGES) if name in pressure),
+                            key=lambda i: (queues[i], -i))
+            units = min(safe_to_release[donor], staff[donor] - environment.minimum_staff)
+            delta = np.zeros(3)
+            delta[donor], delta[recipient] = -units, units
+            return delta, {'reason': 'closed_batch_stage_drained', 'tick': tick,
+                           'from_stage': donor, 'to_stage': recipient, 'released_units': float(units)}
+    if in_dwell:
+        return np.zeros(3), {'reason': 'warmup_or_dwell'}
+
     choices = [
         (donor, recipient)
         for donor, name in enumerate(STAGES) if name in donors
@@ -61,7 +87,6 @@ def propose(environment, samples, committed_staff, last_move_tick):
     if not choices:
         return np.zeros(3), {'reason': 'no_safe_pair'}
 
-    queues = window[-1][1]['queue']
     donor, recipient = min(choices, key=lambda pair: (-queues[pair[1]], -safe_to_release[pair[0]], pair))
     delta = np.zeros(3)
     delta[donor] = -TRANSFER_UNITS

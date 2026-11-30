@@ -165,7 +165,7 @@ def run_batch(groups, pages, workspaces, expected, arm, staff, unit, tick_second
                 delta = np.zeros(3)
                 note = {'reason': 'fixed_or_shared'}
                 if arm == 'v7_candidate':
-                    delta, note = propose(ENVIRONMENT, samples, staff, last_move)
+                    delta, note = propose(ENVIRONMENT, samples, staff, last_move, closed_batch=True)
                 elif controller is not None:
                     if tick > 0:
                         controller.observe(tick - 1, staff.copy(), flow.copy(), queue.copy())
