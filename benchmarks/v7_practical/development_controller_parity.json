@@ -1,0 +1,76 @@
+{
+  "capacity_balance": {
+    "matched_ticks": 69,
+    "requests": 385,
+    "stream": "scoring/size_shift/101",
+    "suite": "archived Mosaic Stage Limits replay"
+  },
+  "capacity_v2": {
+    "matched_ticks": 67,
+    "requests": 385,
+    "stream": "scoring/size_shift/101",
+    "suite": "archived Mosaic Stage Limits replay"
+  },
+  "v01_abc": {
+    "checks": [
+      {
+        "matched_ticks": 60,
+        "policy_seed": 11
+      },
+      {
+        "matched_ticks": 60,
+        "policy_seed": 29
+      },
+      {
+        "matched_ticks": 60,
+        "policy_seed": 47
+      }
+    ],
+    "scenario": "shifting_bottleneck",
+    "scenario_seed": 100,
+    "suite": "v0.1 original simulator"
+  },
+  "v01_persistent": {
+    "checks": [
+      {
+        "matched_ticks": 60,
+        "policy_seed": 11
+      },
+      {
+        "matched_ticks": 60,
+        "policy_seed": 29
+      },
+      {
+        "matched_ticks": 60,
+        "policy_seed": 47
+      }
+    ],
+    "scenario": "shifting_bottleneck",
+    "scenario_seed": 100,
+    "suite": "v0.1 original simulator"
+  },
+  "v3_full": {
+    "matched_ticks": 67,
+    "requests": 385,
+    "stream": "scoring/size_shift/101",
+    "suite": "archived Mosaic Stage Limits replay"
+  },
+  "v4_hybrid": {
+    "matched_ticks": 66,
+    "requests": 385,
+    "stream": "scoring/size_shift/101",
+    "suite": "archived Mosaic Stage Limits replay"
+  },
+  "v5_full": {
+    "matched_ticks": 67,
+    "requests": 385,
+    "stream": "scoring/size_shift/101",
+    "suite": "archived Mosaic Stage Limits replay"
+  },
+  "v6_full": {
+    "matched_ticks": 72,
+    "requests": 385,
+    "stream": "scoring/size_shift/101",
+    "suite": "archived Mosaic Stage Limits replay"
+  }
+}

@@ -1,0 +1,28 @@
+name: V7 practical host probe
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/v7-practical-host.yml
+      - benchmarks/v7_practical/probe_cpu_quota.py
+
+permissions:
+  contents: read
+
+jobs:
+  cgroup-quota:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'research/v7-practical-proof'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify a quota swap in a delegated service
+        run: |
+          probe_unit="ans-v7-probe-ocr.service"
+          sudo systemd-run --wait --pipe --collect --quiet \
+            --unit="$probe_unit" --property=Delegate=cpu --property="User=$(id -un)" \
+            /usr/bin/python3 "$GITHUB_WORKSPACE/benchmarks/v7_practical/probe_cpu_quota.py" --unit "$probe_unit"
