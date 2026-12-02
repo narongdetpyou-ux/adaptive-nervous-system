@@ -35,7 +35,7 @@ hash หรือหลักฐานเดิมเพื่อให้ผล
   งานรุ่นใหม่ของแบบจำลอง เช่น `v7_*.py` และ `test_v7_*.py` ให้วางในโฟลเดอร์นี้ข้างโมดูลเดิม
 - `benchmarks/` และ `pilots/` เก็บงานที่รันจริงบนเครื่อง แต่ละงานอยู่ในโฟลเดอร์ของตัวเอง
 - `docs/` เก็บรายงานประวัติที่ครอบคลุมหลายรุ่นและหลายชุดทดลอง
-- ไฟล์ที่รากคือ `README.md` (หน้าแรกของ repository), `LICENSE` (MIT),
+- ไฟล์ที่รากคือ `README.md` (หน้าแรกของ repository), `CITATION.cff` (ข้อมูลอ้างอิง), `LICENSE` (MIT),
   `AGENTS.md`, `CONTRIBUTING.md`, `.gitattributes` และ `.gitignore` ซึ่ง git อ่านจากรากหรือ GitHub แสดงจากราก
 - `.github/` เก็บ CI, แม่แบบ PR และ Dependabot
 
@@ -128,6 +128,27 @@ protocol และเกณฑ์ตัดสิน เพื่อให้แ�
 สำเนาบน GitHub ไม่มี rows/traces และไฟล์ประกอบของแพ็กเกจเดิมครบ จึงใช้ unit tests
 และ frozen verification เป็น CI เบื้องต้น การ replay validation ฉบับเต็ม,
 สร้าง PDF เดิม หรือสร้างแพ็กเกจเดิมใหม่ต้องใช้แพ็กเกจฉบับเต็มตาม [simulation/GITHUB_START.md](simulation/GITHUB_START.md)
+
+### การเก็บแพ็กเกจหลักฐานใหม่
+
+- เก็บรายงาน เกณฑ์ คำตัดสิน และ manifest ใน Git เพื่อให้ตรวจผลและตามไปยังไฟล์ได้
+- ต่อหนึ่งแพ็กเกจ ให้ระบุ URL ดาวน์โหลดหลักของไฟล์รุ่นนั้น พร้อม commit หรือ tag ชื่อไฟล์ ขนาด SHA-256 และสิทธิ์เข้าถึง ใช้ `public` สำหรับไฟล์ที่ดาวน์โหลดได้โดยไม่ล็อกอิน หากจำกัดสิทธิ์ให้ใช้ `restricted` พร้อมช่องทางขอสิทธิ์ในรายงาน
+- เมื่อแพ็กเกจขนาดใหญ่พร้อมเผยแพร่ เสนอให้แนบเป็นไฟล์ของ GitHub Release ที่ผูกกับ tag ของ snapshot แล้วใส่ URL ดาวน์โหลดไฟล์ของ release ที่ระบุ tag นั้นใน manifest เจ้าของ ANS เป็นผู้อนุมัติการเผยแพร่
+
+ตัวอย่าง manifest จากแพ็กเกจตรวจซ้ำ BTS ที่เผยแพร่แล้ว `repository_commit` ระบุ snapshot ที่มีแพ็กเกจ ส่วน commit ของตัวพยากรณ์อยู่ใน [รายงาน BTS](docs/decline-guard-bts-validation/README.md)
+
+```json
+{
+  "filename": "ANS_Decline_Guard_BTS_2026-12-03.zip",
+  "repository_commit": "0722b00ccbf6fa1b642eeb51b1df3d195c38b14e",
+  "url": "https://raw.githubusercontent.com/narongdetpyou-ux/adaptive-nervous-system/0722b00ccbf6fa1b642eeb51b1df3d195c38b14e/docs/decline-guard-bts-validation/ANS_Decline_Guard_BTS_2026-12-03.zip",
+  "size_bytes": 463078,
+  "sha256": "8bfa4ca97afd2af902d748cd832a7f474daf9011bc1ad5a7b413168caae3758d",
+  "access": "public"
+}
+```
+
+หลังดาวน์โหลด ให้เทียบผล `sha256sum ANS_Decline_Guard_BTS_2026-12-03.zip` กับ `sha256` ใน manifest
 
 ## Dependency และการดูแล workflow
 

@@ -32,6 +32,10 @@ python3.12 benchmarks/mosaic_v1/check_results.py
 
 ANS studies adaptive resource allocation in multi-stage queues and hourly workload forecasting from historical event logs. Mosaic Queue passed its timing criteria with the added scheduler. The Thailand OpenStreetMap replay exceeded its total-time limit, and the BTS decline guard did not pass independent forecast validation. [Evidence index](docs/EVIDENCE_TH.md) · [Reproduction guide](docs/REPRODUCIBILITY_TH.md)
 
+## การอ้างอิง
+
+อ้างอิง ANS ด้วยข้อมูลใน [CITATION.cff](CITATION.cff) เมื่ออ้างผลทดลอง ให้ระบุรายงานและ commit ที่ใช้ทดสอบด้วย [ดัชนีผลและหลักฐาน](docs/EVIDENCE_TH.md)
+
 ## License
 
 โค้ดและเอกสารใช้ [MIT License](LICENSE) ดูแหล่งที่มาและเงื่อนไขของข้อมูลแต่ละชุดใน [คู่มือตรวจซ้ำ](docs/REPRODUCIBILITY_TH.md#ที่มาของข้อมูล)
