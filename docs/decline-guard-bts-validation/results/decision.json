@@ -1,0 +1,850 @@
+{
+  "coverage_sha256": "eff453047c29210a8b7497d9acb573668d94d699a69ebba9f83f4060e03979f8",
+  "coverage_gates": [
+    {
+      "name": "independent_reconciliation",
+      "actual": {
+        "national_or_selected_row_count_disagreements": 0,
+        "disagreements_in_retained_source_fields": 0,
+        "disagreements_in_hourly_counts": 0,
+        "disagreements_in_invalid_records": 0
+      },
+      "threshold": "all source records and hourly totals match",
+      "passed": true
+    },
+    {
+      "name": "Irma_2017:verified_hours",
+      "actual": 0,
+      "threshold": 0,
+      "passed": true
+    },
+    {
+      "name": "Irma_2017:source_row_audit",
+      "actual": 12,
+      "threshold": ">=10, all checked rows agree",
+      "passed": true
+    },
+    {
+      "name": "Irma_2017:recovery_in_frozen_window",
+      "actual": {
+        "gap_actual": 0,
+        "first": "2017-09-12 13:00:00+00:00",
+        "R6_actual": 19
+      },
+      "threshold": "no departures in gap, first in S, R6 actual >0",
+      "passed": true
+    },
+    {
+      "name": "Ida_2021:verified_hours",
+      "actual": 0,
+      "threshold": 0,
+      "passed": true
+    },
+    {
+      "name": "Ida_2021:source_row_audit",
+      "actual": 14,
+      "threshold": ">=10, all checked rows agree",
+      "passed": true
+    },
+    {
+      "name": "Ida_2021:recovery_in_frozen_window",
+      "actual": {
+        "gap_actual": 0,
+        "first": "2021-09-02 17:00:00+00:00",
+        "R6_actual": 3
+      },
+      "threshold": "no departures in gap, first in S, R6 actual >0",
+      "passed": true
+    },
+    {
+      "name": "Ian_2022:verified_hours",
+      "actual": 0,
+      "threshold": 0,
+      "passed": true
+    },
+    {
+      "name": "Ian_2022:source_row_audit",
+      "actual": 12,
+      "threshold": ">=10, all checked rows agree",
+      "passed": true
+    },
+    {
+      "name": "Ian_2022:recovery_in_frozen_window",
+      "actual": {
+        "gap_actual": 0,
+        "first": "2022-09-30 15:00:00+00:00",
+        "R6_actual": 42
+      },
+      "threshold": "no departures in gap, first in S, R6 actual >0",
+      "passed": true
+    },
+    {
+      "name": "Nicole_2022:verified_hours",
+      "actual": 0,
+      "threshold": 0,
+      "passed": true
+    },
+    {
+      "name": "Nicole_2022:source_row_audit",
+      "actual": 14,
+      "threshold": ">=10, all checked rows agree",
+      "passed": true
+    },
+    {
+      "name": "Nicole_2022:recovery_in_frozen_window",
+      "actual": {
+        "gap_actual": 0,
+        "first": "2022-11-11 10:00:00+00:00",
+        "R6_actual": 56
+      },
+      "threshold": "no departures in gap, first in S, R6 actual >0",
+      "passed": true
+    },
+    {
+      "name": "Flood_2023:verified_hours",
+      "actual": 0,
+      "threshold": 0,
+      "passed": true
+    },
+    {
+      "name": "Flood_2023:source_row_audit",
+      "actual": 14,
+      "threshold": ">=10, all checked rows agree",
+      "passed": true
+    },
+    {
+      "name": "Flood_2023:recovery_in_frozen_window",
+      "actual": {
+        "gap_actual": 0,
+        "first": "2023-04-14 13:00:00+00:00",
+        "R6_actual": 37
+      },
+      "threshold": "no departures in gap, first in S, R6 actual >0",
+      "passed": true
+    },
+    {
+      "name": "Idalia_2023:verified_hours",
+      "actual": 0,
+      "threshold": 0,
+      "passed": true
+    },
+    {
+      "name": "Idalia_2023:source_row_audit",
+      "actual": 13,
+      "threshold": ">=10, all checked rows agree",
+      "passed": true
+    },
+    {
+      "name": "Idalia_2023:recovery_in_frozen_window",
+      "actual": {
+        "gap_actual": 0,
+        "first": "2023-08-31 09:00:00+00:00",
+        "R6_actual": 64
+      },
+      "threshold": "no departures in gap, first in S, R6 actual >0",
+      "passed": true
+    },
+    {
+      "name": "Helene_2024:verified_hours",
+      "actual": 0,
+      "threshold": 0,
+      "passed": true
+    },
+    {
+      "name": "Helene_2024:source_row_audit",
+      "actual": 12,
+      "threshold": ">=10, all checked rows agree",
+      "passed": true
+    },
+    {
+      "name": "Helene_2024:recovery_in_frozen_window",
+      "actual": {
+        "gap_actual": 0,
+        "first": "2024-09-27 16:00:00+00:00",
+        "R6_actual": 53
+      },
+      "threshold": "no departures in gap, first in S, R6 actual >0",
+      "passed": true
+    },
+    {
+      "name": "Milton_2024:verified_hours",
+      "actual": 0,
+      "threshold": 0,
+      "passed": true
+    },
+    {
+      "name": "Milton_2024:source_row_audit",
+      "actual": 12,
+      "threshold": ">=10, all checked rows agree",
+      "passed": true
+    },
+    {
+      "name": "Milton_2024:recovery_in_frozen_window",
+      "actual": {
+        "gap_actual": 0,
+        "first": "2024-10-11 12:00:00+00:00",
+        "R6_actual": 49
+      },
+      "threshold": "no departures in gap, first in S, R6 actual >0",
+      "passed": true
+    },
+    {
+      "name": "COVID_2020:verified_hours",
+      "actual": 0,
+      "threshold": 0,
+      "passed": true
+    },
+    {
+      "name": "COVID_2020:source_row_audit",
+      "actual": 14,
+      "threshold": ">=10, all checked rows agree",
+      "passed": true
+    },
+    {
+      "name": "COVID_2020:decline_and_growth",
+      "actual": {
+        "qualifying_runs": [
+          {
+            "first_week_1_based": 1,
+            "last_week_1_based": 3,
+            "weekly_totals": [
+              1612,
+              1084,
+              772
+            ]
+          },
+          {
+            "first_week_1_based": 1,
+            "last_week_1_based": 4,
+            "weekly_totals": [
+              1612,
+              1084,
+              772,
+              643
+            ]
+          },
+          {
+            "first_week_1_based": 1,
+            "last_week_1_based": 5,
+            "weekly_totals": [
+              1612,
+              1084,
+              772,
+              643,
+              396
+            ]
+          },
+          {
+            "first_week_1_based": 1,
+            "last_week_1_based": 6,
+            "weekly_totals": [
+              1612,
+              1084,
+              772,
+              643,
+              396,
+              335
+            ]
+          },
+          {
+            "first_week_1_based": 2,
+            "last_week_1_based": 4,
+            "weekly_totals": [
+              1084,
+              772,
+              643
+            ]
+          },
+          {
+            "first_week_1_based": 2,
+            "last_week_1_based": 5,
+            "weekly_totals": [
+              1084,
+              772,
+              643,
+              396
+            ]
+          },
+          {
+            "first_week_1_based": 2,
+            "last_week_1_based": 6,
+            "weekly_totals": [
+              1084,
+              772,
+              643,
+              396,
+              335
+            ]
+          },
+          {
+            "first_week_1_based": 3,
+            "last_week_1_based": 5,
+            "weekly_totals": [
+              772,
+              643,
+              396
+            ]
+          },
+          {
+            "first_week_1_based": 3,
+            "last_week_1_based": 6,
+            "weekly_totals": [
+              772,
+              643,
+              396,
+              335
+            ]
+          },
+          {
+            "first_week_1_based": 4,
+            "last_week_1_based": 6,
+            "weekly_totals": [
+              643,
+              396,
+              335
+            ]
+          }
+        ],
+        "G4_median": 570.5,
+        "D4_median": 366.5
+      },
+      "threshold": "3+ non-increasing weeks, last <=80% of first and <=70% of V; G4 >=115% of D4",
+      "passed": true
+    },
+    {
+      "name": "storm_P0_coverage",
+      "actual": {
+        "hours": 276,
+        "events": 8,
+        "airports": 5
+      },
+      "threshold": ">=48 hours, >=6 events, >=3 airports",
+      "passed": true
+    },
+    {
+      "name": "storms:heavy_hours",
+      "actual": {
+        "hours": 52,
+        "positive_p90": 21.0
+      },
+      "threshold": ">=48 heavy hours",
+      "passed": true
+    },
+    {
+      "name": "covid:heavy_hours",
+      "actual": {
+        "hours": 239,
+        "positive_p90": 13.0
+      },
+      "threshold": ">=48 heavy hours",
+      "passed": true
+    }
+  ],
+  "activation_gates": [
+    {
+      "name": "guard_changed_P",
+      "actual": {
+        "hours": 208,
+        "by_event": {
+          "Irma_2017": 39,
+          "Ida_2021": 55,
+          "Ian_2022": 30,
+          "Nicole_2022": 8,
+          "Flood_2023": 18,
+          "Idalia_2023": 17,
+          "Helene_2024": 6,
+          "Milton_2024": 35
+        },
+        "events": 8,
+        "airports": [
+          "FLL",
+          "MCO",
+          "MIA",
+          "MSY",
+          "TPA"
+        ]
+      },
+      "threshold": ">=24 hours, >=4 events, >=3 airports",
+      "passed": true
+    },
+    {
+      "name": "guard_changed_D",
+      "actual": 31,
+      "threshold": ">=12 hours",
+      "passed": true
+    }
+  ],
+  "performance_gates": [
+    {
+      "name": "P_overprediction_reduction",
+      "actual": {
+        "O_A": 1557.7517279332578,
+        "O_B": 565.8124398951035,
+        "reduction": 0.6367762399173883
+      },
+      "threshold": {
+        "O_A": ">0",
+        "O_B": "<=0.80*O_A"
+      },
+      "passed": true
+    },
+    {
+      "name": "D_overprediction_reduction",
+      "actual": {
+        "O_A": 3512.401824336827,
+        "O_B": 3418.7806918145247,
+        "reduction": 0.026654448210799063
+      },
+      "threshold": {
+        "O_A": ">0",
+        "O_B": "<=0.80*O_A"
+      },
+      "passed": false
+    },
+    {
+      "name": "P_O_B_leave_out_FLL",
+      "actual": 522.5914272897813,
+      "threshold": {
+        "strictly_below": 1385.1171379671246
+      },
+      "passed": true
+    },
+    {
+      "name": "P_O_B_leave_out_MCO",
+      "actual": 375.86243295569363,
+      "threshold": {
+        "strictly_below": 1294.3650914569841
+      },
+      "passed": true
+    },
+    {
+      "name": "P_O_B_leave_out_MIA",
+      "actual": 565.4517340952789,
+      "threshold": {
+        "strictly_below": 1364.6334989189133
+      },
+      "passed": true
+    },
+    {
+      "name": "P_O_B_leave_out_MSY",
+      "actual": 513.5111114835968,
+      "threshold": {
+        "strictly_below": 1323.8604962534046
+      },
+      "passed": true
+    },
+    {
+      "name": "P_O_B_leave_out_TPA",
+      "actual": 285.83305375606307,
+      "threshold": {
+        "strictly_below": 863.0306871366049
+      },
+      "passed": true
+    },
+    {
+      "name": "P_O_lower_by_event",
+      "actual": {
+        "Irma_2017": 192.75752321451992,
+        "Ida_2021": 181.5899032683468,
+        "Ian_2022": 128.17062301108984,
+        "Nicole_2022": 73.43662953686396,
+        "Flood_2023": 129.4135773608112,
+        "Idalia_2023": 91.06565882190569,
+        "Helene_2024": 28.30618496025852,
+        "Milton_2024": 167.19918786435855
+      },
+      "threshold": ">=6 of 8 events with O_A > O_B",
+      "passed": true
+    },
+    {
+      "name": "P_O_lower_by_airport",
+      "actual": {
+        "FLL": 129.4135773608112,
+        "MCO": 73.43662953686396,
+        "MIA": 192.75752321451992,
+        "MSY": 181.5899032683468,
+        "TPA": 414.7416546576125
+      },
+      "threshold": ">=4 of 5 airports with O_A > O_B",
+      "passed": true
+    },
+    {
+      "name": "P_O_B_leave_out_Helene_and_Milton",
+      "actual": 469.7030663789082,
+      "threshold": {
+        "strictly_below": 1266.1369815924456
+      },
+      "passed": true
+    },
+    {
+      "name": "R6_U_B",
+      "actual": 118.16656179688829,
+      "threshold": {
+        "maximum": 31.423090789577625
+      },
+      "passed": false
+    },
+    {
+      "name": "R6_Cost_B",
+      "actual": 261.6932746435999,
+      "threshold": {
+        "maximum": 160.91277317374795
+      },
+      "passed": false
+    },
+    {
+      "name": "R24_U_B",
+      "actual": 259.39462061222974,
+      "threshold": {
+        "maximum": 150.00648300882514
+      },
+      "passed": false
+    },
+    {
+      "name": "R24_Cost_B",
+      "actual": 749.0286777568905,
+      "threshold": {
+        "maximum": 647.3663342721043
+      },
+      "passed": false
+    },
+    {
+      "name": "G_U_B",
+      "actual": 758.7888878738183,
+      "threshold": {
+        "maximum": 758.7888878738183
+      },
+      "passed": true
+    },
+    {
+      "name": "G_Cost_B",
+      "actual": 1808.0209134892693,
+      "threshold": {
+        "maximum": 1808.0209134892693
+      },
+      "passed": true
+    },
+    {
+      "name": "Irma_2017_R6_delta_U",
+      "actual": 8.906782015261014,
+      "threshold": {
+        "maximum": 0.38
+      },
+      "passed": false
+    },
+    {
+      "name": "Irma_2017_first_delta_U",
+      "actual": 1.9939719570857861,
+      "threshold": {
+        "maximum": 1
+      },
+      "passed": false
+    },
+    {
+      "name": "Ida_2021_R6_delta_U",
+      "actual": 2.6030567944329737,
+      "threshold": {
+        "maximum": 0.06
+      },
+      "passed": false
+    },
+    {
+      "name": "Ida_2021_first_delta_U",
+      "actual": 0.9603264810473834,
+      "threshold": {
+        "maximum": 1
+      },
+      "passed": true
+    },
+    {
+      "name": "Ian_2022_R6_delta_U",
+      "actual": 12.116899852866027,
+      "threshold": {
+        "maximum": 0.84
+      },
+      "passed": false
+    },
+    {
+      "name": "Ian_2022_first_delta_U",
+      "actual": 5.8076374381885225,
+      "threshold": {
+        "maximum": 1
+      },
+      "passed": false
+    },
+    {
+      "name": "Nicole_2022_R6_delta_U",
+      "actual": 18.451796229887726,
+      "threshold": {
+        "maximum": 1.12
+      },
+      "passed": false
+    },
+    {
+      "name": "Nicole_2022_first_delta_U",
+      "actual": 2.999637850157178,
+      "threshold": {
+        "maximum": 1
+      },
+      "passed": false
+    },
+    {
+      "name": "Flood_2023_R6_delta_U",
+      "actual": 14.45148629121344,
+      "threshold": {
+        "maximum": 0.74
+      },
+      "passed": false
+    },
+    {
+      "name": "Flood_2023_first_delta_U",
+      "actual": 3.9991788895944294,
+      "threshold": {
+        "maximum": 1
+      },
+      "passed": false
+    },
+    {
+      "name": "Idalia_2023_R6_delta_U",
+      "actual": 16.784559975327138,
+      "threshold": {
+        "maximum": 1.28
+      },
+      "passed": false
+    },
+    {
+      "name": "Idalia_2023_first_delta_U",
+      "actual": 5.925167566464184,
+      "threshold": {
+        "maximum": 1
+      },
+      "passed": false
+    },
+    {
+      "name": "Helene_2024_R6_delta_U",
+      "actual": 5.660679583270223,
+      "threshold": {
+        "maximum": 1.06
+      },
+      "passed": false
+    },
+    {
+      "name": "Helene_2024_first_delta_U",
+      "actual": 0.9957200785737403,
+      "threshold": {
+        "maximum": 1
+      },
+      "passed": true
+    },
+    {
+      "name": "Milton_2024_R6_delta_U",
+      "actual": 7.768210265052126,
+      "threshold": {
+        "maximum": 0.98
+      },
+      "passed": false
+    },
+    {
+      "name": "Milton_2024_first_delta_U",
+      "actual": 0.9888689695987745,
+      "threshold": {
+        "maximum": 1
+      },
+      "passed": true
+    },
+    {
+      "name": "D_Cost_B",
+      "actual": 4062.607366212916,
+      "threshold": {
+        "maximum": 4125.516544217746
+      },
+      "passed": true
+    },
+    {
+      "name": "D_delta_U",
+      "actual": 15.355977258736004,
+      "threshold": {
+        "maximum": 133.7
+      },
+      "passed": true
+    },
+    {
+      "name": "P_Cost_B",
+      "actual": 565.8124398951035,
+      "threshold": {
+        "maximum": 1557.7517279332578
+      },
+      "passed": true
+    },
+    {
+      "name": "P_delta_U",
+      "actual": 0.0,
+      "threshold": {
+        "maximum": 0.0
+      },
+      "passed": true
+    },
+    {
+      "name": "storms_all_mae_B_vs_W",
+      "actual": 1.8851867362131252,
+      "threshold": {
+        "maximum": 5.142203373886868
+      },
+      "passed": true
+    },
+    {
+      "name": "storms_eventful_mae_B_vs_W",
+      "actual": 2.5692843798270055,
+      "threshold": {
+        "maximum": 2.967490842490843
+      },
+      "passed": true
+    },
+    {
+      "name": "storms_peak_mae_B_vs_W",
+      "actual": 3.9844189987974263,
+      "threshold": {
+        "maximum": 4.509615384615385
+      },
+      "passed": true
+    },
+    {
+      "name": "storms_volume_ratio_B",
+      "actual": 1.1667926213561386,
+      "threshold": "[0.80, 1.25]",
+      "passed": true
+    },
+    {
+      "name": "storms_resume_mae_B_vs_W",
+      "actual": null,
+      "threshold": "B <= 1.05*W",
+      "passed": null,
+      "reason": "BTS has no individual job-resumption state"
+    },
+    {
+      "name": "storms_mae_B_vs_A",
+      "actual": 1.8851867362131252,
+      "threshold": {
+        "maximum": 3.0264396802487883
+      },
+      "passed": true
+    },
+    {
+      "name": "storms_mae_B_vs_L",
+      "actual": 1.8851867362131252,
+      "threshold": {
+        "maximum": 1.9104477611940298
+      },
+      "passed": true
+    },
+    {
+      "name": "storms_peak_mae_B_vs_A",
+      "actual": 3.9844189987974263,
+      "threshold": {
+        "maximum": 3.9844189987974263
+      },
+      "passed": true
+    },
+    {
+      "name": "storms_peak_mae_B_vs_L",
+      "actual": 3.9844189987974263,
+      "threshold": {
+        "maximum": 6.230769230769231
+      },
+      "passed": true
+    },
+    {
+      "name": "covid_all_mae_B_vs_W",
+      "actual": 1.678921767995866,
+      "threshold": {
+        "maximum": 3.009746161078032
+      },
+      "passed": true
+    },
+    {
+      "name": "covid_eventful_mae_B_vs_W",
+      "actual": 2.2366027822833043,
+      "threshold": {
+        "maximum": 3.636015769944341
+      },
+      "passed": true
+    },
+    {
+      "name": "covid_peak_mae_B_vs_W",
+      "actual": 2.5877709525983916,
+      "threshold": {
+        "maximum": 3.3451882845188283
+      },
+      "passed": true
+    },
+    {
+      "name": "covid_volume_ratio_B",
+      "actual": 1.1728085503552435,
+      "threshold": "[0.80, 1.25]",
+      "passed": true
+    },
+    {
+      "name": "covid_resume_mae_B_vs_W",
+      "actual": null,
+      "threshold": "B <= 1.05*W",
+      "passed": null,
+      "reason": "BTS has no individual job-resumption state"
+    },
+    {
+      "name": "covid_mae_B_vs_A",
+      "actual": 1.678921767995866,
+      "threshold": {
+        "maximum": 1.7034486107610074
+      },
+      "passed": true
+    },
+    {
+      "name": "covid_mae_B_vs_L",
+      "actual": 1.678921767995866,
+      "threshold": {
+        "maximum": 2.218113444061423
+      },
+      "passed": true
+    },
+    {
+      "name": "covid_peak_mae_B_vs_A",
+      "actual": 2.5877709525983916,
+      "threshold": {
+        "maximum": 2.5877709525983916
+      },
+      "passed": true
+    },
+    {
+      "name": "covid_peak_mae_B_vs_L",
+      "actual": 2.5877709525983916,
+      "threshold": {
+        "maximum": 4.928870292887029
+      },
+      "passed": true
+    }
+  ],
+  "decision": "ไม่ผ่าน",
+  "stage": "performance",
+  "blocked_by": [
+    "D_overprediction_reduction",
+    "R6_U_B",
+    "R6_Cost_B",
+    "R24_U_B",
+    "R24_Cost_B",
+    "Irma_2017_R6_delta_U",
+    "Irma_2017_first_delta_U",
+    "Ida_2021_R6_delta_U",
+    "Ian_2022_R6_delta_U",
+    "Ian_2022_first_delta_U",
+    "Nicole_2022_R6_delta_U",
+    "Nicole_2022_first_delta_U",
+    "Flood_2023_R6_delta_U",
+    "Flood_2023_first_delta_U",
+    "Idalia_2023_R6_delta_U",
+    "Idalia_2023_first_delta_U",
+    "Helene_2024_R6_delta_U",
+    "Milton_2024_R6_delta_U"
+  ],
+  "forecasts_generated": true,
+  "forecast_raw_sha256": "6d50af7a6bd1729faa24974f4b2fb51018bae62de3f193643fdfa390803e042d"
+}
