@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "phase": "development",
+  "decision": "ยังไม่ยืนยัน",
+  "question": "Can a published reopening plan lift the decline guard on time and reduce missed gate departures?",
+  "baseline_commit": "88870d790a7c101ff2d7178d00bc457335856c17",
+  "published_forecast_evidence_commit": "c9e0e15e606f25e2f13eb27959a85bff20118a29",
+  "forecast_cutoff": "Start of each UTC target hour",
+  "candidate": "Use the saved A forecast instead of B if a reopening plan was available at issue and the hour is within the release interval; otherwise use B.",
+  "release_hours": 24,
+  "release_interval": "[scheduled reopening, scheduled reopening + release_hours)",
+  "comparison": ["A", "B", "W", "L"],
+  "metrics": ["O", "U", "Cost"],
+  "scopes": {
+    "P": "Original frozen pause hours",
+    "D": "Original frozen prolonged Tampa decline hours",
+    "R6": "Original first six hours starting at the hour of first actual departure",
+    "R24": "Original first twenty-four hours starting at the hour of first actual departure"
+  },
+  "availability_limits": [
+    "Historical notice metadata or contemporary coverage bounds public availability; no model ingestion logs.",
+    "Published BTS records are monthly. The saved A/B/W/L forecasts assume immediate availability of the preceding hour's departures.",
+    "Reopening times in notices can be conditional, refer to public opening, or precede resumed gate departures.",
+    "R6/R24 and actual flight counts are used only for scoring."
+  ],
+  "confirmation": "Do not tune on candidate events. Freeze the selected policy and windows before reading hourly targets. Check coverage and benchmark thresholds separately."
+}

@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "development_notices": [
+    {
+      "event": "Ian_2022",
+      "airport": "TPA",
+      "published_by_utc": "2022-09-29T17:50:41+00:00",
+      "scheduled_reopen_utc": "2022-09-30T14:00:00+00:00",
+      "sources": [
+        {
+          "url": "https://news.tampaairport.com/release-tampa-international-airport-to-resume-operations-at-10-am-friday/",
+          "publisher": "Tampa International Airport",
+          "access": "public",
+          "evidence": "Use the later dateModified in the archived page metadata. The release announces inbound and outbound operations at 10:00 EDT the next day.",
+          "snapshot_name": "tpa-ian.html",
+          "snapshot_size_bytes": 187288,
+          "snapshot_sha256": "a613471d721e5001024d2d8c309dd111fa252b4be52442886d4e687fdc1c44e3",
+          "retrieved_utc": "2026-12-02T21:02:19+00:00"
+        }
+      ]
+    },
+    {
+      "event": "Flood_2023",
+      "airport": "FLL",
+      "published_by_utc": "2023-04-14T00:19:00+00:00",
+      "scheduled_reopen_utc": "2023-04-14T13:00:00+00:00",
+      "sources": [
+        {
+          "url": "https://www.cbsnews.com/miami/news/fort-lauderdale-hollywood-international-airport-closed-flooding/",
+          "publisher": "CBS Miami citing FLL Travel Alert No. 8",
+          "access": "public",
+          "evidence": "Use the article's dateModified and its cited airport alert. The reopening time at 09:00 EDT was conditional on daylight inspections.",
+          "snapshot_name": "fll-flood.html",
+          "snapshot_size_bytes": 668713,
+          "snapshot_sha256": "6cd125ae3a535fda4c8bcf78b582b2259912f847fdc96cc639c96e64bbd70497",
+          "retrieved_utc": "2026-12-02T21:02:19+00:00"
+        }
+      ]
+    },
+    {
+      "event": "Idalia_2023",
+      "airport": "TPA",
+      "published_by_utc": "2023-08-31T03:00:46+00:00",
+      "scheduled_reopen_utc": "2023-08-31T07:00:00+00:00",
+      "sources": [
+        {
+          "url": "https://www.fox35orlando.com/news/tampa-airport-status-open",
+          "publisher": "FOX 35 Orlando citing Tampa International Airport",
+          "access": "public",
+          "evidence": "Use the later dateModified. Confirmed that the forward-looking departure reopening time was 03:00 EDT, distinct from earlier inbound-only operations.",
+          "snapshot_name": "tpa-idalia-contemporary.html",
+          "snapshot_size_bytes": 193391,
+          "snapshot_sha256": "8fde804247224cef9a2ad4e5b7c4057c4e81d343424ca6d4b2e8f6e23a2bea1e",
+          "retrieved_utc": "2026-12-02T21:02:56+00:00"
+        },
+        {
+          "url": "https://news.tampaairport.com/tpa-to-reopen-following-hurricane-idalia/",
+          "publisher": "Tampa International Airport",
+          "access": "public",
+          "evidence": "Confirms the effective time. The page was updated after reopening.",
+          "snapshot_name": "tpa-idalia.html",
+          "snapshot_size_bytes": 219026,
+          "snapshot_sha256": "c92ef0719488ae01e0673fef75f94c9338e9ce08ffce19e067f542eb86e7311e",
+          "retrieved_utc": "2026-12-02T21:02:19+00:00"
+        }
+      ]
+    },
+    {
+      "event": "Milton_2024",
+      "airport": "TPA",
+      "published_by_utc": "2024-10-10T22:01:35+00:00",
+      "scheduled_reopen_utc": "2024-10-11T12:00:00+00:00",
+      "sources": [
+        {
+          "url": "https://airlive.net/news/2024/10/10/tampa-international-airport-to-reopen-friday-morning-despite-damages/",
+          "publisher": "AIRLIVE",
+          "access": "public",
+          "evidence": "Use the later dateModified. The contemporary report describes the plan to open to the public at 08:00 EDT.",
+          "snapshot_name": "tpa-milton-contemporary.html",
+          "snapshot_size_bytes": 241816,
+          "snapshot_sha256": "ad9a21b0d506578e5d260db9da585e4f3fd3708dfe62732a2d389c5c01a11253",
+          "retrieved_utc": "2026-12-02T21:02:20+00:00"
+        },
+        {
+          "url": "https://news.tampaairport.com/tampa-international-airport-plans-to-reopen-to-the-public-friday-after-hurricane-milton/",
+          "publisher": "Tampa International Airport",
+          "access": "public",
+          "evidence": "Confirms public opening at 08:00 EDT. The page was updated after reopening.",
+          "snapshot_name": "tpa-milton.html",
+          "snapshot_size_bytes": 226551,
+          "snapshot_sha256": "9877faa5e4f98deb1939df980847dac5b1f6895ed70bb8ce5a303aa444346651",
+          "retrieved_utc": "2026-12-02T21:02:19+00:00"
+        }
+      ]
+    }
+  ],
+  "bts": {
+    "url": "https://transtats.bts.gov/TableInfo.asp?QO_fu146_anzr=b0-gvzr&V0s1_b0yB=D&gnoyr_VQ=FGJ",
+    "publisher": "U.S. Bureau of Transportation Statistics",
+    "access": "public",
+    "evidence": "Reporting Carrier On-Time Performance is published monthly. Actual gate time is an event timestamp. A point-in-time public ingestion or revision log was not established.",
+    "snapshot_name": "bts-inventory.html",
+    "snapshot_size_bytes": 119273,
+    "snapshot_sha256": "065f6c19b7230db9f211002fca5816a490e7ffbe3dd854fda63770bc300a1f99",
+    "retrieved_utc": "2026-12-02T21:02:24+00:00"
+  },
+  "candidate_event_groups": [
+    {
+      "event": "Enzo_2025",
+      "airports": [
+        "IAH",
+        "HOU"
+      ],
+      "event_type": "pause_and_recovery",
+      "status": "candidate",
+      "event_notes": "Same regional storm, one event cluster. The prior day's official notice gives the reopening date, not the hour. Hourly signal remains unqualified.",
+      "archives": [
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02"
+      ],
+      "source": {
+        "url": "https://www.fly2houston.com/airport-business/newsroom/press-releases/item/flights-resume-on-wednesday-january-22-at-houstons-airports/",
+        "publisher": "Houston Airports",
+        "access": "public",
+        "evidence": "2025-01-21 release announces the return to service on 2025-01-22 at both airports.",
+        "snapshot_name": "houston-enzo.html",
+        "snapshot_size_bytes": 283736,
+        "snapshot_sha256": "35a8a535e2d41742bb9de6c9750f36c8f57de00e46fe11b8e8b1c495f499966b",
+        "retrieved_utc": "2026-12-02T21:02:19+00:00"
+      }
+    },
+    {
+      "event": "KOA_runway_2024",
+      "airports": [
+        "KOA"
+      ],
+      "event_type": "pause_and_recovery",
+      "status": "candidate",
+      "event_notes": "Approximate suspension 2024-01-15 16:20 HST. Resumed at 06:00 HST the next day. The source documents outcomes and is unsuitable as a prior signal.",
+      "archives": [
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02"
+      ],
+      "source": {
+        "url": "https://hidot.hawaii.gov/administration/runway-at-koa-reopened-at-6-a-m-jan-16/",
+        "publisher": "Hawaiʻi Department of Transportation",
+        "access": "public",
+        "evidence": "Official notice gives closure and resumed operations after runway repairs.",
+        "access_check": "Read in search index. Direct HTTP download timed out."
+      }
+    },
+    {
+      "event": "Maui_wildfires_2023",
+      "airports": [
+        "OGG"
+      ],
+      "event_type": "prolonged_decline",
+      "status": "candidate",
+      "event_notes": "Different shock from Tampa COVID. External passenger and cancellation figures motivate evaluation; the necessary hourly departure decline in Reporting Carrier data is unverified.",
+      "archives": [
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11"
+      ],
+      "source": {
+        "url": "https://governor.hawaii.gov/wp-content/uploads/2023/09/NEWS-RELEASE_MAUI-WILDFIRE-IMPACTS-ECONOMIC-RECOVERY.pdf",
+        "publisher": "Hawaiʻi Department of Business, Economic Development and Tourism",
+        "access": "public",
+        "evidence": "2023-09-06 report documents post-wildfire decline in Kahului passenger counts and August flight cancellations.",
+        "snapshot_name": "maui-economic.pdf",
+        "snapshot_size_bytes": 299221,
+        "snapshot_sha256": "06e609abf1570c4854eafc8147fe22ec36e2f14e0f45f4c1e4476396b7110b75",
+        "retrieved_utc": "2026-12-02T21:03:26+00:00"
+      }
+    }
+  ],
+  "bts_candidate_archives": [
+    {
+      "month": "2023-06",
+      "archive_name": "On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_6.zip",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_6.zip",
+      "http_status": 200,
+      "content_length_bytes": 29075972,
+      "last_modified_utc": "2023-09-27T12:43:13+00:00",
+      "metadata_checked_utc": "2026-12-02T21:02:24+00:00",
+      "archive_sha256": null
+    },
+    {
+      "month": "2023-07",
+      "archive_name": "On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_7.zip",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_7.zip",
+      "http_status": 200,
+      "content_length_bytes": 30208166,
+      "last_modified_utc": "2023-10-17T14:24:23+00:00",
+      "metadata_checked_utc": "2026-12-02T21:02:24+00:00",
+      "archive_sha256": null
+    },
+    {
+      "month": "2023-08",
+      "archive_name": "On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_8.zip",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_8.zip",
+      "http_status": 200,
+      "content_length_bytes": 29539237,
+      "last_modified_utc": "2023-10-24T13:24:33+00:00",
+      "metadata_checked_utc": "2026-12-02T21:02:23+00:00",
+      "archive_sha256": null
+    },
+    {
+      "month": "2023-09",
+      "archive_name": "On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_9.zip",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_9.zip",
+      "http_status": 200,
+      "content_length_bytes": 28047499,
+      "last_modified_utc": "2023-12-01T13:14:27+00:00",
+      "metadata_checked_utc": "2026-12-02T21:02:24+00:00",
+      "archive_sha256": null
+    },
+    {
+      "month": "2023-10",
+      "archive_name": "On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_10.zip",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_10.zip",
+      "http_status": 200,
+      "content_length_bytes": 29452902,
+      "last_modified_utc": "2024-01-05T14:05:17+00:00",
+      "metadata_checked_utc": "2026-12-02T21:02:24+00:00",
+      "archive_sha256": null
+    },
+    {
+      "month": "2023-11",
+      "archive_name": "On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_11.zip",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_11.zip",
+      "http_status": 200,
+      "content_length_bytes": 27573257,
+      "last_modified_utc": "2024-02-02T13:56:38+00:00",
+      "metadata_checked_utc": "2026-12-02T21:02:24+00:00",
+      "archive_sha256": null
+    },
+    {
+      "month": "2023-12",
+      "archive_name": "On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_12.zip",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_12.zip",
+      "http_status": 200,
+      "content_length_bytes": 28818502,
+      "last_modified_utc": "2024-03-01T16:23:21+00:00",
+      "metadata_checked_utc": "2026-12-02T21:02:28+00:00",
+      "archive_sha256": null
+    },
+    {
+      "month": "2024-01",
+      "archive_name": "On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_1.zip",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_1.zip",
+      "http_status": 200,
+      "content_length_bytes": 27573265,
+      "last_modified_utc": "2024-04-11T17:42:11+00:00",
+      "metadata_checked_utc": "2026-12-02T21:02:28+00:00",
+      "archive_sha256": null
+    },
+    {
+      "month": "2024-02",
+      "archive_name": "On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_2.zip",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_2.zip",
+      "http_status": 200,
+      "content_length_bytes": 25086854,
+      "last_modified_utc": "2024-05-13T13:18:30+00:00",
+      "metadata_checked_utc": "2026-12-02T21:02:28+00:00",
+      "archive_sha256": null
+    },
+    {
+      "month": "2024-11",
+      "archive_name": "On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_11.zip",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_11.zip",
+      "http_status": 200,
+      "content_length_bytes": 28149354,
+      "last_modified_utc": "2025-02-18T18:44:14+00:00",
+      "metadata_checked_utc": "2026-12-02T21:02:28+00:00",
+      "archive_sha256": null
+    },
+    {
+      "month": "2024-12",
+      "archive_name": "On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_12.zip",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_12.zip",
+      "http_status": 200,
+      "content_length_bytes": 30150370,
+      "last_modified_utc": "2025-03-14T16:19:19+00:00",
+      "metadata_checked_utc": "2026-12-02T21:02:28+00:00",
+      "archive_sha256": null
+    },
+    {
+      "month": "2025-01",
+      "archive_name": "On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_1.zip",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_1.zip",
+      "http_status": 200,
+      "content_length_bytes": 27108664,
+      "last_modified_utc": "2025-05-08T14:59:27+00:00",
+      "metadata_checked_utc": "2026-12-02T21:02:28+00:00",
+      "archive_sha256": null
+    },
+    {
+      "month": "2025-02",
+      "archive_name": "On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_2.zip",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_2.zip",
+      "http_status": 200,
+      "content_length_bytes": 25302583,
+      "last_modified_utc": "2025-05-28T14:22:03+00:00",
+      "metadata_checked_utc": "2026-12-02T21:02:28+00:00",
+      "archive_sha256": null
+    }
+  ],
+  "bts_candidate_archive_scope": "HEAD metadata only; no confirmation archive bytes or hourly target rows were opened."
+}
