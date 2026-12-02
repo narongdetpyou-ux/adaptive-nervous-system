@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "run_id": "osm-thailand-october-2026-validation",
+  "title": "Timing validation of the Thailand OpenStreetMap publication policies",
+  "phase": "confirmatory",
+  "evidence_commit": "c9e0e15e606f25e2f13eb27959a85bff20118a29",
+  "implementation": {
+    "source_hashes_field": "files"
+  },
+  "original_environment": {
+    "artifact": "protocol",
+    "fields": [
+      "machine",
+      "runtime",
+      "prepared_image_id"
+    ]
+  },
+  "report_url": "https://github.com/narongdetpyou-ux/adaptive-nervous-system/blob/c9e0e15e606f25e2f13eb27959a85bff20118a29/benchmarks/osm_pregrant/TIMING_RESULTS_TH.md",
+  "published_decision": "FAIL",
+  "artifacts": {
+    "protocol": {
+      "path": "benchmarks/osm_pregrant/timing/freeze.json",
+      "sha256": "09ec60c7783700060974880852a670659f8fff6a0d5945bc66189e99b3ce3396",
+      "url": "https://github.com/narongdetpyou-ux/adaptive-nervous-system/blob/c9e0e15e606f25e2f13eb27959a85bff20118a29/benchmarks/osm_pregrant/timing/freeze.json"
+    },
+    "source_manifest": {
+      "path": "benchmarks/osm_pregrant/timing/manifest.json",
+      "sha256": "f529396747abb3125eaed115f13525c79178641358d64206debf13d31b553095"
+    },
+    "run_provenance": {
+      "path": "benchmarks/osm_pregrant/timing/october/provenance.json",
+      "sha256": "dd904e697af563bbd477c053a647922cd47a9da1b792ed9951e1e782149d6861"
+    },
+    "oracle_samples": {
+      "path": "benchmarks/osm_pregrant/timing/october/oracle-samples.jsonl",
+      "sha256": "3f4e0569ef74297852decbfd1a6f665bf77706e0ebae7b9c7e01a4dd50583542"
+    },
+    "decision": {
+      "path": "benchmarks/osm_pregrant/timing/october/score.json",
+      "sha256": "5ac06109e78d16e6659ae1e57cf651fdc73c1e674625991c42cf65819b07de6b",
+      "url": "https://github.com/narongdetpyou-ux/adaptive-nervous-system/blob/c9e0e15e606f25e2f13eb27959a85bff20118a29/benchmarks/osm_pregrant/timing/october/score.json"
+    }
+  },
+  "verification": {
+    "scope": "Recompute paired timing scores from the recorded runs and compare the resulting JSON byte for byte.",
+    "working_directory": ".",
+    "environment": "Python 3.12 in a virtual environment with benchmarks/osm_pregrant/requirements.txt",
+    "check_hashes": "python3.12 docs/verify_run_manifest.py benchmarks/osm_pregrant/timing/run_manifest.json",
+    "commands": [
+      "python3.12 -m venv .venv",
+      "source .venv/bin/activate",
+      "python -m pip install -r benchmarks/osm_pregrant/requirements.txt",
+      "osm_score=$(mktemp)",
+      "python benchmarks/osm_pregrant/verify_timing.py score benchmarks/osm_pregrant/timing/october benchmarks/osm_pregrant/timing --freeze benchmarks/osm_pregrant/timing/freeze.json --write \"$osm_score\"",
+      "cmp benchmarks/osm_pregrant/timing/october/score.json \"$osm_score\""
+    ],
+    "expected": {
+      "score_matches_published_bytes": true,
+      "correct_runs": 18,
+      "total_runs": 18,
+      "decision": "FAIL"
+    },
+    "full_replay_url": "https://github.com/narongdetpyou-ux/adaptive-nervous-system/blob/c9e0e15e606f25e2f13eb27959a85bff20118a29/benchmarks/osm_pregrant/TIMING_TH.md#รันการทดลองเต็ม"
+  }
+}

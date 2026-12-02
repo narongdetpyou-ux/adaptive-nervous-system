@@ -4,6 +4,18 @@
 
 ใช้ Python 3.12 และรันจากราก repo
 
+### บันทึกรอบทดลอง
+
+เปิด `run_manifest.json` ของชุดที่ต้องการตรวจ มี commit ของหลักฐาน ลิงก์โปรโตคอล คำสั่งคำนวณซ้ำ ผลที่ควรเห็น และคำตัดสินที่เผยแพร่แล้ว [BTS](decline-guard-bts-validation/run_manifest.json) · [OSM ตุลาคม](../benchmarks/osm_pregrant/timing/run_manifest.json)
+
+```bash
+python3.12 docs/verify_run_manifest.py \
+  docs/decline-guard-bts-validation/run_manifest.json \
+  benchmarks/osm_pregrant/timing/run_manifest.json
+```
+
+ตัวตรวจคำนวณและเทียบ SHA-256 ของไฟล์ที่ระบุใน `artifacts` แล้วเทียบคำตัดสินจากไฟล์ผลเดิม ควรได้ `result: verified` พร้อมจำนวนไฟล์ 7 สำหรับ BTS และ 5 สำหรับ OSM ใช้คำสั่งใน `verification.commands` เพื่อคำนวณคะแนนซ้ำตามขอบเขตที่ระบุ
+
 ### Mosaic Queue v1
 
 ```bash
