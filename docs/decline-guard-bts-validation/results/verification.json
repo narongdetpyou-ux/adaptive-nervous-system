@@ -1,0 +1,13 @@
+{
+  "forecast_rows_checked": 4330,
+  "scorecard_rows_recomputed": 640,
+  "archive_hashes_rechecked": 41,
+  "frozen_hashes_rechecked": 13,
+  "performance_gates": {
+    "passed": 34,
+    "failed": 18,
+    "not_assessable": 2
+  },
+  "seeded_prediction_tests": "9 clock cases and SEA prefix/altered same-hour tests",
+  "result": "verified"
+}
