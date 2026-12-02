@@ -20,7 +20,7 @@ python3.12 docs/verify_run_manifest.py \
 
 ผู้มีสิทธิ์รัน workflow เปิด **Actions → Verify published evidence → Run workflow** จาก `main` แล้วดู **Summary** ของรอบนั้น Workflow ตรวจแฮชตาม manifest คำนวณคะแนนจากหลักฐานที่เผยแพร่ และเทียบผลที่คาดไว้ทั้งสองชุด [ไฟล์ workflow](../.github/workflows/published-evidence.yml)
 
-ผลสรุปแสดง commit ที่ตรวจ จำนวนไฟล์ที่ผ่าน SHA-256 และคำตัดสินของการทดลองเดิม เมื่อเข้าสู่ระบบ GitHub และมีสิทธิ์อ่าน repo สามารถดาวน์โหลดรายงาน JSON ชื่อ `published-evidence-check` จาก **Artifacts** ได้ รายงานบันทึก commit ของตัวตรวจและ commit ของหลักฐานแยกกัน
+ผลสรุปแสดง commit ที่ตรวจ จำนวนไฟล์ที่ผ่าน SHA-256 และคำตัดสินของการทดลองเดิม เมื่อเข้าสู่ระบบ GitHub และมีสิทธิ์อ่าน repo สามารถดาวน์โหลดรายงาน JSON จาก **Artifacts** ได้ ชื่อ artifact ลงท้ายด้วยเลขครั้งที่รัน เช่น `published-evidence-check-1` รายงานบันทึก commit ของตัวตรวจและ commit ของหลักฐานแยกกัน
 
 ### Mosaic Queue v1
 
