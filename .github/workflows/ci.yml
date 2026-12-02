@@ -48,6 +48,10 @@ jobs:
       - name: Verify frozen v0.4 chain
         run: python freeze_v4.py --verify
 
+      - name: Verify published BTS scorecard
+        working-directory: .
+        run: python -I -S docs/decline-guard-bts-validation/verify_published_scores.py
+
       - name: Run regression tests
         run: python -m unittest discover -s . -p 'test_*.py' -v
 

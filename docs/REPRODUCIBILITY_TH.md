@@ -34,9 +34,19 @@ cmp benchmarks/osm_pregrant/timing/october/score.json "$osm_score"
 
 ### เที่ยวบิน BTS
 
-จาก GitHub อ่านคำพยากรณ์ 4,330 แถว ตารางคะแนน 640 แถว และผลตรวจที่บันทึกไว้ได้ทันที คำตัดสินตามเกณฑ์ที่ตรึงคือ **ไม่ผ่าน** โดยผ่าน 34 ข้อ ไม่ผ่าน 18 ข้อ และประเมินไม่ได้ 2 ข้อ [คำพยากรณ์](decline-guard-bts-validation/results/forecasts.csv) · [ตารางคะแนน](decline-guard-bts-validation/results/scorecard.csv) · [ผลตรวจ](decline-guard-bts-validation/results/verification.json)
+คำนวณคะแนนซ้ำจากหลักฐานใน clone โดยใช้ไลบรารีมาตรฐานของ Python
 
-ตัวตรวจที่เผยแพร่อยู่ใน ZIP และใช้ไฟล์ BTS ต้นทางครบ 41 เดือน ให้แตก ZIP ไปยังไดเรกทอรีนอก clone วางไฟล์ต้นทางจาก manifest ที่ `reserved/<ปี>-<เดือน>.zip` เช่น `reserved/2017-6.zip` จากนั้นรัน `python3.12 verify_results.py` ในไดเรกทอรีที่แตกไฟล์ คำสั่งคำนวณตารางคะแนนซ้ำและตรวจแฮชไฟล์ต้นทางก่อนเขียน `results/verification.json` [ชุด ZIP](decline-guard-bts-validation/ANS_Decline_Guard_BTS_2026-12-03.zip) · [รายการไฟล์ต้นทางและ SHA-256](decline-guard-bts-validation/results/manifest.json)
+```bash
+python3.12 docs/decline-guard-bts-validation/verify_published_scores.py
+```
+
+ควรได้ `result: verified`, `forecast_rows_checked: 4330` และ `scorecard_rows_recomputed: 640` ตัวตรวจเทียบชั่วโมงและยอดเที่ยวบินกับ `coverage.json` และตรวจ SHA-256 ของ `coverage.json` กับ `frozen.json` ตามค่าอ้างอิงในหลักฐาน ผลแสดงทางหน้าจอ และหากข้อมูลผิดจะจบด้วยรหัสข้อผิดพลาด [คำพยากรณ์](decline-guard-bts-validation/results/forecasts.csv) · [ตารางคะแนน](decline-guard-bts-validation/results/scorecard.csv)
+
+ผลตรวจคะแนน `verified` ยืนยันว่าคำนวณจากหลักฐานที่บันทึกแล้วได้ตรงกัน คำตัดสินการทดลองที่บันทึกใน `published_bts_decision` คือ **ไม่ผ่าน** โดยผ่าน 34 ข้อ ไม่ผ่าน 18 ข้อ และประเมินไม่ได้ 2 ข้อ [รายงานและคำตัดสิน BTS](decline-guard-bts-validation/README.md)
+
+#### ตรวจข้อมูลต้นทาง BTS
+
+การตรวจแฮชไฟล์ BTS ต้นทางครบ 41 เดือนใช้ตัวตรวจในชุด ZIP ให้แตก ZIP ไปยังไดเรกทอรีนอก clone วางไฟล์ต้นทางจาก manifest ที่ `reserved/<ปี>-<เดือน>.zip` เช่น `reserved/2017-6.zip` จากนั้นรัน `python3.12 verify_results.py` ในไดเรกทอรีที่แตกไฟล์ คำสั่งคำนวณตารางคะแนนซ้ำและตรวจแฮชไฟล์ต้นทางก่อนเขียน `results/verification.json` [ชุด ZIP](decline-guard-bts-validation/ANS_Decline_Guard_BTS_2026-12-03.zip) · [รายการไฟล์ต้นทางและ SHA-256](decline-guard-bts-validation/results/manifest.json)
 
 ## รันการทดลองเต็ม
 
