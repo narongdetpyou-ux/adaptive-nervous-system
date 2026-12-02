@@ -50,10 +50,13 @@ jobs:
           report_path = Path(os.environ["RUNNER_TEMP"]) / "published-evidence-check.json"
           report = json.loads(report_path.read_text(encoding="utf-8"))
           bts, osm = report["runs"]["bts"], report["runs"]["osm"]
+          recovery = report["runs"]["bts_recovery_development"]
           forecasts = bts["recomputed"]["forecast_rows_checked"]
           scores = bts["recomputed"]["scorecard_rows_recomputed"]
           correct = osm["recomputed"]["correct_runs"]
           total = osm["recomputed"]["total_runs"]
+          notices = recovery["recomputed"]["notices_available_by_first_forecast"]
+          held_out = recovery["recomputed"]["confirmatory_events_scored"]
           summary = [
               "## ตรวจซ้ำหลักฐานที่เผยแพร่แล้ว",
               "",
@@ -62,6 +65,7 @@ jobs:
               "| ชุด | ไฟล์ที่ผ่านการตรวจ SHA-256 | ผลตรวจซ้ำ | คำตัดสินการทดลองเดิม |",
               "|---|---:|---|---|",
               f"| BTS | {bts['files_verified']} | คะแนนตรง {scores:,} แถวจากคำพยากรณ์ {forecasts:,} แถว | {bts['published_decision']} |",
+              f"| BTS รอบพัฒนา | {recovery['files_verified']} | คะแนนตรงกัน · มีประกาศทันเวลา {notices} เหตุการณ์ · ให้คะแนนชุดยืนยัน {held_out} เหตุการณ์ | {recovery['published_decision']} |",
               f"| OSM | {osm['files_verified']} | ไฟล์คะแนนตรงทุกไบต์ ข้อมูลถูกต้อง {correct}/{total} รอบ | {osm['published_decision']} |",
           ]
           with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as stream:

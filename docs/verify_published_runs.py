@@ -13,6 +13,7 @@ from verify_run_manifest import REPO_ROOT, verify
 
 
 BTS = Path("docs/decline-guard-bts-validation")
+BTS_RECOVERY = BTS / "recovery-signal-audit"
 OSM = Path("benchmarks/osm_pregrant")
 OSM_TIMING = OSM / "timing"
 
@@ -29,6 +30,10 @@ def run_python(script, *arguments):
 
 def recompute_bts():
     return json.loads(run_python(BTS / "verify_published_scores.py"))
+
+
+def recompute_bts_recovery():
+    return json.loads(run_python(BTS / "verify_recovery_audit.py"))
 
 
 def recompute_osm():
@@ -70,6 +75,7 @@ def verify_run(manifest_path, recompute):
 def main():
     try:
         bts = verify_run(BTS / "run_manifest.json", recompute_bts)
+        recovery = verify_run(BTS_RECOVERY / "run_manifest.json", recompute_bts_recovery)
         osm = verify_run(OSM_TIMING / "run_manifest.json", recompute_osm)
         commit = subprocess.check_output(
             ["git", "rev-parse", "HEAD"], cwd=REPO_ROOT, encoding="utf-8",
@@ -79,7 +85,7 @@ def main():
             "verification_commit": commit,
             "verified_at_utc": datetime.now(timezone.utc).isoformat(),
             "environment": {"python": platform.python_version(), "psycopg": version("psycopg")},
-            "runs": {"bts": bts, "osm": osm},
+            "runs": {"bts": bts, "bts_recovery_development": recovery, "osm": osm},
         }
     except (OSError, KeyError, ValueError, subprocess.CalledProcessError) as error:
         raise SystemExit(f"Published evidence verification failed: {error}") from error
