@@ -1,0 +1,10 @@
+cff-version: "1.2.0"
+message: "If you use ANS, please cite this snapshot. When citing an experiment, also reference its report and recorded commit."
+title: "Adaptive Nervous System (ANS)"
+type: software
+authors:
+  - name: "narongdetpyou-ux"
+commit: "0722b00ccbf6fa1b642eeb51b1df3d195c38b14e"
+license: MIT
+repository-code: "https://github.com/narongdetpyou-ux/adaptive-nervous-system"
+url: "https://github.com/narongdetpyou-ux/adaptive-nervous-system/tree/0722b00ccbf6fa1b642eeb51b1df3d195c38b14e"
