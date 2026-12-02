@@ -16,6 +16,12 @@ python3.12 docs/verify_run_manifest.py \
 
 ตัวตรวจคำนวณและเทียบ SHA-256 ของไฟล์ที่ระบุใน `artifacts` แล้วเทียบคำตัดสินจากไฟล์ผลเดิม ควรได้ `result: verified` พร้อมจำนวนไฟล์ 7 สำหรับ BTS และ 5 สำหรับ OSM ใช้คำสั่งใน `verification.commands` เพื่อคำนวณคะแนนซ้ำตามขอบเขตที่ระบุ
 
+### ตรวจ BTS และ OSM บน GitHub Actions
+
+ผู้มีสิทธิ์รัน workflow เปิด **Actions → Verify published evidence → Run workflow** จาก `main` แล้วดู **Summary** ของรอบนั้น Workflow ตรวจแฮชตาม manifest คำนวณคะแนนจากหลักฐานที่เผยแพร่ และเทียบผลที่คาดไว้ทั้งสองชุด [ไฟล์ workflow](../.github/workflows/published-evidence.yml)
+
+ผลสรุปแสดง commit ที่ตรวจ จำนวนไฟล์ที่ผ่าน SHA-256 และคำตัดสินของการทดลองเดิม เมื่อเข้าสู่ระบบ GitHub และมีสิทธิ์อ่าน repo สามารถดาวน์โหลดรายงาน JSON ชื่อ `published-evidence-check` จาก **Artifacts** ได้ รายงานบันทึก commit ของตัวตรวจและ commit ของหลักฐานแยกกัน
+
 ### Mosaic Queue v1
 
 ```bash
