@@ -48,6 +48,13 @@ jobs:
       - name: Verify frozen v0.4 chain
         run: python freeze_v4.py --verify
 
+      - name: Verify published run manifests
+        working-directory: .
+        run: >-
+          python -I -S docs/verify_run_manifest.py
+          docs/decline-guard-bts-validation/run_manifest.json
+          benchmarks/osm_pregrant/timing/run_manifest.json
+
       - name: Verify published BTS scorecard
         working-directory: .
         run: python -I -S docs/decline-guard-bts-validation/verify_published_scores.py

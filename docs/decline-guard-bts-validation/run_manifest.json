@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "run_id": "bts-decline-guard-independent-validation-2026-12-03",
+  "title": "Independent validation of the ANS decline guard on BTS flight departures",
+  "phase": "confirmatory",
+  "evidence_commit": "c9e0e15e606f25e2f13eb27959a85bff20118a29",
+  "implementation": {
+    "commit": "7be2184e9c58ca7156f757a5515c3ae46c347549",
+    "source_hashes_field": "files_sha256"
+  },
+  "original_environment": {
+    "artifact": "protocol",
+    "fields": [
+      "run_environment"
+    ]
+  },
+  "report_url": "https://github.com/narongdetpyou-ux/adaptive-nervous-system/blob/c9e0e15e606f25e2f13eb27959a85bff20118a29/docs/decline-guard-bts-validation/README.md",
+  "published_decision": "ไม่ผ่าน",
+  "artifacts": {
+    "protocol": {
+      "path": "docs/decline-guard-bts-validation/frozen.json",
+      "sha256": "e503e429270ab8b04ee60221562efacbafa2d8a949b2bc6a7c70c2936517568c",
+      "url": "https://github.com/narongdetpyou-ux/adaptive-nervous-system/blob/c9e0e15e606f25e2f13eb27959a85bff20118a29/docs/decline-guard-bts-validation/frozen.json"
+    },
+    "source_manifest": {
+      "path": "docs/decline-guard-bts-validation/results/manifest.json",
+      "sha256": "cd3bef83162c241d0155e8206273f60a93fe70d8e59420699b56c567c5b175fc"
+    },
+    "coverage": {
+      "path": "docs/decline-guard-bts-validation/results/coverage.json",
+      "sha256": "eff453047c29210a8b7497d9acb573668d94d699a69ebba9f83f4060e03979f8"
+    },
+    "forecasts": {
+      "path": "docs/decline-guard-bts-validation/results/forecasts.csv",
+      "sha256": "a114700a2900a1164ba99e728f09e9980af7e41b80dd306e2ecee9730c45629f"
+    },
+    "scorecard": {
+      "path": "docs/decline-guard-bts-validation/results/scorecard.csv",
+      "sha256": "7c49bda88c649c46e1579ce00c2791af75ca46b0a06580623c138e13871510e9"
+    },
+    "decision": {
+      "path": "docs/decline-guard-bts-validation/results/decision.json",
+      "sha256": "f591b7546c51fc68b8d52b5e453a35281013eabcc3eacf411adaa5ccda4e80e8",
+      "url": "https://github.com/narongdetpyou-ux/adaptive-nervous-system/blob/c9e0e15e606f25e2f13eb27959a85bff20118a29/docs/decline-guard-bts-validation/results/decision.json"
+    },
+    "verification_record": {
+      "path": "docs/decline-guard-bts-validation/results/verification.json",
+      "sha256": "fa1b78160318de167900eab3df1debb768be1531c71c46bb5f5e9376add58ea4"
+    }
+  },
+  "verification": {
+    "scope": "Recompute scores from the published hourly forecasts and check them against the scorecard.",
+    "working_directory": ".",
+    "environment": "Python 3.12 standard library",
+    "check_hashes": "python3.12 docs/verify_run_manifest.py docs/decline-guard-bts-validation/run_manifest.json",
+    "commands": [
+      "python3.12 docs/decline-guard-bts-validation/verify_published_scores.py"
+    ],
+    "expected": {
+      "result": "verified",
+      "forecast_rows_checked": 4330,
+      "scorecard_rows_recomputed": 640,
+      "published_bts_decision": "ไม่ผ่าน"
+    },
+    "full_replay_url": "https://github.com/narongdetpyou-ux/adaptive-nervous-system/blob/c9e0e15e606f25e2f13eb27959a85bff20118a29/docs/REPRODUCIBILITY_TH.md#รันการทดลองเต็ม"
+  }
+}

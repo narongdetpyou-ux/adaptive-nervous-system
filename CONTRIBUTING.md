@@ -73,9 +73,10 @@ python freeze_v4.py --verify
 python -m unittest discover -s . -p 'test_*.py' -v
 ```
 
-CI ตรวจสามส่วน:
+CI ตรวจสี่ส่วน:
 
 - **Verify frozen v0.4 chain** ตรวจ hash และสายหลักฐาน v0.4 → v0.3 → v0.2
+- **Verify published run manifests** ตรวจ SHA-256 ของไฟล์ที่ระบุและคำตัดสินของ BTS กับ OSM [บันทึกรอบทดลอง](docs/REPRODUCIBILITY_TH.md#บันทึกรอบทดลอง)
 - **Verify published BTS scorecard** คำนวณคะแนนจากคำพยากรณ์ที่เผยแพร่ [คำสั่งตรวจ BTS](docs/REPRODUCIBILITY_TH.md#เที่ยวบิน-bts)
 - **Run regression tests** ค้นหาและรัน `test_*.py` ใน checkout ที่กำลังตรวจ
 
