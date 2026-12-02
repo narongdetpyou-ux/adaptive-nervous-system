@@ -12,5 +12,6 @@
 - [ใช้ผล FAIL เพื่อปรับตัวควบคุม ANS](ANS_FAIL_FOLLOWUP_TH.md)
 - [การบูรณาการสถานะงานและพยากรณ์ภาระงานรายชั่วโมง](WORKLOAD_INTEGRATION_TH.md)
 - [การยืนยันอิสระของกฎขาลงด้วยเที่ยวบิน BTS](decline-guard-bts-validation/README.md)
+- [การทดลองใช้ประกาศเปิดสนามบินกับกฎขาลง](decline-guard-bts-validation/recovery-signal-audit/README.md)
 
 [คู่มือพัฒนาและข้อตกลงโครงการ](../CONTRIBUTING.md) · [หน้าแรก ANS](../README.md)

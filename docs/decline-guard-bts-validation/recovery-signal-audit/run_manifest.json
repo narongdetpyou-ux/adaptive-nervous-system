@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "run_id": "bts-reopening-signal-development-2026-12-03",
+  "title": "ANS development replay using timestamped airport reopening plans",
+  "phase": "development",
+  "evidence_commit": "3de3425baa61ef0cda2fd67e27a1451cbd1e96ac",
+  "implementation": {
+    "commit": "3de3425baa61ef0cda2fd67e27a1451cbd1e96ac",
+    "published_forecast_evidence_commit": "c9e0e15e606f25e2f13eb27959a85bff20118a29"
+  },
+  "original_environment": {
+    "python": "3.12.16",
+    "dependencies": "standard library"
+  },
+  "report_url": "https://github.com/narongdetpyou-ux/adaptive-nervous-system/blob/3de3425baa61ef0cda2fd67e27a1451cbd1e96ac/docs/decline-guard-bts-validation/recovery-signal-audit/README.md",
+  "published_decision": "ยังไม่ยืนยัน",
+  "artifacts": {
+    "protocol": {
+      "path": "docs/decline-guard-bts-validation/recovery-signal-audit/protocol.json",
+      "sha256": "261bb4bcf2fd336940a65817ce00e0cce4ac09e910fc26ef37fea1b77cb6a3b8"
+    },
+    "source_manifest": {
+      "path": "docs/decline-guard-bts-validation/recovery-signal-audit/source_manifest.json",
+      "sha256": "5b41060a859043bd99b2736e56e93ad16cf6e16a37acb0b2e74e95b054f8306a"
+    },
+    "published_forecasts": {
+      "path": "docs/decline-guard-bts-validation/results/forecasts.csv",
+      "sha256": "a114700a2900a1164ba99e728f09e9980af7e41b80dd306e2ecee9730c45629f"
+    },
+    "verifier": {
+      "path": "docs/decline-guard-bts-validation/verify_recovery_audit.py",
+      "sha256": "be5ef90daca858111d7a5912dde9a23698141c0e3cbbdc048bc3ac12033e6e53"
+    },
+    "decision": {
+      "path": "docs/decline-guard-bts-validation/recovery-signal-audit/decision.json",
+      "sha256": "0e783e5cfecab590013d8e427e7e93b0d561a5cbdaa637b86f8cb6c7cbba5dea"
+    },
+    "scoring_verifier": {
+      "path": "docs/decline-guard-bts-validation/verify_published_scores.py",
+      "sha256": "275145ed487b7fccfa861834b7bc9a79617c510639f536ce5e61beb2d9d054bf"
+    }
+  },
+  "verification": {
+    "scope": "Recompute the development decisions and scores from the pinned notice records and historical forecasts.",
+    "working_directory": ".",
+    "environment": "Python 3.12 standard library",
+    "check_hashes": "python3.12 docs/verify_run_manifest.py docs/decline-guard-bts-validation/recovery-signal-audit/run_manifest.json",
+    "commands": [
+      "python3.12 docs/decline-guard-bts-validation/verify_recovery_audit.py"
+    ],
+    "expected": {
+      "result": "verified",
+      "decision": "ยังไม่ยืนยัน",
+      "phase": "development",
+      "forecast_rows_checked": 4330,
+      "recovery_events_in_existing_evidence": 8,
+      "development_notices_checked": 4,
+      "notices_available_by_first_forecast": 4,
+      "forecast_changes": 27,
+      "candidate_source_archives_with_metadata": 13,
+      "confirmatory_events_scored": 0
+    }
+  }
+}

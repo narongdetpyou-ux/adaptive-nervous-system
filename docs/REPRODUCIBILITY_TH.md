@@ -6,19 +6,20 @@
 
 ### บันทึกรอบทดลอง
 
-เปิด `run_manifest.json` ของชุดที่ต้องการตรวจ มี commit ของหลักฐาน ลิงก์โปรโตคอล คำสั่งคำนวณซ้ำ ผลที่ควรเห็น และคำตัดสินที่เผยแพร่แล้ว [BTS](decline-guard-bts-validation/run_manifest.json) · [OSM ตุลาคม](../benchmarks/osm_pregrant/timing/run_manifest.json)
+เปิด `run_manifest.json` ของชุดที่ต้องการตรวจ มี commit ของหลักฐาน ลิงก์โปรโตคอล คำสั่งคำนวณซ้ำ ผลที่ควรเห็น และคำตัดสินที่เผยแพร่แล้ว [BTS ชุดยืนยันเดิม](decline-guard-bts-validation/run_manifest.json) · [BTS ทดลองใช้ประกาศเปิดสนามบิน](decline-guard-bts-validation/recovery-signal-audit/run_manifest.json) · [OSM ตุลาคม](../benchmarks/osm_pregrant/timing/run_manifest.json)
 
 ```bash
 python3.12 docs/verify_run_manifest.py \
   docs/decline-guard-bts-validation/run_manifest.json \
+  docs/decline-guard-bts-validation/recovery-signal-audit/run_manifest.json \
   benchmarks/osm_pregrant/timing/run_manifest.json
 ```
 
-ตัวตรวจคำนวณและเทียบ SHA-256 ของไฟล์ที่ระบุใน `artifacts` แล้วเทียบคำตัดสินจากไฟล์ผลเดิม ควรได้ `result: verified` พร้อมจำนวนไฟล์ 7 สำหรับ BTS และ 5 สำหรับ OSM ใช้คำสั่งใน `verification.commands` เพื่อคำนวณคะแนนซ้ำตามขอบเขตที่ระบุ
+ตัวตรวจคำนวณและเทียบ SHA-256 ของไฟล์ที่ระบุใน `artifacts` แล้วเทียบคำตัดสินจากไฟล์ผล ควรได้ `result: verified` พร้อมจำนวนไฟล์ 7 สำหรับ BTS ชุดยืนยันเดิม, 6 สำหรับ BTS รอบพัฒนา และ 5 สำหรับ OSM ใช้คำสั่งใน `verification.commands` เพื่อคำนวณคะแนนซ้ำตามขอบเขตที่ระบุ
 
 ### ตรวจ BTS และ OSM บน GitHub Actions
 
-ผู้มีสิทธิ์รัน workflow เปิด **Actions → Verify published evidence → Run workflow** จาก `main` แล้วดู **Summary** ของรอบนั้น Workflow ตรวจแฮชตาม manifest คำนวณคะแนนจากหลักฐานที่เผยแพร่ และเทียบผลที่คาดไว้ทั้งสองชุด [ไฟล์ workflow](../.github/workflows/published-evidence.yml)
+ผู้มีสิทธิ์รัน workflow เปิด **Actions → Verify published evidence → Run workflow** จาก `main` แล้วดู **Summary** ของรอบนั้น Workflow ตรวจแฮชตาม manifest และคำนวณคะแนนซ้ำสำหรับ BTS ชุดยืนยันเดิม, BTS รอบพัฒนา และ OSM [ไฟล์ workflow](../.github/workflows/published-evidence.yml)
 
 ผลสรุปแสดง commit ที่ตรวจ จำนวนไฟล์ที่ผ่าน SHA-256 และคำตัดสินของการทดลองเดิม เมื่อเข้าสู่ระบบ GitHub และมีสิทธิ์อ่าน repo สามารถดาวน์โหลดรายงาน JSON จาก **Artifacts** ได้ ชื่อ artifact ลงท้ายด้วยเลขครั้งที่รัน เช่น `published-evidence-check-1` รายงานบันทึก commit ของตัวตรวจและ commit ของหลักฐานแยกกัน
 
@@ -61,6 +62,8 @@ python3.12 docs/decline-guard-bts-validation/verify_published_scores.py
 ควรได้ `result: verified`, `forecast_rows_checked: 4330` และ `scorecard_rows_recomputed: 640` ตัวตรวจเทียบชั่วโมงและยอดเที่ยวบินกับ `coverage.json` และตรวจ SHA-256 ของ `coverage.json` กับ `frozen.json` ตามค่าอ้างอิงในหลักฐาน ผลแสดงทางหน้าจอ และหากข้อมูลผิดจะจบด้วยรหัสข้อผิดพลาด [คำพยากรณ์](decline-guard-bts-validation/results/forecasts.csv) · [ตารางคะแนน](decline-guard-bts-validation/results/scorecard.csv)
 
 ผลตรวจคะแนน `verified` ยืนยันว่าคำนวณจากหลักฐานที่บันทึกแล้วได้ตรงกัน คำตัดสินการทดลองที่บันทึกใน `published_bts_decision` คือ **ไม่ผ่าน** โดยผ่าน 34 ข้อ ไม่ผ่าน 18 ข้อ และประเมินไม่ได้ 2 ข้อ [รายงานและคำตัดสิน BTS](decline-guard-bts-validation/README.md)
+
+ผลรอบทดลองใช้ประกาศเปิดสนามบินคำนวณซ้ำด้วย `python3.12 docs/decline-guard-bts-validation/verify_recovery_audit.py` จากเวลาเผยแพร่ที่บันทึกและคำพยากรณ์เดิม ตัวตรวจเทียบคะแนนรวมและรายเหตุการณ์กับไฟล์ผล รอบนี้ยังไม่ให้คะแนนชุดยืนยันใหม่ [รายงานรอบพัฒนา](decline-guard-bts-validation/recovery-signal-audit/README.md)
 
 #### ตรวจข้อมูลต้นทาง BTS
 
