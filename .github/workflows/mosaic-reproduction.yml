@@ -1,0 +1,57 @@
+name: Reproduce Mosaic from source images
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/mosaic-reproduction.yml
+      - benchmarks/mosaic_runner/Dockerfile
+      - benchmarks/mosaic_runner/reproduction-requirements.txt
+      - benchmarks/mosaic_runner/reproduce.py
+      - benchmarks/mosaic_runner/reproduce.sh
+      - benchmarks/mosaic_runner/validate.py
+      - benchmarks/mosaic_runner/run.py
+      - benchmarks/mosaic_runner/manifest.py
+      - benchmarks/mosaic_runner/protocol.json
+      - benchmarks/mosaic_runner/validation_catalog.json
+      - benchmarks/mosaic_v1/queue_engine.py
+      - benchmarks/mosaic_v1/science.py
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mosaic-reproduction-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  reproduce:
+    name: Run on held-out 2MASS images
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - name: Check out the candidate and frozen baseline history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Download the pinned frames and compute all three arms
+        run: bash benchmarks/mosaic_runner/reproduce.sh "$RUNNER_TEMP/mosaic-reproduction"
+
+      - name: Upload evidence from this run
+        id: evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mosaic-reproduction-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mosaic-reproduction/mosaic-*/evidence/
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Publish the experiment decision and artifact digest
+        env:
+          ARTIFACT_DIGEST: ${{ steps.evidence.outputs.artifact-digest }}
+        run: |
+          cat "$RUNNER_TEMP"/mosaic-reproduction/mosaic-*/evidence/report.md >> "$GITHUB_STEP_SUMMARY"
+          printf '\nSHA-256 ของ GitHub Actions artifact: `%s`\n' "$ARTIFACT_DIGEST" >> "$GITHUB_STEP_SUMMARY"

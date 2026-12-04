@@ -75,6 +75,7 @@ python3.12 docs/decline-guard-bts-validation/verify_published_scores.py
 
 ## รันการทดลองเต็ม
 
+- **Mosaic ชุดยืนยันภาพใหม่** ใช้คำสั่งเดียวจาก clone ปกติบน Linux x86-64 ที่มี Docker หรือเปิด workflow **Reproduce Mosaic from source images** บน GitHub Actions ทั้งสองทางดาวน์โหลดและตรวจ SHA-256 ของภาพต้นทาง 36 เฟรม แล้ววัดผลใหม่ครบสามวิธี [คำสั่งและตำแหน่งหลักฐาน](../benchmarks/mosaic_runner/README.md#รันชุดยืนยัน)
 - **Mosaic Queue** ใช้ Linux, NumPy 2.3.5 และ Montage 6.1 สคริปต์ดาวน์โหลดภาพ 2MASS และใช้ checkout ซอร์ส V5 ที่ตรึงไว้ [คำสั่งรัน Mosaic Queue](../benchmarks/mosaic_v1/README.md)
 - **Mosaic Stage Limits** ใช้ภาพ 2MASS, Montage และ Linux ที่จำกัด CPU ผ่าน cgroup ได้ [คำสั่งรัน Stage Limits](../benchmarks/mosaic_limits_v1/README.md#run-it)
 - **OSM** ใช้ PostgreSQL/PostGIS, osm2pgsql และ osmium ด่านกันยายนต้องมีไฟล์ `ANS_OSM_Thailand_September_Evidence.zip` จาก ChatGPT Library และบัญชีที่มีสิทธิ์เข้าถึง ด่านตุลาคมใช้ต้นทาง Geofabrik ตามรายการที่ตรึง [เตรียมด่านกันยายน](../benchmarks/osm_pregrant/README.md#รันด่านความถูกต้องกันยายนซ้ำ) · [รันด่านเวลา](../benchmarks/osm_pregrant/TIMING_TH.md#รันการทดลองเต็ม)
