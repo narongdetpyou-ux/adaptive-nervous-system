@@ -1,0 +1,17 @@
+{
+  "access": "public",
+  "timing_archive": {
+    "filename": "ANS_Mosaic_Validation_Evidence.zip",
+    "size_bytes": 185272,
+    "sha256": "8776d8aaffdcd749570b14255ac404168015f719e67337ef43bb06428a48a576"
+  },
+  "original_git_history": {
+    "filename": "source-history.bundle",
+    "size_bytes": 20539,
+    "sha256": "1fad1e826606597982a3258bb1e25fdfd8eb0c0ac4f700a67b46c98c810024b3",
+    "prerequisite_commit": "9411cc49b99d645f94442ed527bbf0d2d1de5f4a",
+    "ref": "refs/heads/mosaic-queue-local-runner",
+    "recorded_result_commit": "dba90e53d0a8e2f159d36c957def5af77876284a",
+    "scored_commit": "c8b9f2aef299b5a0a9ae0b2463df19fc29a5a13c"
+  }
+}

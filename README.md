@@ -6,7 +6,7 @@ ANS เป็นโครงการวิจัยอิสระว่าค�
 
 ## ผลการทดลองสำหรับผู้ประเมิน
 
-- **Mosaic Queue v1 · ผ่านเกณฑ์เวลา 22/22 ข้อ** เมื่อเพิ่มตัวจัดลำดับคิวให้ V5 เดิมที่ผ่าน 21/22 ข้อ การรันซ้ำต่างเครื่องใช้ชุดคำขอเดิม [รายงาน Mosaic Queue](benchmarks/mosaic_v1/RESULTS_TH.md)
+- **Mosaic Queue v1 · ชุดยืนยันภาพใหม่ไม่ผ่านเกณฑ์เวลา** ผลภาพตรงกับอ้างอิงครบ 2,151 คู่ แต่ P95 ทุกคำขอเพิ่ม 8.40% และ P99 งานใหญ่เพิ่ม 22.53% เทียบ V5 เดิม ขณะที่ชุดทดสอบเดิมผ่าน 22/22 ข้อตามเกณฑ์ของชุดนั้น [รายงานและวิธีตรวจชุดยืนยัน](benchmarks/mosaic_runner/RESEARCH_REVIEW_TH.md) · [ผลชุดเดิม](benchmarks/mosaic_v1/RESULTS_TH.md)
 - **OpenStreetMap ประเทศไทย · ไม่ผ่านเกณฑ์เวลารวม** ข้อมูลตรง 18/18 รอบ เมื่อเทียบชุดคงที่ 8 ไฟล์ ช่วงรอสูงสุดลด 28.8% และเวลารวมเพิ่ม 12.2% [รายงาน OSM](benchmarks/osm_pregrant/TIMING_RESULTS_TH.md)
 - **เที่ยวบิน BTS · กฎขาลงไม่ผ่านการยืนยันอิสระ** ลดการทายเกินช่วงสนามบินหยุดได้ 63.68% ลดได้ 2.67% ในช่วงขาลงต่อเนื่อง และทายขาดเพิ่มหลังกลับมาเปิด [รายงาน BTS](docs/decline-guard-bts-validation/README.md)
 
@@ -30,7 +30,7 @@ python3.12 benchmarks/mosaic_v1/check_results.py
 
 ## English summary
 
-ANS studies adaptive resource allocation in multi-stage queues and hourly workload forecasting from historical event logs. Mosaic Queue passed its timing criteria with the added scheduler. The Thailand OpenStreetMap replay exceeded its total-time limit, and the BTS decline guard did not pass independent forecast validation. [Evidence index](docs/EVIDENCE_TH.md) · [Reproduction guide](docs/REPRODUCIBILITY_TH.md)
+ANS studies adaptive resource allocation in multi-stage queues and hourly workload forecasting from historical event logs. Mosaic Queue passed its original benchmark and failed the timing gates on held-out 2MASS imagery. The Thailand OpenStreetMap replay exceeded its total-time limit, and the BTS decline guard did not pass independent forecast validation. [Evidence index](docs/EVIDENCE_TH.md) · [Reproduction guide](docs/REPRODUCIBILITY_TH.md)
 
 ## การอ้างอิง
 

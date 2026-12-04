@@ -10,6 +10,8 @@ on:
       - docs/verify_published_runs.py
       - docs/decline-guard-bts-validation/**
       - benchmarks/osm_pregrant/**
+      - benchmarks/mosaic_runner/**
+      - benchmarks/mosaic_v1/**
 
 permissions:
   contents: read
@@ -77,6 +79,78 @@ jobs:
         with:
           name: published-evidence-check-${{ github.run_attempt }}
           path: ${{ runner.temp }}/published-evidence-check.json
+          if-no-files-found: error
+
+      - name: Check tracked files remain unchanged
+        run: git diff --exit-code --stat HEAD
+
+  check-mosaic-evidence:
+    name: Verify Mosaic validation evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Check out evidence and bundle prerequisite
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12.14"
+          cache: pip
+          cache-dependency-path: simulation/requirements.txt
+
+      - name: Install the original scorer dependency
+        run: python -m pip install --requirement simulation/requirements.txt
+
+      - name: Test the Mosaic runner and original benchmark
+        run: |
+          python -m unittest discover -s benchmarks/mosaic_runner -v
+          python benchmarks/mosaic_v1/check_results.py
+
+      - name: Verify the original source, archive, scores and intervals
+        run: python benchmarks/mosaic_runner/verify_published.py > "$RUNNER_TEMP/mosaic-evidence-check.json"
+
+      - name: Write Mosaic verification summary
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          report_path = Path(os.environ["RUNNER_TEMP"]) / "mosaic-evidence-check.json"
+          report = json.loads(report_path.read_text(encoding="utf-8"))
+          result = report["recomputed"]
+          counts = report["retrospective_deadline_counts"]
+          summary = [
+              "## Mosaic ชุดยืนยันด้วยภาพใหม่",
+              "",
+              f"ตรวจซ้ำผ่านบน `{report['verification_commit']}` ด้วยตัวคำนวณต้นฉบับ `{report['scored_commit']}`",
+              "",
+              f"คำตัดสินเดิม **{result['decision']}** จาก {result['blocks']} คิวและ {result['requests_per_arm']} คำขอต่อวิธี",
+              f"SHA-256 ตรง {report['evidence_files_verified']} ไฟล์ และแฮชผลภาพในบันทึกตรง {report['pairs_compared_with_recorded_reference_hashes']:,} คู่",
+              "",
+              "| วิธี | คำขอเล็กทัน 15 วินาที | คำขอใหญ่ทัน 15 วินาที | ภาพในคำขอที่ทัน 15 วินาที | คำขอทัน 20 วินาที |",
+              "|---|---:|---:|---:|---:|",
+          ]
+          for key, name in (("v5", "V5 เดิม"), ("oldest-ready", "งานเก่าสุดที่พร้อม"), ("ans", "Mosaic v1")):
+              row = counts[key]
+              summary.append(f"| {name} | {row['small_requests_15s']} | {row['large_requests_15s']} | "
+                             f"{row['mosaics_15s']} | {row['requests_20s']} |")
+          with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as stream:
+              stream.write("\n".join(summary) + "\n")
+          PY
+
+      - name: Upload Mosaic verification report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mosaic-evidence-check-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mosaic-evidence-check.json
           if-no-files-found: error
 
       - name: Check tracked files remain unchanged

@@ -1,0 +1,70 @@
+# จัดคิวงานสร้างภาพ Mosaic บน Linux
+
+เครื่องมือรับรายการงานจากไฟล์ JSON ใช้ Montage ต่อภาพ FITS ตามพิกัดที่ระบุ
+และใช้ Mosaic Queue v1 จัดลำดับงาน เลือกเทียบกับ V5 เดิมหรือกฎให้งานเก่าสุดที่พร้อมเริ่มก่อนได้
+ทั้งสามวิธีใช้ขั้นตอนสร้างภาพและตรวจคำตอบชุดเดียวกัน
+
+## ติดตั้งและลองตัวอย่าง
+
+ใช้ Linux ที่มี Python 3.12 และโปรแกรม Montage 6.1 ใน PATH บน Debian ใช้แพ็กเกจ
+`montage` หากต้องการทำซ้ำผลเวลาที่วัดไว้ ให้ดูรุ่นและ SHA-256 ในหลักฐานการทดลอง
+
+จากราก repository
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r simulation/requirements.txt
+python benchmarks/mosaic_runner/demo.py local_runs/mosaic-demo
+python benchmarks/mosaic_runner/run.py local_runs/mosaic-demo/jobs.json \
+  --output local_runs/mosaic-demo/ans --workers 4
+```
+
+ตัวอย่างดาวน์โหลดภาพ FITS จริง 3 เฟรมของ M104 จาก 2MASS และตรวจ SHA-256 ก่อนใช้งาน
+ระบุ `--workers 2` หากเครื่องมี CPU ที่ใช้งานได้ 2 ตัว ตัวเลขเปรียบเทียบในชุดยืนยันใช้ 4 ตัว
+
+## เตรียมงานของคุณ
+
+ใน `jobs.json` ให้ระบุ `version` เป็น 1 กำหนด `products` เป็นรายการแบบมีชื่อ
+แต่ละรายการมี `frames` เป็นพาธของไฟล์ FITS ที่แตกบีบอัดแล้วและครอบคลุมภาพปลายทาง
+ตามด้วย `ra_deg`, `dec_deg`, `width_deg` และจำนวนพิกเซลต่อด้านใน `pixels`
+พาธแบบสัมพัทธ์นับจากตำแหน่งไฟล์ JSON
+
+ใน `requests` ให้กำหนด `id` เฉพาะของคำขอ `at_seconds` เป็นเวลาที่ส่งหลังเริ่มรอบ
+และ `products` เป็นรายชื่อผลงานที่จะสร้างตามลำดับของคำขอนั้น งานที่มาพร้อมกันสามารถใช้เวลา 0 เท่ากัน
+
+- `--policy ans` ใช้ Mosaic Queue v1
+- `--policy v5` ใช้ V5 เดิม
+- `--policy oldest-ready` ให้คำขอเก่าสุดที่มีงานพร้อมเริ่มก่อน
+
+ดู `summary.json` สำหรับเวลาเริ่มปรับพิกัดภาพแรก เวลาที่ได้ผลครบ เวลารวมรายคำขอ และสถานะผลลัพธ์
+CPU time เป็นผลรวมเวลาของกระบวนการลูกช่วงประมวลผล ไม่รวมการเตรียมข้อมูลกับภาพอ้างอิง
+ใน `requests/<id>/<ลำดับผลงาน>/` มี `m.fits` กับ `m_area.fits`
+แต่ละคู่ต้องตรงกับผลจาก Montage ที่ฉายภาพทั้งหมดในขั้นตอนอ้างอิงก่อนเผยแพร่ทั้งคำขอ
+
+สั่งคำสั่งเดิมกับโฟลเดอร์ผลเดิมเพื่อทำรายการที่ยังค้างต่อ โปรแกรมตรวจ SHA-256 ของงานที่มีครบ
+และใช้ผลนั้นอีกครั้ง หากไฟล์เสียหายหรือเปลี่ยนอินพุต ให้ใช้โฟลเดอร์ผลใหม่ สำหรับจับเวลาเปรียบเทียบ
+ให้ใช้โฟลเดอร์ว่างทุกวิธี เวลาจากรอบที่ทำต่อจะแสดงรายการที่ใช้ซ้ำใน `reused`
+
+## รันชุดยืนยัน
+
+`protocol.json` กำหนดข้อมูล เกณฑ์ วิธีสลับลำดับนโยบาย และการประเมินความไม่แน่นอน
+ใช้ directory ใหม่สำหรับทดสอบเต็มรอบ สคริปต์เก็บภาพที่สร้างและ SHA-256 ของคำขอแต่ละรายการ
+รอบอ้างอิงตรึงซอร์ส V5 ที่ commit `22676ec` และจำกัดสี่ logical CPU ชุดเดียวกันตลอดการรัน
+
+```bash
+git worktree add --detach ../ans-v5-frozen 22676ec9848b4b28cb84edd73b61e5eef630bd55
+ANS_SOURCE="$(realpath ../ans-v5-frozen)" OPENBLAS_NUM_THREADS=1 \
+  python benchmarks/mosaic_runner/validate.py --inputs local_runs/atlas-2mass \
+  --output local_runs/mosaic-validation
+python -m unittest discover -s benchmarks/mosaic_runner -v
+```
+
+รัน `validate.py` พร้อม `--score-only` และพาธเดิมเพื่อคำนวณคำตัดสินอีกครั้งจากผลที่เก็บ
+ชุดยืนยันใช้เฟรม Atlas จริง แต่กำหนดเวลาเข้าคิวและขนาดคำขอขึ้นเพื่อทดสอบบนเครื่อง
+
+ชุดนี้ผ่านการตรวจผลภาพทุกคู่ แต่ Mosaic Queue v1 ไม่ผ่านเกณฑ์ P95 และ P99 ของงานใหญ่
+V5 เดิมเป็นคู่เทียบที่ดีที่สุดทั้งสองตัววัด ดู [คำตัดสินและตัวเลข](results_summary.json)
+
+ข้อมูลมาจาก Two Micron All Sky Survey (2MASS) โครงการร่วมของ University of Massachusetts
+และ IPAC/Caltech ซึ่งได้รับทุนจาก NASA และ NSF ดู [2MASS Image Services](https://irsa.ipac.caltech.edu/applications/2MASS/IM/)

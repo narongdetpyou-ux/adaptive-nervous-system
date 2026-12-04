@@ -1,0 +1,366 @@
+{
+  "fields": {
+    "M83": [
+      204.2538,
+      -29.8658
+    ],
+    "NGC253": [
+      11.888,
+      -25.288
+    ],
+    "M74": [
+      24.174,
+      15.784
+    ],
+    "M104": [
+      189.9976,
+      -11.6231
+    ],
+    "M63": [
+      198.955,
+      42.0293
+    ],
+    "NGC6946": [
+      308.72,
+      60.15
+    ]
+  },
+  "frames": [
+    {
+      "field": "M104",
+      "coadd_key": "325794",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=189.9976%2C-11.6231&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990106s/s111/image/ji1110256.fits.gz",
+      "path": "M104-325794.fits",
+      "sha256": "2cf2c9031599d0994aa96a514619183ac310b7c7bebd75246da94fad3b170581",
+      "size_bytes": 2111040
+    },
+    {
+      "field": "M104",
+      "coadd_key": "325796",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=189.9976%2C-11.6231&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990106s/s112/image/ji1120009.fits.gz",
+      "path": "M104-325796.fits",
+      "sha256": "26b1e1b35cb08153b8e85b95911bed89326bce09aa50d82a93e38e12900ec47e",
+      "size_bytes": 2111040
+    },
+    {
+      "field": "M104",
+      "coadd_key": "325797",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=189.9976%2C-11.6231&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990106s/s112/image/ji1120021.fits.gz",
+      "path": "M104-325797.fits",
+      "sha256": "2277a859a554953bc0f85d3b13a102313121ee0f9ef6b255113dd0aab22aedcd",
+      "size_bytes": 2111040
+    },
+    {
+      "field": "M63",
+      "coadd_key": "1114121",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=198.955%2C42.0293&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000108n/s129/image/ji1290009.fits.gz",
+      "path": "M63-1114121.fits",
+      "sha256": "4d862e9384733408ecae81c5e7136dfbd42241e53568fe67aa7c8ff8fc326e9b",
+      "size_bytes": 2111040
+    },
+    {
+      "field": "M63",
+      "coadd_key": "1114122",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=198.955%2C42.0293&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000108n/s129/image/ji1290021.fits.gz",
+      "path": "M63-1114122.fits",
+      "sha256": "cded2f41e0d39f1d9ee1a71641e6660d03b827c2574e8de861065a17a2cb1fd8",
+      "size_bytes": 2111040
+    },
+    {
+      "field": "M63",
+      "coadd_key": "1114165",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=198.955%2C42.0293&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000108n/s130/image/ji1300256.fits.gz",
+      "path": "M63-1114165.fits",
+      "sha256": "a1623ea7832c43d43eb54a6904585caea7b2e3ac25c0e767fc0459f20a64d008",
+      "size_bytes": 2111040
+    },
+    {
+      "field": "M63",
+      "coadd_key": "1114166",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=198.955%2C42.0293&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000108n/s130/image/ji1300266.fits.gz",
+      "path": "M63-1114166.fits",
+      "sha256": "ae5c3c3fe7181279950a24272200dd69560b5cedbbb5ab1ecd131685f51d9b60",
+      "size_bytes": 1710720
+    },
+    {
+      "field": "M63",
+      "coadd_key": "1244255",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=198.955%2C42.0293&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000315n/s056/image/ji0560009.fits.gz",
+      "path": "M63-1244255.fits",
+      "sha256": "a5c6d63af122b94a7ac2106e7480a761ba7d3b271836aefff01d1ac7ac6ed216",
+      "size_bytes": 2111040
+    },
+    {
+      "field": "M63",
+      "coadd_key": "1244256",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=198.955%2C42.0293&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000315n/s056/image/ji0560021.fits.gz",
+      "path": "M63-1244256.fits",
+      "sha256": "968b4ff8d301fbe5caaffa629c961b1e6ea71c670385a87bbbbc65353abf43a7",
+      "size_bytes": 2111040
+    },
+    {
+      "field": "M63",
+      "coadd_key": "535463",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=198.955%2C42.0293&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980417n/s126/image/ji1260266.fits.gz",
+      "path": "M63-535463.fits",
+      "sha256": "db62a999d6ac8426b3642b37d498128627bfe7386e1620ad0741256dcb8e0c8f",
+      "size_bytes": 1702080
+    },
+    {
+      "field": "M63",
+      "coadd_key": "535464",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=198.955%2C42.0293&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980417n/s127/image/ji1270009.fits.gz",
+      "path": "M63-535464.fits",
+      "sha256": "9e830875a2b559176cd5d43fecbab25737f40ff3fe12b0378808f4dbb04c874b",
+      "size_bytes": 2111040
+    },
+    {
+      "field": "M63",
+      "coadd_key": "535509",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=198.955%2C42.0293&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980417n/s128/image/ji1280266.fits.gz",
+      "path": "M63-535509.fits",
+      "sha256": "82bbafbd382821fda6076e3ae12c777abd55ba5cc6e852376687c4d342bd49ac",
+      "size_bytes": 1696320
+    },
+    {
+      "field": "M74",
+      "coadd_key": "1453201",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=24.174%2C15.784&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000924n/s110/image/ji1100173.fits.gz",
+      "path": "M74-1453201.fits",
+      "sha256": "94087a93ad320ef560428b18372da5c38535798b0a40ed815162c64701f23aca",
+      "size_bytes": 2111040
+    },
+    {
+      "field": "M74",
+      "coadd_key": "1453217",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=24.174%2C15.784&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000924n/s111/image/ji1110091.fits.gz",
+      "path": "M74-1453217.fits",
+      "sha256": "fcb9e98196a0ba2141c0cf4a92b4d10870afea8c6b38b05fdccc4b5c558420ef",
+      "size_bytes": 2111040
+    },
+    {
+      "field": "M74",
+      "coadd_key": "1453218",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=24.174%2C15.784&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000924n/s111/image/ji1110103.fits.gz",
+      "path": "M74-1453218.fits",
+      "sha256": "ddafa4724fe052703347d56d22c891c5aa1f4467b61431fcf9718c3ac7a89f04",
+      "size_bytes": 2111040
+    },
+    {
+      "field": "M74",
+      "coadd_key": "500994",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=24.174%2C15.784&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980929n/s086/image/ji0860091.fits.gz",
+      "path": "M74-500994.fits",
+      "sha256": "655c7e7ee7b035a012f66bd68db91fd03420d9bded9a896518ea1ab221f9f87c",
+      "size_bytes": 2111040
+    },
+    {
+      "field": "M74",
+      "coadd_key": "500995",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=24.174%2C15.784&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980929n/s086/image/ji0860103.fits.gz",
+      "path": "M74-500995.fits",
+      "sha256": "26915994a6f1396fd3c49046db2e213f812a3585f671ca06eef614ab4a6c1664",
+      "size_bytes": 2111040
+    },
+    {
+      "field": "M83",
+      "coadd_key": "463909",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=204.2538%2C-29.8658&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990327s/s070/image/ji0700257.fits.gz",
+      "path": "M83-463909.fits",
+      "sha256": "822a45ae377253384b7e88596e57ea8a8cedecff78f865d60d4283f8d40dd629",
+      "size_bytes": 2111040
+    },
+    {
+      "field": "M83",
+      "coadd_key": "463910",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=204.2538%2C-29.8658&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990327s/s070/image/ji0700267.fits.gz",
+      "path": "M83-463910.fits",
+      "sha256": "9ea1a0f22d63430e5a30403b82e6c748b6e17f99ea1565429104744c6c558163",
+      "size_bytes": 1702080
+    },
+    {
+      "field": "M83",
+      "coadd_key": "463911",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=204.2538%2C-29.8658&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990327s/s071/image/ji0710009.fits.gz",
+      "path": "M83-463911.fits",
+      "sha256": "11d88fe0b050c47e675da66615c780fae56251d503c57b79dd38dc63f4cb6d40",
+      "size_bytes": 2111040
+    },
+    {
+      "field": "M83",
+      "coadd_key": "463955",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=204.2538%2C-29.8658&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990327s/s072/image/ji0720257.fits.gz",
+      "path": "M83-463955.fits",
+      "sha256": "9e99aeeb9e2712b16bbe9b3c970169bc842c1bd4b814ce443525542b94c7ea6d",
+      "size_bytes": 2111040
+    },
+    {
+      "field": "M83",
+      "coadd_key": "463956",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=204.2538%2C-29.8658&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990327s/s072/image/ji0720267.fits.gz",
+      "path": "M83-463956.fits",
+      "sha256": "767b12b4b254961095824066c6cafbab5dde4347d9e726aa777ec06dcd197278",
+      "size_bytes": 1702080
+    },
+    {
+      "field": "M83",
+      "coadd_key": "492315",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=204.2538%2C-29.8658&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990406s/s093/image/ji0930267.fits.gz",
+      "path": "M83-492315.fits",
+      "sha256": "8a28529ee4b8db8f8bd36d0053f102bb74587cf76d1d86b14aef89b9216829f8",
+      "size_bytes": 1699200
+    },
+    {
+      "field": "M83",
+      "coadd_key": "492316",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=204.2538%2C-29.8658&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990406s/s094/image/ji0940009.fits.gz",
+      "path": "M83-492316.fits",
+      "sha256": "3732d62ec3e016dcc5df33db8f3eac3f7b7ec64eafd0363394532385a422d9f3",
+      "size_bytes": 2111040
+    },
+    {
+      "field": "M83",
+      "coadd_key": "492361",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=204.2538%2C-29.8658&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990406s/s095/image/ji0950267.fits.gz",
+      "path": "M83-492361.fits",
+      "sha256": "30ca24f7ebce6f859a6d81b630e5279fb14c439f5f122aae6b372e6f44366c0c",
+      "size_bytes": 1702080
+    },
+    {
+      "field": "NGC253",
+      "coadd_key": "659829",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=11.888%2C-25.288&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990722s/s119/image/ji1190056.fits.gz",
+      "path": "NGC253-659829.fits",
+      "sha256": "ff8d4429cd41781b10ed17f2bf53b629f7948d6db2f2c2f3e44e4185fa55e360",
+      "size_bytes": 2111040
+    },
+    {
+      "field": "NGC253",
+      "coadd_key": "659830",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=11.888%2C-25.288&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990722s/s119/image/ji1190068.fits.gz",
+      "path": "NGC253-659830.fits",
+      "sha256": "2bdc76a8af431d120b2a88635eaad2239096e33c3b5328d10e7b7983a096d248",
+      "size_bytes": 2111040
+    },
+    {
+      "field": "NGC253",
+      "coadd_key": "659921",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=11.888%2C-25.288&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990722s/s129/image/ji1290056.fits.gz",
+      "path": "NGC253-659921.fits",
+      "sha256": "6355a0488dd8f5b556d4e218456c669b05f10de805ea5e2113b3dc198b058f94",
+      "size_bytes": 2111040
+    },
+    {
+      "field": "NGC253",
+      "coadd_key": "659922",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=11.888%2C-25.288&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990722s/s129/image/ji1290068.fits.gz",
+      "path": "NGC253-659922.fits",
+      "sha256": "5607d40dddc3884056bae94335d2176ae66914e3b992a23939fb53de89adf719",
+      "size_bytes": 2111040
+    },
+    {
+      "field": "NGC253",
+      "coadd_key": "659957",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=11.888%2C-25.288&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990722s/s130/image/ji1300209.fits.gz",
+      "path": "NGC253-659957.fits",
+      "sha256": "680ef7b90010126680450fe2fd462c39c71f225ac77c93ba076a0182b4315095",
+      "size_bytes": 2111040
+    },
+    {
+      "field": "NGC6946",
+      "coadd_key": "1048180",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=308.72%2C60.15&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/991128n/s029/image/ji0290009.fits.gz",
+      "path": "NGC6946-1048180.fits",
+      "sha256": "d61a5bcd54697ceac22a38c2db12bd677f80bed8d19dbeebe093a8116b17c42f",
+      "size_bytes": 2111040
+    },
+    {
+      "field": "NGC6946",
+      "coadd_key": "1048181",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=308.72%2C60.15&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/991128n/s029/image/ji0290021.fits.gz",
+      "path": "NGC6946-1048181.fits",
+      "sha256": "0262e48488375b83231fde2b4137b8eacfe18410bd4dd177fbbcc69d93d54be3",
+      "size_bytes": 2111040
+    },
+    {
+      "field": "NGC6946",
+      "coadd_key": "1048224",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=308.72%2C60.15&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/991128n/s030/image/ji0300256.fits.gz",
+      "path": "NGC6946-1048224.fits",
+      "sha256": "3f5e366df3435621a71f9ab121dbf732d287ffbbe74f49de05b4f60c55658a9e",
+      "size_bytes": 2111040
+    },
+    {
+      "field": "NGC6946",
+      "coadd_key": "1048225",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=308.72%2C60.15&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/991128n/s030/image/ji0300266.fits.gz",
+      "path": "NGC6946-1048225.fits",
+      "sha256": "2f9c5542fbe8fdb0c70ab628bed1e423ddb6c8cbc010bb6713af0191a40907af",
+      "size_bytes": 1707840
+    },
+    {
+      "field": "NGC6946",
+      "coadd_key": "1219944",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=308.72%2C60.15&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/001109n/s021/image/ji0210009.fits.gz",
+      "path": "NGC6946-1219944.fits",
+      "sha256": "fe86a9dedc94c8a7ffcd8bf300ad610c15174e24c1015b7b10f2e9048fe94218",
+      "size_bytes": 2111040
+    },
+    {
+      "field": "NGC6946",
+      "coadd_key": "1219945",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=308.72%2C60.15&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/001109n/s021/image/ji0210021.fits.gz",
+      "path": "NGC6946-1219945.fits",
+      "sha256": "e1c625cebbf7380c69501399156fd46cd88d73ee2929bee96942137e887c820d",
+      "size_bytes": 2111040
+    }
+  ],
+  "excluded_frames": [
+    {
+      "field": "M104",
+      "coadd_key": "325840",
+      "inventory": "https://irsa.ipac.caltech.edu/ibe/search/twomass/allsky/allsky?POS=189.9976%2C-11.6231&SIZE=0.20",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990106s/s113/image/ji1130256.fits.gz",
+      "path": "M104-325840.fits",
+      "sha256": "da76888e2594745c9d109b457dfc735cf13bf4dc82f033ae59eb66bda5850063",
+      "size_bytes": 2111040,
+      "reason": "Serial mProjExec reports all pixels blank in the specified M104 footprint at both 256 and 640 pixels. Excluded in oracle preflight before any scored policy ran."
+    }
+  ]
+}
