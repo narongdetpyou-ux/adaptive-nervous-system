@@ -1,0 +1,66 @@
+{
+  "scored_commit": "c8b9f2aef299b5a0a9ae0b2463df19fc29a5a13c",
+  "v5_policy_commit": "22676ec9848b4b28cb84edd73b61e5eef630bd55",
+  "protocol_sha256": "7c0f10349e75d039129810c4df73874bb630b4aa22f07323674d3cd85fe486c7",
+  "catalog_sha256": "a435b240281bae9e52ffbd98d1a1c4a9d224c936186c71715b1deb813d150ff3",
+  "decision": "FAIL",
+  "policy_speed_gates": {
+    "p95": "FAIL",
+    "large_p99": "FAIL",
+    "cpu_per_mosaic": "PASS"
+  },
+  "max_ratios": {
+    "p95": 0.9,
+    "large_p99": 1.05,
+    "cpu_per_mosaic": 1.05
+  },
+  "best_baselines": {
+    "p95": "v5",
+    "large_p99": "v5",
+    "cpu_per_mosaic": "v5"
+  },
+  "metrics": {
+    "ans": {
+      "p95": 20.132430425299752,
+      "large_p99": 23.515054031870154,
+      "cpu_per_mosaic": 1.3258806889818688
+    },
+    "v5": {
+      "p95": 18.5719495933997,
+      "large_p99": 19.191973582799957,
+      "cpu_per_mosaic": 1.3312800027894003
+    },
+    "oldest-ready": {
+      "p95": 18.97677609289976,
+      "large_p99": 19.47905825382023,
+      "cpu_per_mosaic": 1.3377345732217574
+    }
+  },
+  "ratios": {
+    "p95": 1.0840235336657726,
+    "large_p99": 1.2252546060684757,
+    "cpu_per_mosaic": 0.9959442688268295
+  },
+  "ratio_intervals_95": {
+    "p95": [
+      1.0510305528632333,
+      1.169383689692845
+    ],
+    "large_p99": [
+      1.1458443272596008,
+      1.3002761008929997
+    ],
+    "cpu_per_mosaic": [
+      0.9761241465198142,
+      1.0311033351470897
+    ]
+  },
+  "blocks": 12,
+  "requests_per_policy": 240,
+  "output_pairs_matched_serial_reference": 2151,
+  "raw_timing_evidence": {
+    "filename": "ANS_Mosaic_Validation_Evidence.zip",
+    "size_bytes": 185272,
+    "sha256": "8776d8aaffdcd749570b14255ac404168015f719e67337ef43bb06428a48a576"
+  }
+}

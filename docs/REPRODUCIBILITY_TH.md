@@ -23,6 +23,10 @@ python3.12 docs/verify_run_manifest.py \
 
 ผลสรุปแสดง commit ที่ตรวจ จำนวนไฟล์ที่ผ่าน SHA-256 และคำตัดสินของการทดลองเดิม เมื่อเข้าสู่ระบบ GitHub และมีสิทธิ์อ่าน repo สามารถดาวน์โหลดรายงาน JSON จาก **Artifacts** ได้ ชื่อ artifact ลงท้ายด้วยเลขครั้งที่รัน เช่น `published-evidence-check-1` รายงานบันทึก commit ของตัวตรวจและ commit ของหลักฐานแยกกัน
 
+### Mosaic Queue v1 · ชุดยืนยันภาพใหม่
+
+GitHub Actions มีงาน **Verify Mosaic validation evidence** สำหรับตรวจประวัติซอร์สและไฟล์หลักฐาน คำนวณคะแนนกับช่วง bootstrap จากบันทึกเดิม และแสดงจำนวนคำขอที่ส่งทันแยกตามขนาด ดู [คำสั่งรันจาก clone](../benchmarks/mosaic_runner/RESEARCH_REVIEW_TH.md#ตรวจซ้ำจาก-github) และ [คำตัดสินเดิม](../benchmarks/mosaic_runner/results_summary.json)
+
 ### Mosaic Queue v1
 
 ```bash

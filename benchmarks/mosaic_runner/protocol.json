@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "question": "Does the unchanged Mosaic Queue v1 ordering reduce request delivery time on held-out 2MASS regions while preserving FITS correctness and controlling large-request latency and CPU?",
+  "inputs": "36 eligible J-band 2MASS All-Sky Atlas FITS frames in six regions absent from Mosaic Queue v1, pinned in validation_catalog.json. One of 37 candidates was all blank in the M104 footprint at both resolutions and was excluded in oracle-only preflight before scored timing.",
+  "arrival_provenance": "Generated arrivals and request mixes; real image work runs through Montage on a test machine. These are not service traffic or production measurements.",
+  "workers": 4,
+  "policies": [
+    "ans",
+    "v5",
+    "oldest-ready"
+  ],
+  "ans_policy": "size_600_0.03",
+  "blocks_per_family": 4,
+  "requests_per_block": 20,
+  "large_request_min_products": 4,
+  "families": [
+    "mixed-burst",
+    "large-first",
+    "steady"
+  ],
+  "seed": 261205,
+  "pixels": [
+    256,
+    640
+  ],
+  "width_deg": 0.2,
+  "oracle": "All output FITS and area FITS must match the separate per-product serial Montage path, and the ordered product hashes must agree between all three arms.",
+  "controls": "Equal four-worker affinity and local cached raw input on the same host. Freeze code, catalog and this protocol before timing; every arm recomputes image products. The six policy orders are used twice. Exclude manifest parsing, staging of input metadata and creation of serial references from scored CPU time.",
+  "baseline": "Compare ANS to the lower value of V5 and oldest-ready separately for each metric.",
+  "max_ratios": {
+    "p95": 0.9,
+    "large_p99": 1.05,
+    "cpu_per_mosaic": 1.05
+  },
+  "uncertainty": "Use 2000 paired bootstrap draws of whole blocks, resampled within each queue family. Report the 2.5th and 97.5th percentiles. A point-ratio breach is FAIL. Otherwise an upper 97.5th percentile above a max ratio is INCONCLUSIVE. PASS requires all point and interval bounds. Missing or resumed arms are not scored.",
+  "bootstrap_draws": 2000
+}
