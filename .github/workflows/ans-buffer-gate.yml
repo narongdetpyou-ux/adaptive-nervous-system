@@ -29,7 +29,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install pinned dependencies
-        run: python -m pip install --only-binary=:all: --require-hashes -r benchmarks/mosaic_runner/reproduction-requirements.txt
+        run: |
+          python -m pip install --only-binary=:all: --require-hashes -r benchmarks/mosaic_runner/reproduction-requirements.txt
       - name: Run scheduler and evidence tests
         run: python -m unittest discover -s benchmarks/mosaic_runner/cpu_gpu_tradeoff -v
       - name: Reproduce development and confirmation
