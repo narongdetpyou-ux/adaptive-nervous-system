@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "stage": "development sensitivity replay calibrated on prior CPU observations",
+  "fixture_sha256": "aba33701dd7d32c492cc27309a79fdb6a767c9eaaef9523f7879aed52aa77e28",
+  "resources": {"cpu_slots": 4, "gpu_slots": 1, "transfer_slots": 1, "cpu_reserved_slots": 1, "cpu_reserved_mib": 32},
+  "staging": {"max_jobs": 8, "host_percent": 25, "resume_percent": 70},
+  "phases": {"cpu_prepare_fraction": 0.20, "cpu_publish_fraction": 0.05, "gpu_fraction": 0.75, "transfer_overhead_per_product_seconds": 0.002},
+  "matrix": {
+    "render_speedup": [2, 4, 8],
+    "bandwidth_mib_per_second": [128, 1024, 4096],
+    "memory": [
+      {"name": "tight", "host_mib": 128, "vram_mib": 64},
+      {"name": "middle", "host_mib": 256, "vram_mib": 128},
+      {"name": "roomy", "host_mib": 512, "vram_mib": 256}
+    ]
+  },
+  "primary": {"render_speedup": 4, "bandwidth_mib_per_second": 1024, "memory": "middle"},
+  "policies": ["static", "eft-fixed", "eft-normalized", "mosaic-priority", "ans-bounded"],
+  "candidate": "ans-bounded",
+  "families": ["mixed-burst", "large-first", "steady"],
+  "seed": 261207,
+  "bootstrap_draws": 2000,
+  "large_request_min_products": 4,
+  "deadline_seconds": 20.0,
+  "max_ratios": {"p95": 0.90, "large_p99": 1.05, "cpu_seconds_per_image": 1.05},
+  "mosaic_priority": {"arrival_window_seconds": 600, "age_factor": 0.03},
+  "controls": "Identical modeled RAM, VRAM, worker counts, CPU reserve, GPU model, link bandwidth, arrivals and measured CPU service input for every arm in each counterfactual. Timings and resource costs of GPU phases are assumed. Only ANS uses the virtual staging cap. The normalized earliest-finish arm uses the same predictor and isolates the staging gate. Mosaic-priority transfers the published Mosaic v1 job priority to the same mixed simulator and normalized router, without reproducing the legacy runner's per-frame and virtual-stage dispatch.",
+  "evidence": "Use the published PR #40 input queues and the observed CPU-FIFO duration from first projection until request ready as a service-time proxy. Arrival sequences already simulated in PR #40. Predictors fit on other blocks with the same held-out block excluded. No claim of real GPU performance or independently measured pixel correctness under the GPU model."
+}
