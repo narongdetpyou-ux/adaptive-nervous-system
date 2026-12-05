@@ -1,0 +1,33 @@
+{
+  "protocol_commit": "526a7aa1674742ee13f7d791155b9cad80aade13",
+  "protocol_sha256": "44fce3abf6a7e29c7945bc84597e9727f2273362026d9df9546f695af7a3bb70",
+  "replay_source_commit": "9eaca46d5a08642b03f06cce91bc5f121bcd2c3d",
+  "replay_sha256": "a52aceb4cfa36161d77b449512ad0cc9afc498183ae31a03eebaf14da50f91a8",
+  "replay_protocol_sha256": "113d11068943d4ccb3b2232081d6c667a353535bdcdf17797d4d9a1c710e3a21",
+  "cpu_fixture_sha256": "aba33701dd7d32c492cc27309a79fdb6a767c9eaaef9523f7879aed52aa77e28",
+  "source_sample": "PR #40 published CPU-FIFO timings, reused for modeled service. Holdout arrivals and request draws are newly generated. Group CPU service is apportioned to payload size.",
+  "service": {
+    "host_mib": 256, "vram_mib": 128, "render_speedup": 4,
+    "bandwidth_mib_per_second": 1024, "cpu_slots": 4, "gpu_slots": 1,
+    "reserved_cpu_slots": 1, "staging_mib": 64
+  },
+  "routing": "Freeze group eligibility at ingress: source requests of 1 or 2 products use CPU only; source requests of 4 or 5 products are GPU-eligible. Independently process groups of at most two sequentially listed products. The request is ready when all groups complete. All GPU-eligible groups use GPU if physically feasible.",
+  "thresholds": {
+    "cpu_deadline_seconds": 8, "gpu_deadline_seconds": 16,
+    "max_cpu_p95_increase_seconds": 0.50, "min_burst_gpu_p99_gain_seconds": 1.00,
+    "max_cpu_seconds_per_image_increase_fraction": 0.03
+  },
+  "candidate": {
+    "controller_seconds_per_dispatched_group": 0.005,
+    "cpu_pressure_age_seconds": 0.65,
+    "cpu_deadline_safety_margin_seconds": 0.75,
+    "max_gpu_preparations_while_cpu_waits": 1
+  },
+  "holdout": {
+    "normal": {"seed": 202612061001, "blocks": 12, "cpu_only": 10, "gpu_eligible": 10, "cpu_spacing": 0.92, "gpu_spacing": 0.92},
+    "burst": {"seed": 202612061002, "blocks": 12, "cpu_only": 10, "gpu_eligible": 10, "cpu_spacing": 0.43, "gpu_spacing": 0.27},
+    "fault": {"seed": 202612061003, "blocks": 4, "cpu_only": 10, "gpu_eligible": 10, "cpu_spacing": 0.43, "gpu_spacing": 0.27, "gpu_intake_stops_at_seconds": 1.0, "gpu_intake_restarts_at_seconds": 6.0},
+    "arrival_jitter_seconds": 0.08,
+    "episode_reuse": "The same requests and timestamps are fed to both arms of every block."
+  }
+}
