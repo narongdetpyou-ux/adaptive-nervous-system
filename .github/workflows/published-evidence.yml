@@ -117,6 +117,9 @@ jobs:
       - name: Verify the original source, archive, scores and intervals
         run: python benchmarks/mosaic_runner/verify_published.py > "$RUNNER_TEMP/mosaic-evidence-check.json"
 
+      - name: Recompute the archived source-image reproduction
+        run: python benchmarks/mosaic_runner/verify_source_reproduction.py > "$RUNNER_TEMP/mosaic-source-evidence-check.json"
+
       - name: Write Mosaic verification summary
         run: |
           python - <<'PY'
@@ -126,6 +129,9 @@ jobs:
 
           report_path = Path(os.environ["RUNNER_TEMP"]) / "mosaic-evidence-check.json"
           report = json.loads(report_path.read_text(encoding="utf-8"))
+          fresh_report = json.loads(
+              report_path.with_name("mosaic-source-evidence-check.json").read_text(encoding="utf-8")
+          )
           result = report["recomputed"]
           counts = report["retrospective_deadline_counts"]
           summary = [
@@ -135,6 +141,7 @@ jobs:
               "",
               f"คำตัดสินเดิม **{result['decision']}** จาก {result['blocks']} คิวและ {result['requests_per_arm']} คำขอต่อวิธี",
               f"SHA-256 ตรง {report['evidence_files_verified']} ไฟล์ และแฮชผลภาพในบันทึกตรง {report['pairs_compared_with_recorded_reference_hashes']:,} คู่",
+              f"คำนวณคะแนนจาก [บันทึกรอบสร้างภาพใหม่]({fresh_report['workflow_run']}) ได้คำตัดสิน **{fresh_report['decision']}** ตรงกับผลที่บันทึก",
               "",
               "| วิธี | คำขอเล็กทัน 15 วินาที | คำขอใหญ่ทัน 15 วินาที | ภาพในคำขอที่ทัน 15 วินาที | คำขอทัน 20 วินาที |",
               "|---|---:|---:|---:|---:|",
@@ -151,7 +158,9 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: mosaic-evidence-check-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/mosaic-evidence-check.json
+          path: |
+            ${{ runner.temp }}/mosaic-evidence-check.json
+            ${{ runner.temp }}/mosaic-source-evidence-check.json
           if-no-files-found: error
 
       - name: Check tracked files remain unchanged
