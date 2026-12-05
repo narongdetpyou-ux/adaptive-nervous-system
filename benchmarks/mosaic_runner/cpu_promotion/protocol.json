@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "stage": "CPU-only replacement screen on previously published real FITS regions",
+  "incumbent_commit": "32916013718a8f43deb3c8f4e6fcbcf90b4c09e7",
+  "v5_commit": "22676ec9848b4b28cb84edd73b61e5eef630bd55",
+  "candidate": "cpu-fifo",
+  "policies": ["ans", "v5", "oldest-ready", "cpu-fifo"],
+  "workers": 4,
+  "families": ["mixed-burst", "large-first", "steady"],
+  "blocks_per_family": 4,
+  "requests_per_block": 20,
+  "large_request_min_products": 4,
+  "seed": 261206,
+  "pixels": [256, 640],
+  "width_deg": 0.2,
+  "max_ratios": {"p95": 0.90, "large_p99": 1.05, "cpu_per_mosaic": 1.05},
+  "deadline_seconds": 20,
+  "bootstrap_draws": 2000,
+  "decision_rule": "All FITS and area hashes match the serial oracle and the comparison arms. Ratios compare with the best reference for each metric. The controlled completion count by the frozen deadline must match or exceed the best reference. A point breach fails. Otherwise any 95% paired-block bound beyond the threshold is inconclusive. All bounds must pass before considering replacement.",
+  "inputs": "Same 36 checksum-pinned real 2MASS images from six fields already published by ANS. New generated queues with a fixed seed; no production arrivals.",
+  "controls": "All four strategies in each block run sequentially on the same four logical CPUs and exact same Docker toolchain. One FIFO worker owns a whole request; the three reference procedures use their existing stage dispatch. Policy order rotates across the four blocks per family. The four shards are independent hosted test runners.",
+  "scope": "CPU request dispatch. The existing independent serial Montage oracle, FITS transformations and publication shape are reused. The GPU path and claims about live service traffic are outside the decision."
+}
