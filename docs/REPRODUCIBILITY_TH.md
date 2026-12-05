@@ -1,5 +1,7 @@
 # วิธีตรวจซ้ำผล ANS
 
+[รายงานปิดการวิจัยและรายการผลที่ควรได้](ANS_RESEARCH_TH.md#วิธีตรวจซ้ำจาก-github)
+
 ## ตรวจหลักฐานจาก clone ใหม่
 
 ใช้ Python 3.12 และรันจากราก repo
@@ -26,6 +28,8 @@ python3.12 docs/verify_run_manifest.py \
 ### Mosaic Queue v1 · ชุดยืนยันภาพใหม่
 
 GitHub Actions มีงาน **Verify Mosaic validation evidence** สำหรับตรวจประวัติซอร์สและไฟล์หลักฐาน คำนวณคะแนนกับช่วง bootstrap จากบันทึกเดิม และแสดงจำนวนคำขอที่ส่งทันแยกตามขนาด ดู [คำสั่งรันจาก clone](../benchmarks/mosaic_runner/RESEARCH_REVIEW_TH.md#ตรวจซ้ำจาก-github) และ [คำตัดสินเดิม](../benchmarks/mosaic_runner/results_summary.json)
+
+งานเดียวกันคำนวณคะแนนจากสำเนาบันทึกรอบที่ GitHub Actions สร้างภาพใหม่ด้วย ใช้ NumPy รุ่นเดียวกับตัวตรวจชุดยืนยันแล้วรัน `python3.12 benchmarks/mosaic_runner/verify_source_reproduction.py` ควรได้ `verified` และคำตัดสิน `FAIL` [ที่มาและแฮชของสำเนา](../benchmarks/mosaic_runner/evidence/source-reproduction-47441349931/manifest.json) · [ไฟล์บันทึกรอบรัน](../benchmarks/mosaic_runner/evidence/source-reproduction-47441349931/mosaic-reproduction.zip)
 
 ### Mosaic Queue v1
 
