@@ -1,0 +1,45 @@
+name: ANS heterogeneous resource replay
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/ans-heterogeneous-replay.yml
+      - benchmarks/mosaic_runner/heterogeneous_replay/**
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ans-heterogeneous-replay-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  replay:
+    name: Matched CPU, GPU and RAM simulation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install the pinned scoring dependency
+        run: |
+          python -m pip install --only-binary=:all: --require-hashes -r benchmarks/mosaic_runner/reproduction-requirements.txt
+      - name: Verify common capacity, fallback and reservation behavior
+        run: python -m unittest discover -s benchmarks/mosaic_runner/heterogeneous_replay -v
+      - name: Replay the frozen matrix and report the decision
+        run: |
+          target="$RUNNER_TEMP/ans-heterogeneous-decision"
+          python benchmarks/mosaic_runner/heterogeneous_replay/evaluate.py --output "$target"
+          git rev-parse HEAD > "$target/checkout-sha.txt"
+          cat "$target/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ans-heterogeneous-replay-result
+          path: ${{ runner.temp }}/ans-heterogeneous-decision
+          if-no-files-found: error
+          retention-days: 90
