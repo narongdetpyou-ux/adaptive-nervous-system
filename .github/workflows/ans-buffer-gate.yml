@@ -1,0 +1,68 @@
+name: ANS Buffer gate reproduction
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/ans-buffer-gate.yml
+      - benchmarks/mosaic_runner/cpu_gpu_tradeoff/**
+      - benchmarks/mosaic_runner/reproduction-requirements.txt
+      - benchmarks/mosaic_runner/heterogeneous_replay/**
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ans-buffer-gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install pinned dependencies
+        run: |
+          python -m pip install --only-binary=:all: --require-hashes -r benchmarks/mosaic_runner/reproduction-requirements.txt
+      - name: Run scheduler and evidence tests
+        run: python -m unittest discover -s benchmarks/mosaic_runner/cpu_gpu_tradeoff -v
+      - name: Reproduce development and confirmation
+        run: |
+          python benchmarks/mosaic_runner/cpu_gpu_tradeoff/buffer_gate_trial.py --output "$RUNNER_TEMP/buffer-gate/development"
+          python benchmarks/mosaic_runner/cpu_gpu_tradeoff/buffer_gate_trial.py --seed-pack benchmarks/mosaic_runner/cpu_gpu_tradeoff/validation/seed-pack-a.json --output "$RUNNER_TEMP/buffer-gate/confirmation"
+      - name: Compare reproduced scores with frozen candidate evidence
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          directory = Path(os.environ["RUNNER_TEMP"]) / "buffer-gate"
+          expected = json.loads(Path("benchmarks/mosaic_runner/cpu_gpu_tradeoff/validation/confirmation-a.json").read_text())
+          record = json.loads((directory / "confirmation/result.json").read_text())
+          metrics = record["results"]["A"]
+          for key in ("seed_commitment_sha256", "queue_manifests_sha256"):
+              if record["metadata"][key] != expected[key]:
+                  raise SystemExit(f"Confirmation provenance mismatch: {key}")
+          for file in ("buffer_gate_policy.py", "buffer_gate_trial.py"):
+              if record["metadata"]["sha256"][file] != expected["source_sha256"][file]:
+                  raise SystemExit(f"Frozen candidate or scorer changed: {file}")
+          if len(metrics["episodes"]) != expected["episode_count"]:
+              raise SystemExit("Confirmation queue count changed")
+          for key in ("decision", "nominal", "fault", "resource_caps", "resource_checks"):
+              if metrics[key] != expected[key]:
+                  raise SystemExit(f"Confirmation result mismatch: {key}")
+          PY
+          cat "$RUNNER_TEMP/buffer-gate/development/report.md" "$RUNNER_TEMP/buffer-gate/confirmation/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+        with:
+          name: ans-buffer-gate
+          path: ${{ runner.temp }}/buffer-gate
+          if-no-files-found: error

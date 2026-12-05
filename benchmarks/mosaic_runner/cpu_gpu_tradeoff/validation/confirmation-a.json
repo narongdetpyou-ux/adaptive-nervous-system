@@ -1,0 +1,219 @@
+{
+  "protocol": "https://github.com/narongdetpyou-ux/adaptive-nervous-system/issues/46",
+  "decision": "PASS",
+  "classification": "paired simulation of newly generated queue schedules",
+  "confirmation_attempt": 1,
+  "candidate_freeze_commit": "694bfcadcd17868f154f658f91ff5e706fd9a714",
+  "reference_commit": "9c860cadc7d67eada74287a29d0e74ee32cd1487",
+  "pack": "A",
+  "seed_commitment_sha256": "7bcfb45b5a3f7d716fe6ff55bfda23d0eb17bb7cc5519c80eafd3c200188cf96",
+  "queue_manifests_sha256": "1c5b9ff63776ad48bdd852556efda1e168de481e29a6db3fe639375c2720259b",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "source_sha256": {
+    "buffer_gate_policy.py": "3eb62bca9ade8e63bb1353f6228f9cb9e2e9441bb67c9e83629fd87aac3188c6",
+    "buffer_gate_trial.py": "d4fcbdd24e669bb910dc478288d963d57c42fd846d54348ded0d89c065e598f9",
+    "evaluate.py": "b4dc2f2795dcfab0d4732057de38cda40b019c1054526bce6c9f144e5f095f25",
+    "scheduler.py": "68d299aec9c8bff889486acecd1bc8a30ca688032aac406589dc413b6e621b32",
+    "workload.py": "920b0b0e95682d74e85a25303c9874c209206c38fc5c9eb3778cc912afb8c4da",
+    "freeze.json": "76218f24689e9eba7bca47809c71e45ef8099031bdc0893ebeb10549a363315f",
+    "holdout.json": "b7ec354ff37e5e6b4afbf5cd706043e133f92e2e3c1f0903a29e2c37701813a7"
+  },
+  "episode_count": 56,
+  "open_validation_packs": [
+    "A"
+  ],
+  "nominal": {
+    "normal": {
+      "metrics": {
+        "reference": {
+          "cpu_n": 240,
+          "gpu_eligible_n": 240,
+          "products": 1436,
+          "cpu_deadline_misses": 0,
+          "cpu_p95": 3.301431019610605,
+          "gpu_p99": 4.27156117538706,
+          "gpu_on_time": 240,
+          "cpu_seconds_per_image": 0.5353516804662257,
+          "peaks": {
+            "host_bytes": 259559232,
+            "vram_bytes": 133758976,
+            "staged_bytes": 56623104,
+            "staged_jobs": 4
+          },
+          "priority_preparations": 0
+        },
+        "guarded": {
+          "cpu_n": 240,
+          "gpu_eligible_n": 240,
+          "products": 1436,
+          "cpu_deadline_misses": 0,
+          "cpu_p95": 3.334361651110163,
+          "gpu_p99": 3.962223586298814,
+          "gpu_on_time": 240,
+          "cpu_seconds_per_image": 0.5382590620818244,
+          "peaks": {
+            "host_bytes": 231056320,
+            "vram_bytes": 133562368,
+            "staged_bytes": 66781184,
+            "staged_jobs": 4
+          },
+          "priority_preparations": 20
+        }
+      },
+      "differences": {
+        "cpu_p95_change": 0.03293063149955788,
+        "cpu_seconds_per_image_change_fraction": 0.00543078824944887,
+        "gpu_p99_gain": 0.3093375890882455,
+        "gpu_on_time_change": 0
+      },
+      "checks": {
+        "simulation_completed_without_leaks": true,
+        "memory_budgets": true,
+        "cpu_deadline": true,
+        "cpu_p95": true,
+        "cpu_cost": true
+      }
+    },
+    "burst": {
+      "metrics": {
+        "reference": {
+          "cpu_n": 240,
+          "gpu_eligible_n": 240,
+          "products": 1425,
+          "cpu_deadline_misses": 0,
+          "cpu_p95": 3.72347168421145,
+          "gpu_p99": 11.063400799261231,
+          "gpu_on_time": 240,
+          "cpu_seconds_per_image": 0.5265028483543855,
+          "peaks": {
+            "host_bytes": 234593408,
+            "vram_bytes": 134086656,
+            "staged_bytes": 67108864,
+            "staged_jobs": 7
+          },
+          "priority_preparations": 0
+        },
+        "guarded": {
+          "cpu_n": 240,
+          "gpu_eligible_n": 240,
+          "products": 1425,
+          "cpu_deadline_misses": 0,
+          "cpu_p95": 4.035541377698075,
+          "gpu_p99": 9.772664369662971,
+          "gpu_on_time": 240,
+          "cpu_seconds_per_image": 0.5294572343192979,
+          "peaks": {
+            "host_bytes": 233168512,
+            "vram_bytes": 133627904,
+            "staged_bytes": 67108864,
+            "staged_jobs": 5
+          },
+          "priority_preparations": 96
+        }
+      },
+      "differences": {
+        "cpu_p95_change": 0.3120696934866247,
+        "cpu_seconds_per_image_change_fraction": 0.005611338996828641,
+        "gpu_p99_gain": 1.29073642959826,
+        "gpu_on_time_change": 0
+      },
+      "checks": {
+        "simulation_completed_without_leaks": true,
+        "memory_budgets": true,
+        "cpu_deadline": true,
+        "cpu_p95": true,
+        "cpu_cost": true,
+        "gpu_p99_gain": true,
+        "gpu_on_time": true
+      }
+    }
+  },
+  "fault": {
+    "blocks": 8,
+    "checks": {
+      "release_after_fault": true,
+      "gpu_resumed": true,
+      "outage_exercised": true
+    },
+    "cpu_only_starts_during_fault": 65,
+    "gpu_extra_delay_p95": 4.979583650466525
+  },
+  "resource_caps": {
+    "host_bytes": 268435456,
+    "vram_bytes": 134217728,
+    "staged_bytes": 67108864,
+    "staged_jobs": 8
+  },
+  "resource_checks": {
+    "normal": {
+      "reference": {
+        "peaks": {
+          "host_bytes": 259559232,
+          "vram_bytes": 133758976,
+          "staged_bytes": 56623104,
+          "staged_jobs": 4
+        },
+        "pass": true
+      },
+      "guarded": {
+        "peaks": {
+          "host_bytes": 231056320,
+          "vram_bytes": 133562368,
+          "staged_bytes": 66781184,
+          "staged_jobs": 4
+        },
+        "pass": true
+      }
+    },
+    "burst": {
+      "reference": {
+        "peaks": {
+          "host_bytes": 234593408,
+          "vram_bytes": 134086656,
+          "staged_bytes": 67108864,
+          "staged_jobs": 7
+        },
+        "pass": true
+      },
+      "guarded": {
+        "peaks": {
+          "host_bytes": 233168512,
+          "vram_bytes": 133627904,
+          "staged_bytes": 67108864,
+          "staged_jobs": 5
+        },
+        "pass": true
+      }
+    },
+    "fault": {
+      "reference": {
+        "peaks": {
+          "host_bytes": 231884096,
+          "vram_bytes": 133890048,
+          "staged_bytes": 67043328,
+          "staged_jobs": 8
+        },
+        "pass": true
+      },
+      "guarded": {
+        "peaks": {
+          "host_bytes": 231884096,
+          "vram_bytes": 134217728,
+          "staged_bytes": 67043328,
+          "staged_jobs": 8
+        },
+        "pass": true
+      },
+      "guarded_without_outage": {
+        "peaks": {
+          "host_bytes": 234241856,
+          "vram_bytes": 133562368,
+          "staged_bytes": 67043328,
+          "staged_jobs": 5
+        },
+        "pass": true
+      }
+    }
+  }
+}
