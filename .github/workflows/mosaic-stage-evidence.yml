@@ -8,6 +8,8 @@ on:
       - benchmarks/mosaic_runner/stage_evidence.py
       - benchmarks/mosaic_runner/test_stage_evidence.py
       - benchmarks/mosaic_runner/verify_stage_reproduction.py
+      - benchmarks/mosaic_runner/physical_validation_preflight.py
+      - benchmarks/mosaic_runner/test_physical_validation_preflight.py
       - benchmarks/mosaic_runner/Dockerfile
       - benchmarks/mosaic_runner/reproduction-requirements.txt
 
@@ -27,6 +29,8 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
+      - name: Test physical validation preflight
+        run: python3 -m unittest discover -s benchmarks/mosaic_runner -p 'test_physical_validation_preflight.py' -v
       - name: Build the pinned Montage environment
         run: docker build --platform linux/amd64 --tag ans-mosaic-stage-evidence:ci benchmarks/mosaic_runner
       - name: Reproduce the archived CPU case and verify stage evidence

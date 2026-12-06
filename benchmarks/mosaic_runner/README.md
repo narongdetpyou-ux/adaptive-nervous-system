@@ -62,6 +62,25 @@ python benchmarks/mosaic_runner/stage_evidence.py verify local_runs/mosaic-demo/
 เวลาทั้งหมดในหลักฐานอิงนาฬิกา monotonic จุดเริ่มเดียวกับคิว เวลางานย่อยที่ทำพร้อมกันอาจซ้อนกัน
 ผลนี้วัดการทำงานบน CPU และสถานะ GPU คือ `NOT_EVALUATED` [เกณฑ์รอบตัววัด](https://github.com/narongdetpyou-ux/adaptive-nervous-system/issues/48)
 
+### ตรวจความพร้อมสำหรับรอบค้ำคิวบนเครื่องจริง
+
+จากสภาพแวดล้อมที่จะใช้รันจริง ให้ตรวจความพร้อม CPU หรือ CPU/GPU ด้วยคำสั่งต่อไปนี้
+
+```bash
+python benchmarks/mosaic_runner/physical_validation_preflight.py --mode cpu
+python benchmarks/mosaic_runner/physical_validation_preflight.py --mode physical
+```
+
+โปรแกรมรายงาน JSON และคืนรหัส 0 เมื่อโหมดที่เลือกพร้อมตามรายการตรวจเบื้องต้น หรือ 2 เมื่อพบข้อขาด
+โหมด CPU ตรวจ Python, NumPy, CPU affinity และโปรแกรม Montage ที่จำเป็น ให้ยืนยันรุ่นและผลภาพด้วย
+ชุด CPU ที่ตรึงไว้ใน GitHub Actions ทั้งนี้โหมด CPU จะข้ามการตรวจ GPU
+โหมด physical ตรวจการอ่านบัญชี RAM ของ cgroup v2
+และตรวจว่า NVIDIA telemetry กับ CUDA driver เห็นอุปกรณ์ UUID เดียวกัน การตรวจนี้อ่านสถานะ
+และเริ่มต้น CUDA driver เพื่อดูรายชื่ออุปกรณ์ โดยยังไม่รันงานภาพหรือวัดเวลา
+สถานะระบบ Mosaic GPU จะเป็น `BLOCKED` จนกว่าจะมีเส้นทางคำนวณภาพบน GPU
+ที่ผูกหลักฐานการรันบนอุปกรณ์เข้ากับแต่ละคำขอ
+[แผนทดสอบค้ำคิวบนเครื่องจริง](../../docs/protocols/KHAMQ_PHYSICAL_MOSAIC_VALIDATION_TH.md)
+
 ## รันชุดยืนยัน
 
 จากรากของ clone ปกติ บน Linux x86-64 ที่มี Docker และ CPU ที่ใช้ได้อย่างน้อย 4 ตัว
