@@ -35,14 +35,17 @@ def boundary(month):
     return int(datetime(2021, month, 1, tzinfo=timezone.utc).timestamp())
 
 
-START, DEV_START, CAL_START, HOLDOUT_START = map(boundary, (1, 2, 6, 8))
+START, DEV_START, CAL_START, HOLDOUT_START, HOLDOUT_END = map(boundary, (1, 2, 6, 8, 10))
 WINDOWS = {'warmup': (START, DEV_START), 'dev': (DEV_START, CAL_START), 'cal': (CAL_START, HOLDOUT_START)}
+REVIEWER_WINDOW = (HOLDOUT_START, HOLDOUT_END)
 
 
 def window_of(submit):
     if submit < DEV_START:
         return 'warmup'
-    return 'dev' if submit < CAL_START else 'cal'
+    if submit < CAL_START:
+        return 'dev'
+    return 'cal' if submit < HOLDOUT_START else 'holdout'
 
 
 def digest(path):
@@ -120,7 +123,9 @@ def source_gate(row):
     return None, ((cores, ram, volta), eligible, finish - start)
 
 
-def read_prefix(path):
+def read_prefix(path, stop=HOLDOUT_START):
+    if stop not in (CAL_START, HOLDOUT_START, HOLDOUT_END):
+        raise ValueError('Requested date is not a registered cutoff')
     if path.stat().st_size != SOURCE_SIZE or digest(path) != SOURCE_SHA256:
         raise ValueError('Input is not the frozen MIT Supercloud slurm-log.csv')
     offered = Counter()
@@ -138,7 +143,7 @@ def read_prefix(path):
             raise ValueError('Missing preregistered Slurm columns')
         for row in rows:
             submit = int(row['time_submit'])
-            if submit >= HOLDOUT_START:
+            if submit >= stop:
                 uninspected_future_rows += 1
                 continue
             if submit < START:
@@ -183,7 +188,8 @@ def read_prefix(path):
         duration_by_job[job.job_id] = duration
     jobs.sort(key=lambda job: (job.eligible, job.submit, job.job_id))
 
-    audit = {role: {'submitted': offered[role], 'excluded': dict(exclusions[role])} for role in WINDOWS}
+    roles = (*WINDOWS, 'holdout') if stop == HOLDOUT_END else WINDOWS
+    audit = {role: {'submitted': offered[role], 'excluded': dict(exclusions[role])} for role in roles}
     for role, item in audit.items():
         retained = [job for job in jobs if window_of(job.submit) == role]
         item['accepted'] = len(retained)
@@ -209,6 +215,11 @@ class OldestFit:
         self.array_caps = array_caps
         self.active = Counter()
 
+    def choose_node(self, demand):
+        cpu, ram, gpu = demand
+        return next((node for node, (free_cpu, free_ram, free_gpu) in enumerate(self.free)
+                     if cpu <= free_cpu and ram <= free_ram and gpu <= free_gpu), None)
+
     def dispatch(self, waiting):
         unavailable = set()
         for job in waiting.values():
@@ -218,17 +229,17 @@ class OldestFit:
             demand = job.demand
             if demand in unavailable:
                 continue
-            cpu, ram, gpu = demand
-            for node, (free_cpu, free_ram, free_gpu) in enumerate(self.free):
-                if cpu <= free_cpu and ram <= free_ram and gpu <= free_gpu:
-                    self.free[node] = (free_cpu - cpu, free_ram - ram, free_gpu - gpu)
-                    if cap is not None:
-                        self.active[job.array_id] += 1
-                    yield job, node
-                    break
-            else:
+            node = self.choose_node(demand)
+            if node is None:
                 # Later placements in the same event can only reduce free resources.
                 unavailable.add(demand)
+                continue
+            free_cpu, free_ram, free_gpu = self.free[node]
+            cpu, ram, gpu = demand
+            self.free[node] = (free_cpu - cpu, free_ram - ram, free_gpu - gpu)
+            if cap is not None:
+                self.active[job.array_id] += 1
+            yield job, node
 
     def release(self, job, node):
         free = tuple(available + used for available, used in zip(self.free[node], job.demand, strict=True))
@@ -241,10 +252,10 @@ class OldestFit:
                 raise RuntimeError('Array released without a matching allocation')
 
 
-def replay(jobs, duration_by_job, array_caps, capacities=None):
+def replay(jobs, duration_by_job, array_caps, capacities=None, dispatcher_factory=OldestFit):
     if capacities is None:
         capacities = (NODE_CAPACITY,) * NODE_COUNT
-    dispatcher = OldestFit(capacities, array_caps)
+    dispatcher = dispatcher_factory(capacities, array_caps)
     upcoming = deque(jobs)
     waiting, scheduled = {}, {}
     running = []
