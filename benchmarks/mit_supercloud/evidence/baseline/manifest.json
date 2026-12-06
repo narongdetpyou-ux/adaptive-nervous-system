@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "cal-prefix-private.csv": {
+      "sha256": "848a030bea1539d1ea6df729064e8ddd28cb5e3b383294478ca56565d308f547",
+      "size_bytes": 12588008
+    },
+    "dev-prefix-private.csv": {
+      "sha256": "5c18cafca51cf6daf5f3c5a7ea8f26a0ab56263687ea21eb31872fb336b36d8f",
+      "size_bytes": 11513311
+    },
+    "summary.json": {
+      "sha256": "b69ee6037d8121fc05cad4b1f77b7f92a0cce8d276a16cc95a5a619ecd42d7b5",
+      "size_bytes": 10061
+    }
+  },
+  "code": {
+    "commit": "fdfc6e46e3f7f3ad6d9ba6a29383237f103d71fc",
+    "replay_sha256": "b616381bf345dd7b5de87af151f701f78ac027052bfa52436b9ff544b558385e"
+  },
+  "command": [
+    "python3",
+    "benchmarks/mit_supercloud/replay.py",
+    "--source",
+    "slurm-log.csv",
+    "--output",
+    "NEW_OUTPUT_DIR",
+    "--private-trace"
+  ],
+  "format_version": 1,
+  "private_traces": "Only hashes are published.",
+  "protocol": {
+    "commit": "cd906d3050b8a9e6b5512ddfc7ac6cb319761c65",
+    "path": "docs/protocols/KHAMQ_MIT_CLUSTER_BASELINE_FREEZE_TH.md"
+  },
+  "python": "3.12.16",
+  "source": {
+    "sha256": "27259e5b8e6daecd80b7853126af40ba759bc25edc9053fc174ef7a4f186aa01",
+    "size_bytes": 103165427,
+    "url": "https://mit-supercloud-dataset.s3.us-west-2.amazonaws.com/datacenter-challenge/202201/slurm-log.csv"
+  },
+  "published_code_commit": "0aacdf09d36f241bae7275357bdf6d3bb46bac09",
+  "published_code_tree": "b8ce43625da644f2b1108f5f89a9dae17ba654a5",
+  "first_run_checkout_tree": "b8ce43625da644f2b1108f5f89a9dae17ba654a5",
+  "summary_copy": "benchmarks/mit_supercloud/evidence/baseline/summary.json",
+  "summary_sha256": "b69ee6037d8121fc05cad4b1f77b7f92a0cce8d276a16cc95a5a619ecd42d7b5",
+  "scope": "January warm-up; February–May development; June–July calibration; August–September outcomes reserved",
+  "independent_reproduction": "Exact aggregate and private trace bytes matched across separate clean checkouts of the reviewed tree."
+}

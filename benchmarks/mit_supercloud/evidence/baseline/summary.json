@@ -1,0 +1,380 @@
+{
+  "carryover": {
+    "into_cal_submitted": 19,
+    "into_dev_submitted": 6
+  },
+  "holdout_status": "NOT_RUN",
+  "model": {
+    "cpu_per_node": 40,
+    "cutoff_censor_upper_null": "unbounded_or_empty",
+    "cutoffs": "exclusive_utc",
+    "host_ram_mib_per_node": 384000,
+    "node_count": 224,
+    "policy": "nonpreemptive_oldest_fit",
+    "v100_per_node": 2
+  },
+  "source_array_caps_observed_in_prefix": 36,
+  "source_population": {
+    "cal": {
+      "accepted": 13262,
+      "accepted_cpu": 1385,
+      "accepted_v100": 11877,
+      "by_requested_class": {
+        "cpu": {
+          "accepted": 1385,
+          "excluded": 21384,
+          "submitted": 22769
+        },
+        "v100": {
+          "accepted": 11877,
+          "excluded": 15661,
+          "submitted": 27538
+        }
+      },
+      "excluded": {
+        "outside_partition_or_constraints": 32035,
+        "request_allocation_mismatch": 1130,
+        "source_outcome_not_successful": 3704,
+        "unsupported_requested_resources": 176
+      },
+      "submitted": 50307
+    },
+    "dev": {
+      "accepted": 107218,
+      "accepted_cpu": 90245,
+      "accepted_v100": 16973,
+      "by_requested_class": {
+        "cpu": {
+          "accepted": 90245,
+          "excluded": 76467,
+          "submitted": 166712
+        },
+        "unsupported_gpu": {
+          "accepted": 0,
+          "excluded": 6,
+          "submitted": 6
+        },
+        "v100": {
+          "accepted": 16973,
+          "excluded": 13273,
+          "submitted": 30246
+        }
+      },
+      "excluded": {
+        "inconsistent_cpu_request": 5,
+        "outside_partition_or_constraints": 55557,
+        "request_allocation_mismatch": 1843,
+        "source_outcome_not_successful": 31115,
+        "unsupported_requested_resources": 1226
+      },
+      "submitted": 196964
+    },
+    "warmup": {
+      "accepted": 20697,
+      "accepted_cpu": 20697,
+      "accepted_v100": 0,
+      "by_requested_class": {
+        "cpu": {
+          "accepted": 20697,
+          "excluded": 11498,
+          "submitted": 32195
+        }
+      },
+      "excluded": {
+        "request_allocation_mismatch": 341,
+        "source_outcome_not_successful": 10929,
+        "unsupported_requested_resources": 228
+      },
+      "submitted": 32195
+    }
+  },
+  "source_rows_skipped_by_submit_date_only": 116448,
+  "summaries": {
+    "cal": {
+      "all": {
+        "accepted": 13262,
+        "after_drain_without_later_submissions": {
+          "last_completion_epoch_utc": 1628093449,
+          "ready_wait_seconds": {
+            "p50": 0,
+            "p95": 0,
+            "p99": 0
+          },
+          "started_and_completed": 13262,
+          "submit_wait_seconds": {
+            "p50": 0,
+            "p95": 2,
+            "p99": 9
+          }
+        },
+        "at_cutoff": {
+          "allocated_cpu_seconds": 3205986208,
+          "allocated_ram_mib_seconds": 25263718712208,
+          "allocated_v100_seconds": 242063845,
+          "completed": 13219,
+          "eligible_waiting": 0,
+          "not_yet_eligible": 0,
+          "ready_wait_seconds_censor_lower": {
+            "p50": 0,
+            "p95": 0,
+            "p99": 0
+          },
+          "ready_wait_seconds_censor_upper": {
+            "p50": 0,
+            "p95": 0,
+            "p99": 0
+          },
+          "ready_wait_seconds_started_only": {
+            "p50": 0,
+            "p95": 0,
+            "p99": 0
+          },
+          "running": 43,
+          "started": 13262,
+          "submit_wait_seconds_started_only": {
+            "p50": 0,
+            "p95": 2,
+            "p99": 9
+          }
+        }
+      },
+      "cpu": {
+        "accepted": 1385,
+        "after_drain_without_later_submissions": {
+          "last_completion_epoch_utc": 1627493424,
+          "ready_wait_seconds": {
+            "p50": 0,
+            "p95": 0,
+            "p99": 4894
+          },
+          "started_and_completed": 1385,
+          "submit_wait_seconds": {
+            "p50": 0,
+            "p95": 7,
+            "p99": 4894
+          }
+        },
+        "at_cutoff": {
+          "allocated_cpu_seconds": 152107212,
+          "allocated_ram_mib_seconds": 974131626576,
+          "allocated_v100_seconds": 0,
+          "completed": 1385,
+          "eligible_waiting": 0,
+          "not_yet_eligible": 0,
+          "ready_wait_seconds_censor_lower": {
+            "p50": 0,
+            "p95": 0,
+            "p99": 4894
+          },
+          "ready_wait_seconds_censor_upper": {
+            "p50": 0,
+            "p95": 0,
+            "p99": 4894
+          },
+          "ready_wait_seconds_started_only": {
+            "p50": 0,
+            "p95": 0,
+            "p99": 4894
+          },
+          "running": 0,
+          "started": 1385,
+          "submit_wait_seconds_started_only": {
+            "p50": 0,
+            "p95": 7,
+            "p99": 4894
+          }
+        }
+      },
+      "v100": {
+        "accepted": 11877,
+        "after_drain_without_later_submissions": {
+          "last_completion_epoch_utc": 1628093449,
+          "ready_wait_seconds": {
+            "p50": 0,
+            "p95": 0,
+            "p99": 0
+          },
+          "started_and_completed": 11877,
+          "submit_wait_seconds": {
+            "p50": 0,
+            "p95": 1,
+            "p99": 8
+          }
+        },
+        "at_cutoff": {
+          "allocated_cpu_seconds": 3053878996,
+          "allocated_ram_mib_seconds": 24289587085632,
+          "allocated_v100_seconds": 242063845,
+          "completed": 11834,
+          "eligible_waiting": 0,
+          "not_yet_eligible": 0,
+          "ready_wait_seconds_censor_lower": {
+            "p50": 0,
+            "p95": 0,
+            "p99": 0
+          },
+          "ready_wait_seconds_censor_upper": {
+            "p50": 0,
+            "p95": 0,
+            "p99": 0
+          },
+          "ready_wait_seconds_started_only": {
+            "p50": 0,
+            "p95": 0,
+            "p99": 0
+          },
+          "running": 43,
+          "started": 11877,
+          "submit_wait_seconds_started_only": {
+            "p50": 0,
+            "p95": 1,
+            "p99": 8
+          }
+        }
+      }
+    },
+    "dev": {
+      "all": {
+        "accepted": 107218,
+        "after_drain_without_later_submissions": {
+          "last_completion_epoch_utc": 1622739733,
+          "ready_wait_seconds": {
+            "p50": 0,
+            "p95": 447,
+            "p99": 1493
+          },
+          "started_and_completed": 107218,
+          "submit_wait_seconds": {
+            "p50": 1,
+            "p95": 63615,
+            "p99": 230124
+          }
+        },
+        "at_cutoff": {
+          "allocated_cpu_seconds": 8838967679,
+          "allocated_ram_mib_seconds": 77115391173680,
+          "allocated_v100_seconds": 487320067,
+          "completed": 107199,
+          "eligible_waiting": 0,
+          "not_yet_eligible": 0,
+          "ready_wait_seconds_censor_lower": {
+            "p50": 0,
+            "p95": 447,
+            "p99": 1493
+          },
+          "ready_wait_seconds_censor_upper": {
+            "p50": 0,
+            "p95": 447,
+            "p99": 1493
+          },
+          "ready_wait_seconds_started_only": {
+            "p50": 0,
+            "p95": 447,
+            "p99": 1493
+          },
+          "running": 19,
+          "started": 107218,
+          "submit_wait_seconds_started_only": {
+            "p50": 1,
+            "p95": 63615,
+            "p99": 230124
+          }
+        }
+      },
+      "cpu": {
+        "accepted": 90245,
+        "after_drain_without_later_submissions": {
+          "last_completion_epoch_utc": 1622386553,
+          "ready_wait_seconds": {
+            "p50": 0,
+            "p95": 452,
+            "p99": 1213
+          },
+          "started_and_completed": 90245,
+          "submit_wait_seconds": {
+            "p50": 1,
+            "p95": 82463,
+            "p99": 245823
+          }
+        },
+        "at_cutoff": {
+          "allocated_cpu_seconds": 3214558933,
+          "allocated_ram_mib_seconds": 27392926830664,
+          "allocated_v100_seconds": 0,
+          "completed": 90245,
+          "eligible_waiting": 0,
+          "not_yet_eligible": 0,
+          "ready_wait_seconds_censor_lower": {
+            "p50": 0,
+            "p95": 452,
+            "p99": 1213
+          },
+          "ready_wait_seconds_censor_upper": {
+            "p50": 0,
+            "p95": 452,
+            "p99": 1213
+          },
+          "ready_wait_seconds_started_only": {
+            "p50": 0,
+            "p95": 452,
+            "p99": 1213
+          },
+          "running": 0,
+          "started": 90245,
+          "submit_wait_seconds_started_only": {
+            "p50": 1,
+            "p95": 82463,
+            "p99": 245823
+          }
+        }
+      },
+      "v100": {
+        "accepted": 16973,
+        "after_drain_without_later_submissions": {
+          "last_completion_epoch_utc": 1622739733,
+          "ready_wait_seconds": {
+            "p50": 0,
+            "p95": 0,
+            "p99": 8023
+          },
+          "started_and_completed": 16973,
+          "submit_wait_seconds": {
+            "p50": 0,
+            "p95": 6060,
+            "p99": 53458
+          }
+        },
+        "at_cutoff": {
+          "allocated_cpu_seconds": 5624408746,
+          "allocated_ram_mib_seconds": 49722464343016,
+          "allocated_v100_seconds": 487320067,
+          "completed": 16954,
+          "eligible_waiting": 0,
+          "not_yet_eligible": 0,
+          "ready_wait_seconds_censor_lower": {
+            "p50": 0,
+            "p95": 0,
+            "p99": 8023
+          },
+          "ready_wait_seconds_censor_upper": {
+            "p50": 0,
+            "p95": 0,
+            "p99": 8023
+          },
+          "ready_wait_seconds_started_only": {
+            "p50": 0,
+            "p95": 0,
+            "p99": 8023
+          },
+          "running": 19,
+          "started": 16973,
+          "submit_wait_seconds_started_only": {
+            "p50": 0,
+            "p95": 6060,
+            "p99": 53458
+          }
+        }
+      }
+    }
+  }
+}
