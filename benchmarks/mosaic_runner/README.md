@@ -46,6 +46,22 @@ CPU time เป็นผลรวมเวลาของกระบวนก�
 และใช้ผลนั้นอีกครั้ง หากไฟล์เสียหายหรือเปลี่ยนอินพุต ให้ใช้โฟลเดอร์ผลใหม่ สำหรับจับเวลาเปรียบเทียบ
 ให้ใช้โฟลเดอร์ว่างทุกวิธี เวลาจากรอบที่ทำต่อจะแสดงรายการที่ใช้ซ้ำใน `reused`
 
+### บันทึกเวลารายขั้นจากงาน CPU จริง
+
+เปิดการบันทึกด้วยคำสั่ง `record` ในโฟลเดอร์ผลที่ยังไม่มี โปรแกรมใช้ตัวรันเดิมและเขียน
+`stage-evidence.json` พร้อมเวลาที่คำขอเข้าคิว เวลาฉายภาพ ปรับพื้นหลัง รวมภาพ และเผยแพร่ผล
+คำสั่ง `verify` ตรวจความครบถ้วนและลำดับเหตุการณ์กับรายการงานและ `summary.json` ได้โดยตรง
+
+```bash
+python benchmarks/mosaic_runner/stage_evidence.py record local_runs/mosaic-demo/jobs.json \
+  --output local_runs/mosaic-demo/trace --policy oldest-ready --workers 4
+python benchmarks/mosaic_runner/stage_evidence.py verify local_runs/mosaic-demo/jobs.json \
+  --output local_runs/mosaic-demo/trace
+```
+
+เวลาทั้งหมดในหลักฐานอิงนาฬิกา monotonic จุดเริ่มเดียวกับคิว เวลางานย่อยที่ทำพร้อมกันอาจซ้อนกัน
+ผลนี้วัดการทำงานบน CPU และสถานะ GPU คือ `NOT_EVALUATED` [เกณฑ์รอบตัววัด](https://github.com/narongdetpyou-ux/adaptive-nervous-system/issues/48)
+
 ## รันชุดยืนยัน
 
 จากรากของ clone ปกติ บน Linux x86-64 ที่มี Docker และ CPU ที่ใช้ได้อย่างน้อย 4 ตัว

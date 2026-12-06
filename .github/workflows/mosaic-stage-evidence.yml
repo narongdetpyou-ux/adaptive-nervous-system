@@ -1,0 +1,54 @@
+name: ANS physical stage evidence
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/mosaic-stage-evidence.yml
+      - benchmarks/mosaic_runner/stage_evidence.py
+      - benchmarks/mosaic_runner/test_stage_evidence.py
+      - benchmarks/mosaic_runner/verify_stage_reproduction.py
+      - benchmarks/mosaic_runner/Dockerfile
+      - benchmarks/mosaic_runner/reproduction-requirements.txt
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mosaic-stage-evidence-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  physical-cpu-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Build the pinned Montage environment
+        run: docker build --platform linux/amd64 --tag ans-mosaic-stage-evidence:ci benchmarks/mosaic_runner
+      - name: Reproduce the archived CPU case and verify stage evidence
+        run: |
+          evidence_root="$RUNNER_TEMP/mosaic-stage-evidence"
+          mkdir -p "$evidence_root"
+          docker run --rm --platform linux/amd64 --user "$(id -u):$(id -g)" \
+            --mount "type=bind,src=$PWD,dst=/source,readonly" \
+            --mount "type=bind,src=$evidence_root,dst=/output" \
+            ans-mosaic-stage-evidence:ci \
+            python /source/benchmarks/mosaic_runner/verify_stage_reproduction.py /output/observed
+          printf '## Issue #48 · CPU stage evidence\n\n```json\n' >> "$GITHUB_STEP_SUMMARY"
+          cat "$evidence_root/observed/proof.json" >> "$GITHUB_STEP_SUMMARY"
+          printf '```\n' >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mosaic-stage-evidence
+          path: |
+            ${{ runner.temp }}/mosaic-stage-evidence/observed/proof.json
+            ${{ runner.temp }}/mosaic-stage-evidence/observed/run/run.json
+            ${{ runner.temp }}/mosaic-stage-evidence/observed/run/summary.json
+            ${{ runner.temp }}/mosaic-stage-evidence/observed/run/stage-evidence.json
+          if-no-files-found: error
+          retention-days: 90
