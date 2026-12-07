@@ -1,0 +1,18 @@
+{
+  "archive_sha256": "d7e1a89e97a6e0d8f00765ffa0c410258c897986d004b61f9b805d6a7afc2fc6",
+  "arrival_mode": "all-at-zero",
+  "case": "mixed-burst-1",
+  "evidence_kind": "mock-cuda",
+  "final_reservations": {
+    "groups": 0,
+    "host": 0,
+    "staging": 0,
+    "vram": 0
+  },
+  "fits_and_area_pairs_matching_archive": 59,
+  "fits_inputs_verified": 17,
+  "mock_kernel_launches": 319,
+  "output_pair_hashes_sha256": "90c8e326031f0d950a19fe2e6b416a3ccf8a848066a07d597675369723aed91c",
+  "physical_gpu_performance": "NOT_EVALUATED",
+  "requests_published": 20
+}
