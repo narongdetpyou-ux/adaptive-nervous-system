@@ -12,6 +12,9 @@ on:
       - benchmarks/mosaic_runner/test_physical_validation_preflight.py
       - benchmarks/mosaic_runner/Dockerfile
       - benchmarks/mosaic_runner/reproduction-requirements.txt
+      - 'benchmarks/mosaic_runner/cuda_*.py'
+      - 'benchmarks/mosaic_runner/test_cuda_*.py'
+      - benchmarks/mosaic_runner/mock-cuda-requirements.txt
 
 permissions:
   contents: read
@@ -33,6 +36,13 @@ jobs:
         run: python3 -m unittest discover -s benchmarks/mosaic_runner -p 'test_physical_validation_preflight.py' -v
       - name: Build the pinned Montage environment
         run: docker build --platform linux/amd64 --tag ans-mosaic-stage-evidence:ci benchmarks/mosaic_runner
+      - name: Verify Mock CUDA and CPU regression tests
+        run: |
+          docker run --rm --platform linux/amd64 --user "$(id -u):$(id -g)" \
+            --mount "type=bind,src=$PWD,dst=/source,readonly" ans-mosaic-stage-evidence:ci \
+            sh -ec 'python -m pip install --no-cache-dir --only-binary=:all: --no-deps --target /tmp/mock-deps \
+              -r /source/benchmarks/mosaic_runner/mock-cuda-requirements.txt
+              PYTHONPATH=/tmp/mock-deps python -m unittest discover -s /source/benchmarks/mosaic_runner -v'
       - name: Reproduce the archived CPU case and verify stage evidence
         run: |
           evidence_root="$RUNNER_TEMP/mosaic-stage-evidence"

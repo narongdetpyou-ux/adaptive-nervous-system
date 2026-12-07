@@ -199,8 +199,9 @@ def preflight(mode):
         'gpu_identity': result(bool(matches), matched_device_uuids=matches,
                                reason=None if matches else 'No same-device UUID from NVIDIA telemetry and CUDA.'),
         'mosaic_gpu_backend': result(
-            False, reason='The checked-in Mosaic runner has a CPU-only image path. '
-                          'A physical GPU backend and per-request on-device execution evidence are required.',
+            False, backend='cuda_runner.py / cuda_background.py',
+            reason='CUDA background correction is implemented. Per-request execution evidence '
+                   'on the target GPU and reviewed physical run settings are still required.',
         ),
     })
     return checks
