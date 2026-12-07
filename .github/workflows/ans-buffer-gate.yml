@@ -61,6 +61,10 @@ jobs:
                   raise SystemExit(f"Confirmation result mismatch: {key}")
           PY
           cat "$RUNNER_TEMP/buffer-gate/development/report.md" "$RUNNER_TEMP/buffer-gate/confirmation/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Run Mosaic simulation on public development queues
+        run: |
+          python benchmarks/mosaic_runner/cpu_gpu_tradeoff/khamq_mosaic_trial.py --output "$RUNNER_TEMP/buffer-gate/mosaic-development"
+          cat "$RUNNER_TEMP/buffer-gate/mosaic-development/report.md" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
         with:
           name: ans-buffer-gate
