@@ -1,0 +1,6 @@
+# Added to the pinned Montage/NumPy image for FITS integration tests.
+astropy==7.2.0
+astropy-iers-data==0.2026.12.7.0.34.41
+packaging==25.0
+pyerfa==2.0.1.5
+PyYAML==6.0.3

@@ -8,8 +8,14 @@ on:
       - benchmarks/mosaic_runner/stage_evidence.py
       - benchmarks/mosaic_runner/test_stage_evidence.py
       - benchmarks/mosaic_runner/verify_stage_reproduction.py
+      - benchmarks/mosaic_runner/verify_mock_cuda_reproduction.py
+      - benchmarks/mosaic_runner/physical_validation_preflight.py
+      - benchmarks/mosaic_runner/test_physical_validation_preflight.py
       - benchmarks/mosaic_runner/Dockerfile
       - benchmarks/mosaic_runner/reproduction-requirements.txt
+      - 'benchmarks/mosaic_runner/cuda_*.py'
+      - 'benchmarks/mosaic_runner/test_cuda_*.py'
+      - benchmarks/mosaic_runner/mock-cuda-requirements.txt
 
 permissions:
   contents: read
@@ -27,19 +33,29 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
+      - name: Test physical validation preflight
+        run: python3 -m unittest discover -s benchmarks/mosaic_runner -p 'test_physical_validation_preflight.py' -v
       - name: Build the pinned Montage environment
         run: docker build --platform linux/amd64 --tag ans-mosaic-stage-evidence:ci benchmarks/mosaic_runner
-      - name: Reproduce the archived CPU case and verify stage evidence
+      - name: Verify CPU and Mock CUDA evidence on the archived 2MASS case
         run: |
           evidence_root="$RUNNER_TEMP/mosaic-stage-evidence"
           mkdir -p "$evidence_root"
           docker run --rm --platform linux/amd64 --user "$(id -u):$(id -g)" \
             --mount "type=bind,src=$PWD,dst=/source,readonly" \
-            --mount "type=bind,src=$evidence_root,dst=/output" \
-            ans-mosaic-stage-evidence:ci \
-            python /source/benchmarks/mosaic_runner/verify_stage_reproduction.py /output/observed
-          printf '## Issue #48 · CPU stage evidence\n\n```json\n' >> "$GITHUB_STEP_SUMMARY"
+            --mount "type=bind,src=$evidence_root,dst=/output" ans-mosaic-stage-evidence:ci \
+            sh -ec 'python -m pip install --no-cache-dir --only-binary=:all: --no-deps --target /tmp/mock-deps \
+              -r /source/benchmarks/mosaic_runner/mock-cuda-requirements.txt
+              export PYTHONPATH=/tmp/mock-deps
+              python -m unittest discover -s /source/benchmarks/mosaic_runner -v
+              python /source/benchmarks/mosaic_runner/verify_stage_reproduction.py /output/observed
+              python /source/benchmarks/mosaic_runner/verify_mock_cuda_reproduction.py \
+                --inputs /output/observed/inputs --output /output/mock-cuda
+              cmp /output/mock-cuda/proof.json /source/benchmarks/mosaic_runner/evidence/mock_cuda/proof.json'
+          printf '## CPU stage evidence\n\n```json\n' >> "$GITHUB_STEP_SUMMARY"
           cat "$evidence_root/observed/proof.json" >> "$GITHUB_STEP_SUMMARY"
+          printf '```\n\n## Mock CUDA evidence\n\n```json\n' >> "$GITHUB_STEP_SUMMARY"
+          cat "$evidence_root/mock-cuda/proof.json" >> "$GITHUB_STEP_SUMMARY"
           printf '```\n' >> "$GITHUB_STEP_SUMMARY"
       - name: Upload evidence
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -47,6 +63,7 @@ jobs:
           name: mosaic-stage-evidence
           path: |
             ${{ runner.temp }}/mosaic-stage-evidence/observed/proof.json
+            ${{ runner.temp }}/mosaic-stage-evidence/mock-cuda/proof.json
             ${{ runner.temp }}/mosaic-stage-evidence/observed/run/run.json
             ${{ runner.temp }}/mosaic-stage-evidence/observed/run/summary.json
             ${{ runner.temp }}/mosaic-stage-evidence/observed/run/stage-evidence.json

@@ -62,6 +62,63 @@ python benchmarks/mosaic_runner/stage_evidence.py verify local_runs/mosaic-demo/
 เวลาทั้งหมดในหลักฐานอิงนาฬิกา monotonic จุดเริ่มเดียวกับคิว เวลางานย่อยที่ทำพร้อมกันอาจซ้อนกัน
 ผลนี้วัดการทำงานบน CPU และสถานะ GPU คือ `NOT_EVALUATED` [เกณฑ์รอบตัววัด](https://github.com/narongdetpyou-ux/adaptive-nervous-system/issues/48)
 
+### ตรวจความพร้อมสำหรับรอบค้ำคิวบนเครื่องจริง
+
+จากสภาพแวดล้อมที่จะใช้รันจริง ให้ตรวจความพร้อม CPU หรือ CPU/GPU ด้วยคำสั่งต่อไปนี้
+
+```bash
+python benchmarks/mosaic_runner/physical_validation_preflight.py --mode cpu
+python benchmarks/mosaic_runner/physical_validation_preflight.py --mode physical
+```
+
+โปรแกรมรายงาน JSON และคืนรหัส 0 เมื่อโหมดที่เลือกพร้อมตามรายการตรวจเบื้องต้น หรือ 2 เมื่อพบข้อขาด
+โหมด CPU ตรวจ Python, NumPy, CPU affinity และโปรแกรม Montage ที่จำเป็น ให้ยืนยันรุ่นและผลภาพด้วย
+ชุด CPU ที่ตรึงไว้ใน GitHub Actions ทั้งนี้โหมด CPU จะข้ามการตรวจ GPU
+โหมด physical ตรวจการอ่านบัญชี RAM ของ cgroup v2
+และตรวจว่า NVIDIA telemetry กับ CUDA driver เห็นอุปกรณ์ UUID เดียวกัน การตรวจนี้อ่านสถานะ
+และเริ่มต้น CUDA driver เพื่อดูรายชื่ออุปกรณ์ โดยยังไม่รันงานภาพหรือวัดเวลา
+สถานะระบบ Mosaic GPU จะเป็น `BLOCKED` จนกว่าจะมีหลักฐานรายคำขอจาก GPU เป้าหมายและค่ารันที่ตรวจทานแล้ว
+[แผนทดสอบค้ำคิวบนเครื่องจริง](../../docs/protocols/KHAMQ_PHYSICAL_MOSAIC_VALIDATION_TH.md)
+
+### เส้นทาง CUDA สำหรับชุดพัฒนา PR #50
+
+`cuda_runner.py` ใช้ CUDA ลบระนาบพื้นหลังและปรับหน้ากากกับแผนที่พื้นที่ตามกติกาของ
+Montage 6.1 ขั้นฉายภาพ สร้างโมเดลพื้นหลัง และรวมภาพใช้ Montage ทั้งสองนโยบายจึงใช้
+ตัวคำนวณภาพชุดเดียวกัน ผล FITS ต้องตรงทั้งคู่กับ SHA-256 จากการรัน Montage แยก
+ก่อนเผยแพร่คำขอทั้งชุด
+
+ใช้ manifest รูปแบบเดิมและเพิ่ม `"gpu_eligible": true` ให้คำขอที่จะเข้าคิว CUDA
+ค่าเริ่มต้นเป็น CPU ล้วน แต่ละกลุ่มมีได้สองผลภาพ ระบุ `frame_sha256` ในผลิตภัณฑ์เมื่อต้องการ
+ตรวจแฮชอินพุตที่คาดไว้ งาน CUDA ที่จองไม่ได้จะรอภายในเวลาที่กำหนด งานที่ใหญ่เกินงบจะถูกปฏิเสธ
+และงานที่อุปกรณ์ขัดข้องจะลองใหม่จากขั้นเตรียมตามจำนวนที่กำหนด
+
+ตรวจบน CPU ด้วยสภาพแวดล้อม Montage ที่ตรึงไว้และ dependency สำหรับ FITS ดังนี้
+
+```bash
+python -m pip install -r benchmarks/mosaic_runner/mock-cuda-requirements.txt
+python -m unittest discover -s benchmarks/mosaic_runner -p 'test_cuda*.py' -v
+```
+
+ชุด Mock CUDA ใช้ NumPy จำลองผล kernel และตรวจลำดับการเรียกอุปกรณ์ ผ่านทางเข้าเดียวกับ
+การรันจริงในชุดทดสอบ FITS ส่วนการรันชุดพัฒนาบนเครื่องที่มี GPU ใช้ CUDA 12 และ
+`cupy-cuda12x==13.6.0` โดยระบุ UUID จาก NVIDIA telemetry และลำดับอุปกรณ์ใน CUDA
+
+```bash
+python benchmarks/mosaic_runner/cuda_runner.py jobs.json --output mosaic-cuda-dev \
+  --policy khamq --limits limits.json --cuda-ordinal 0 --gpu-uuid "$GPU_UUID"
+```
+
+`limits.json` รับ `cpu_slots`, `cpu_reserved`, `host_bytes`, `cpu_reserved_bytes`,
+`vram_bytes`, `staging_bytes`, `staging_groups`, `waiting_requests`, `wait_seconds`,
+`retries` และ `recovery_seconds` ให้กำหนดจากทรัพยากรที่จัดสรรสำหรับชุดพัฒนา
+ใช้ `--policy cpu-first` เพื่อทดสอบตัวเปรียบเทียบกับชุดข้อมูลและงบเดียวกัน
+`run.json` เก็บแฮชและค่ารัน ส่วน `summary.json` เก็บสถานะรายคำขอ ขั้น CUDA
+เวลาจาก CUDA event และยอดจอง/คืน หากรันต่อจากผลเดิม คำขอที่ตรวจแฮชแล้วจะแสดงเป็น `reused`
+
+การเปรียบเทียบนี้เป็นตัวรันชุดพัฒนา กติกาช่วงยืม CPU ยังไม่ได้สอบเทียบกับเวลาบริการจริงของ
+ค้ำคิวรุ่น #47 และค่าเวลาจาก Mock CUDA ใช้ตรวจลำดับเหตุการณ์ ชุดยืนยัน PR #50
+ยังต้องวัดความหน่วง ต้นทุน CPU และยอด RAM/VRAM บนเครื่องเป้าหมายตามแผนเดิม
+
 ## รันชุดยืนยัน
 
 จากรากของ clone ปกติ บน Linux x86-64 ที่มี Docker และ CPU ที่ใช้ได้อย่างน้อย 4 ตัว
