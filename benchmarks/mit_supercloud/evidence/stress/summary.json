@@ -1,0 +1,1247 @@
+{
+  "code": {
+    "commit": "a878d2626d58e5712f2276a2e57f010eab82fa43",
+    "replay_sha256": "108c31ea06dc229565ec11da6644873ed802aadae36095aed1f26d4ce0d51b5f"
+  },
+  "dev_pressure_threshold": 80,
+  "harness_sha256": "2d7e5bf16c3ebb2bdb9a66e6d8d3fe06396392ee7a62d4e4154a1f5e77950fec",
+  "input_jobs_including_warmup": 149700,
+  "plan": {
+    "anchor_utc": "2021-08-01T00:00:00Z",
+    "audit": "Check exact timeline transforms, full population/durations and per-arm warm-up prefix. Independently reconstruct node and array capacity for both traces under each factor. Check all allocations drain.",
+    "factors": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128
+    ],
+    "frozen_candidate": "a878d2626d58e5712f2276a2e57f010eab82fa43",
+    "interpretation": "Paired deterministic sensitivity only. Compare the two unchanged policies within each factor. Treat 1x as a control and compare full trace digests against the existing independent evidence. No resampling or new formal validation decision.",
+    "kind": "exploratory stress replay with synthetic arrival times",
+    "metrics": "Nearest-rank P99 of eligible-to-start wait for any V100 job, P95 CPU overall and both 300-second pressure groups using the frozen development P75 threshold, positive waits, p99 by V100 requested count, faster/slower counts, and completed before the matched compressed cutoff (all and CPU).",
+    "original_cutoff_utc_exclusive": "2021-10-01T00:00:00Z",
+    "reference": "oldest-fit from the same frozen checkout",
+    "same_inputs": "Each arm replays the January-July warm-up at original times. Keep job mix, demands, service durations, arrays and 224-node capacity identical. Count the fixed cohort by original submission time.",
+    "ticks_per_second": 128,
+    "transform": "Keep dates before the anchor unchanged. From the anchor map submission and ready intervals to exactly 1/factor of their lengths, including the cutoff and later ready events of already-submitted jobs. Preserve equal times, order and original cohort membership."
+  },
+  "plan_sha256": "500475e1e01a6d6797c469a858aaded4a0647f14c4c2626ccb3e8bc00369165b",
+  "runs": [
+    {
+      "cutoff_offset_seconds": 5270400.0,
+      "factor": 1,
+      "paired": {
+        "cpu": {
+          "largest_gain_seconds": 0.0,
+          "largest_loss_seconds": 0.0,
+          "starts_earlier": 0,
+          "starts_later": 0
+        },
+        "v100": {
+          "largest_gain_seconds": 0.0,
+          "largest_loss_seconds": 0.0,
+          "starts_earlier": 0,
+          "starts_later": 0
+        }
+      },
+      "policies": {
+        "oldest_fit": {
+          "control_full_trace_sha256": "83b2a85903c3b2fdf796a187d81fccdc49e9df14b1e10de0126bb3ccb7592d52",
+          "groups": {
+            "all": {
+              "completed_before_cutoff": 8503,
+              "jobs": 8523,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 99,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "cpu": {
+              "completed_before_cutoff": 2807,
+              "jobs": 2812,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 95,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "cpu_high": {
+              "completed_before_cutoff": 1657,
+              "jobs": 1661,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 95,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "cpu_normal": {
+              "completed_before_cutoff": 1150,
+              "jobs": 1151,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 95,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "exactly_one_v100": {
+              "completed_before_cutoff": 5079,
+              "jobs": 5082,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 99,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "exactly_two_v100": {
+              "completed_before_cutoff": 617,
+              "jobs": 629,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 99,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "v100": {
+              "completed_before_cutoff": 5696,
+              "jobs": 5711,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 99,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            }
+          },
+          "warmup_prefix": {
+            "jobs_started": 141177,
+            "sha256": "74658693835a2e98947a4dfb9e5e0e97d9219c20b77a3748d740838e23bbbe8e"
+          }
+        },
+        "pr51": {
+          "control_full_trace_sha256": "04cb02734eaf7dbe38b57b12cab23dfbec67afa8468eda863f695beb1b5f8a3c",
+          "groups": {
+            "all": {
+              "completed_before_cutoff": 8503,
+              "jobs": 8523,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 99,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "cpu": {
+              "completed_before_cutoff": 2807,
+              "jobs": 2812,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 95,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "cpu_high": {
+              "completed_before_cutoff": 1657,
+              "jobs": 1661,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 95,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "cpu_normal": {
+              "completed_before_cutoff": 1150,
+              "jobs": 1151,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 95,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "exactly_one_v100": {
+              "completed_before_cutoff": 5079,
+              "jobs": 5082,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 99,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "exactly_two_v100": {
+              "completed_before_cutoff": 617,
+              "jobs": 629,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 99,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "v100": {
+              "completed_before_cutoff": 5696,
+              "jobs": 5711,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 99,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            }
+          },
+          "warmup_prefix": {
+            "jobs_started": 141177,
+            "sha256": "25ececb5b8c6a38e67cf539600da0889b46810532c914a7a60c39acd95192aef"
+          }
+        }
+      }
+    },
+    {
+      "cutoff_offset_seconds": 2635200.0,
+      "factor": 2,
+      "paired": {
+        "cpu": {
+          "largest_gain_seconds": 0.0,
+          "largest_loss_seconds": 0.0,
+          "starts_earlier": 0,
+          "starts_later": 0
+        },
+        "v100": {
+          "largest_gain_seconds": 0.0,
+          "largest_loss_seconds": 0.0,
+          "starts_earlier": 0,
+          "starts_later": 0
+        }
+      },
+      "policies": {
+        "oldest_fit": {
+          "groups": {
+            "all": {
+              "completed_before_cutoff": 8490,
+              "jobs": 8523,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 99,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "cpu": {
+              "completed_before_cutoff": 2799,
+              "jobs": 2812,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 95,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "cpu_high": {
+              "completed_before_cutoff": 1973,
+              "jobs": 1985,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 95,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "cpu_normal": {
+              "completed_before_cutoff": 826,
+              "jobs": 827,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 95,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "exactly_one_v100": {
+              "completed_before_cutoff": 5079,
+              "jobs": 5082,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 99,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "exactly_two_v100": {
+              "completed_before_cutoff": 612,
+              "jobs": 629,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 99,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "v100": {
+              "completed_before_cutoff": 5691,
+              "jobs": 5711,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 99,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            }
+          },
+          "warmup_prefix": {
+            "jobs_started": 141177,
+            "sha256": "74658693835a2e98947a4dfb9e5e0e97d9219c20b77a3748d740838e23bbbe8e"
+          }
+        },
+        "pr51": {
+          "groups": {
+            "all": {
+              "completed_before_cutoff": 8490,
+              "jobs": 8523,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 99,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "cpu": {
+              "completed_before_cutoff": 2799,
+              "jobs": 2812,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 95,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "cpu_high": {
+              "completed_before_cutoff": 1973,
+              "jobs": 1985,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 95,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "cpu_normal": {
+              "completed_before_cutoff": 826,
+              "jobs": 827,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 95,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "exactly_one_v100": {
+              "completed_before_cutoff": 5079,
+              "jobs": 5082,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 99,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "exactly_two_v100": {
+              "completed_before_cutoff": 612,
+              "jobs": 629,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 99,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "v100": {
+              "completed_before_cutoff": 5691,
+              "jobs": 5711,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 99,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            }
+          },
+          "warmup_prefix": {
+            "jobs_started": 141177,
+            "sha256": "25ececb5b8c6a38e67cf539600da0889b46810532c914a7a60c39acd95192aef"
+          }
+        }
+      }
+    },
+    {
+      "cutoff_offset_seconds": 1317600.0,
+      "factor": 4,
+      "paired": {
+        "cpu": {
+          "largest_gain_seconds": 0.0,
+          "largest_loss_seconds": 0.0,
+          "starts_earlier": 0,
+          "starts_later": 0
+        },
+        "v100": {
+          "largest_gain_seconds": 0.0,
+          "largest_loss_seconds": 0.0,
+          "starts_earlier": 0,
+          "starts_later": 0
+        }
+      },
+      "policies": {
+        "oldest_fit": {
+          "groups": {
+            "all": {
+              "completed_before_cutoff": 8429,
+              "jobs": 8523,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 99,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "cpu": {
+              "completed_before_cutoff": 2784,
+              "jobs": 2812,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 95,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "cpu_high": {
+              "completed_before_cutoff": 2337,
+              "jobs": 2363,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 95,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "cpu_normal": {
+              "completed_before_cutoff": 447,
+              "jobs": 449,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 95,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "exactly_one_v100": {
+              "completed_before_cutoff": 5056,
+              "jobs": 5082,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 99,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "exactly_two_v100": {
+              "completed_before_cutoff": 589,
+              "jobs": 629,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 99,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "v100": {
+              "completed_before_cutoff": 5645,
+              "jobs": 5711,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 99,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            }
+          },
+          "warmup_prefix": {
+            "jobs_started": 141177,
+            "sha256": "74658693835a2e98947a4dfb9e5e0e97d9219c20b77a3748d740838e23bbbe8e"
+          }
+        },
+        "pr51": {
+          "groups": {
+            "all": {
+              "completed_before_cutoff": 8429,
+              "jobs": 8523,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 99,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "cpu": {
+              "completed_before_cutoff": 2784,
+              "jobs": 2812,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 95,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "cpu_high": {
+              "completed_before_cutoff": 2337,
+              "jobs": 2363,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 95,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "cpu_normal": {
+              "completed_before_cutoff": 447,
+              "jobs": 449,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 95,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "exactly_one_v100": {
+              "completed_before_cutoff": 5056,
+              "jobs": 5082,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 99,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "exactly_two_v100": {
+              "completed_before_cutoff": 589,
+              "jobs": 629,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 99,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "v100": {
+              "completed_before_cutoff": 5645,
+              "jobs": 5711,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 99,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            }
+          },
+          "warmup_prefix": {
+            "jobs_started": 141177,
+            "sha256": "25ececb5b8c6a38e67cf539600da0889b46810532c914a7a60c39acd95192aef"
+          }
+        }
+      }
+    },
+    {
+      "cutoff_offset_seconds": 658800.0,
+      "factor": 8,
+      "paired": {
+        "cpu": {
+          "largest_gain_seconds": 0.0,
+          "largest_loss_seconds": 131.625,
+          "starts_earlier": 0,
+          "starts_later": 130
+        },
+        "v100": {
+          "largest_gain_seconds": 4258.0,
+          "largest_loss_seconds": 929.375,
+          "starts_earlier": 70,
+          "starts_later": 110
+        }
+      },
+      "policies": {
+        "oldest_fit": {
+          "groups": {
+            "all": {
+              "completed_before_cutoff": 8284,
+              "jobs": 8523,
+              "maximum_wait_seconds": 7616.625,
+              "percentile": 99,
+              "positive_waits": 303,
+              "wait_seconds": 1255.0
+            },
+            "cpu": {
+              "completed_before_cutoff": 2754,
+              "jobs": 2812,
+              "maximum_wait_seconds": 820.75,
+              "percentile": 95,
+              "positive_waits": 132,
+              "wait_seconds": 0.0
+            },
+            "cpu_high": {
+              "completed_before_cutoff": 2487,
+              "jobs": 2544,
+              "maximum_wait_seconds": 820.75,
+              "percentile": 95,
+              "positive_waits": 132,
+              "wait_seconds": 82.75
+            },
+            "cpu_normal": {
+              "completed_before_cutoff": 267,
+              "jobs": 268,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 95,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "exactly_one_v100": {
+              "completed_before_cutoff": 4975,
+              "jobs": 5082,
+              "maximum_wait_seconds": 7494.75,
+              "percentile": 99,
+              "positive_waits": 69,
+              "wait_seconds": 418.125
+            },
+            "exactly_two_v100": {
+              "completed_before_cutoff": 555,
+              "jobs": 629,
+              "maximum_wait_seconds": 7616.625,
+              "percentile": 99,
+              "positive_waits": 102,
+              "wait_seconds": 7034.875
+            },
+            "v100": {
+              "completed_before_cutoff": 5530,
+              "jobs": 5711,
+              "maximum_wait_seconds": 7616.625,
+              "percentile": 99,
+              "positive_waits": 171,
+              "wait_seconds": 1950.125
+            }
+          },
+          "warmup_prefix": {
+            "jobs_started": 141177,
+            "sha256": "74658693835a2e98947a4dfb9e5e0e97d9219c20b77a3748d740838e23bbbe8e"
+          }
+        },
+        "pr51": {
+          "groups": {
+            "all": {
+              "completed_before_cutoff": 8284,
+              "jobs": 8523,
+              "maximum_wait_seconds": 8242.375,
+              "percentile": 99,
+              "positive_waits": 274,
+              "wait_seconds": 910.375
+            },
+            "cpu": {
+              "completed_before_cutoff": 2754,
+              "jobs": 2812,
+              "maximum_wait_seconds": 912.25,
+              "percentile": 95,
+              "positive_waits": 133,
+              "wait_seconds": 0.0
+            },
+            "cpu_high": {
+              "completed_before_cutoff": 2487,
+              "jobs": 2544,
+              "maximum_wait_seconds": 912.25,
+              "percentile": 95,
+              "positive_waits": 133,
+              "wait_seconds": 99.25
+            },
+            "cpu_normal": {
+              "completed_before_cutoff": 267,
+              "jobs": 268,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 95,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "exactly_one_v100": {
+              "completed_before_cutoff": 4975,
+              "jobs": 5082,
+              "maximum_wait_seconds": 8012.25,
+              "percentile": 99,
+              "positive_waits": 38,
+              "wait_seconds": 0.0
+            },
+            "exactly_two_v100": {
+              "completed_before_cutoff": 555,
+              "jobs": 629,
+              "maximum_wait_seconds": 8242.375,
+              "percentile": 99,
+              "positive_waits": 103,
+              "wait_seconds": 7456.75
+            },
+            "v100": {
+              "completed_before_cutoff": 5530,
+              "jobs": 5711,
+              "maximum_wait_seconds": 8242.375,
+              "percentile": 99,
+              "positive_waits": 141,
+              "wait_seconds": 1731.875
+            }
+          },
+          "warmup_prefix": {
+            "jobs_started": 141177,
+            "sha256": "25ececb5b8c6a38e67cf539600da0889b46810532c914a7a60c39acd95192aef"
+          }
+        }
+      }
+    },
+    {
+      "cutoff_offset_seconds": 329400.0,
+      "factor": 16,
+      "paired": {
+        "cpu": {
+          "largest_gain_seconds": 5408.4375,
+          "largest_loss_seconds": 4066.5,
+          "starts_earlier": 650,
+          "starts_later": 628
+        },
+        "v100": {
+          "largest_gain_seconds": 18587.4375,
+          "largest_loss_seconds": 10194.25,
+          "starts_earlier": 1961,
+          "starts_later": 474
+        }
+      },
+      "policies": {
+        "oldest_fit": {
+          "groups": {
+            "all": {
+              "completed_before_cutoff": 7727,
+              "jobs": 8523,
+              "maximum_wait_seconds": 74061.625,
+              "percentile": 99,
+              "positive_waits": 3690,
+              "wait_seconds": 71789.6875
+            },
+            "cpu": {
+              "completed_before_cutoff": 2672,
+              "jobs": 2812,
+              "maximum_wait_seconds": 40269.3125,
+              "percentile": 95,
+              "positive_waits": 1264,
+              "wait_seconds": 7715.9375
+            },
+            "cpu_high": {
+              "completed_before_cutoff": 2485,
+              "jobs": 2624,
+              "maximum_wait_seconds": 40269.3125,
+              "percentile": 95,
+              "positive_waits": 1254,
+              "wait_seconds": 7881.1875
+            },
+            "cpu_normal": {
+              "completed_before_cutoff": 187,
+              "jobs": 188,
+              "maximum_wait_seconds": 4680.0,
+              "percentile": 95,
+              "positive_waits": 10,
+              "wait_seconds": 761.1875
+            },
+            "exactly_one_v100": {
+              "completed_before_cutoff": 4803,
+              "jobs": 5082,
+              "maximum_wait_seconds": 74061.625,
+              "percentile": 99,
+              "positive_waits": 1926,
+              "wait_seconds": 41402.75
+            },
+            "exactly_two_v100": {
+              "completed_before_cutoff": 252,
+              "jobs": 629,
+              "maximum_wait_seconds": 74022.9375,
+              "percentile": 99,
+              "positive_waits": 500,
+              "wait_seconds": 73871.0625
+            },
+            "v100": {
+              "completed_before_cutoff": 5055,
+              "jobs": 5711,
+              "maximum_wait_seconds": 74061.625,
+              "percentile": 99,
+              "positive_waits": 2426,
+              "wait_seconds": 72748.4375
+            }
+          },
+          "warmup_prefix": {
+            "jobs_started": 141177,
+            "sha256": "74658693835a2e98947a4dfb9e5e0e97d9219c20b77a3748d740838e23bbbe8e"
+          }
+        },
+        "pr51": {
+          "groups": {
+            "all": {
+              "completed_before_cutoff": 7755,
+              "jobs": 8523,
+              "maximum_wait_seconds": 71726.5,
+              "percentile": 99,
+              "positive_waits": 3648,
+              "wait_seconds": 69403.5
+            },
+            "cpu": {
+              "completed_before_cutoff": 2684,
+              "jobs": 2812,
+              "maximum_wait_seconds": 34894.75,
+              "percentile": 95,
+              "positive_waits": 1200,
+              "wait_seconds": 6869.9375
+            },
+            "cpu_high": {
+              "completed_before_cutoff": 2497,
+              "jobs": 2624,
+              "maximum_wait_seconds": 34894.75,
+              "percentile": 95,
+              "positive_waits": 1190,
+              "wait_seconds": 6967.1875
+            },
+            "cpu_normal": {
+              "completed_before_cutoff": 187,
+              "jobs": 188,
+              "maximum_wait_seconds": 7002.5,
+              "percentile": 95,
+              "positive_waits": 10,
+              "wait_seconds": 846.25
+            },
+            "exactly_one_v100": {
+              "completed_before_cutoff": 4808,
+              "jobs": 5082,
+              "maximum_wait_seconds": 71567.875,
+              "percentile": 99,
+              "positive_waits": 1949,
+              "wait_seconds": 35502.75
+            },
+            "exactly_two_v100": {
+              "completed_before_cutoff": 263,
+              "jobs": 629,
+              "maximum_wait_seconds": 71726.5,
+              "percentile": 99,
+              "positive_waits": 499,
+              "wait_seconds": 71440.4375
+            },
+            "v100": {
+              "completed_before_cutoff": 5071,
+              "jobs": 5711,
+              "maximum_wait_seconds": 71726.5,
+              "percentile": 99,
+              "positive_waits": 2448,
+              "wait_seconds": 70621.6875
+            }
+          },
+          "warmup_prefix": {
+            "jobs_started": 141177,
+            "sha256": "25ececb5b8c6a38e67cf539600da0889b46810532c914a7a60c39acd95192aef"
+          }
+        }
+      }
+    },
+    {
+      "cutoff_offset_seconds": 164700.0,
+      "factor": 32,
+      "paired": {
+        "cpu": {
+          "largest_gain_seconds": 14355.4375,
+          "largest_loss_seconds": 10511.15625,
+          "starts_earlier": 688,
+          "starts_later": 1048
+        },
+        "v100": {
+          "largest_gain_seconds": 70913.625,
+          "largest_loss_seconds": 26688.46875,
+          "starts_earlier": 1803,
+          "starts_later": 2916
+        }
+      },
+      "policies": {
+        "oldest_fit": {
+          "groups": {
+            "all": {
+              "completed_before_cutoff": 6289,
+              "jobs": 8523,
+              "maximum_wait_seconds": 154356.28125,
+              "percentile": 99,
+              "positive_waits": 6684,
+              "wait_seconds": 150498.21875
+            },
+            "cpu": {
+              "completed_before_cutoff": 2083,
+              "jobs": 2812,
+              "maximum_wait_seconds": 122115.5,
+              "percentile": 95,
+              "positive_waits": 1707,
+              "wait_seconds": 55930.09375
+            },
+            "cpu_high": {
+              "completed_before_cutoff": 2021,
+              "jobs": 2747,
+              "maximum_wait_seconds": 122115.5,
+              "percentile": 95,
+              "positive_waits": 1700,
+              "wait_seconds": 56081.65625
+            },
+            "cpu_normal": {
+              "completed_before_cutoff": 62,
+              "jobs": 65,
+              "maximum_wait_seconds": 38797.34375,
+              "percentile": 95,
+              "positive_waits": 7,
+              "wait_seconds": 477.75
+            },
+            "exactly_one_v100": {
+              "completed_before_cutoff": 4134,
+              "jobs": 5082,
+              "maximum_wait_seconds": 154064.65625,
+              "percentile": 99,
+              "positive_waits": 4352,
+              "wait_seconds": 122799.03125
+            },
+            "exactly_two_v100": {
+              "completed_before_cutoff": 72,
+              "jobs": 629,
+              "maximum_wait_seconds": 154356.28125,
+              "percentile": 99,
+              "positive_waits": 625,
+              "wait_seconds": 153884.65625
+            },
+            "v100": {
+              "completed_before_cutoff": 4206,
+              "jobs": 5711,
+              "maximum_wait_seconds": 154356.28125,
+              "percentile": 99,
+              "positive_waits": 4977,
+              "wait_seconds": 151206.9375
+            }
+          },
+          "warmup_prefix": {
+            "jobs_started": 141177,
+            "sha256": "74658693835a2e98947a4dfb9e5e0e97d9219c20b77a3748d740838e23bbbe8e"
+          }
+        },
+        "pr51": {
+          "groups": {
+            "all": {
+              "completed_before_cutoff": 6258,
+              "jobs": 8523,
+              "maximum_wait_seconds": 154817.34375,
+              "percentile": 99,
+              "positive_waits": 6732,
+              "wait_seconds": 150761.03125
+            },
+            "cpu": {
+              "completed_before_cutoff": 2068,
+              "jobs": 2812,
+              "maximum_wait_seconds": 120559.21875,
+              "percentile": 95,
+              "positive_waits": 1754,
+              "wait_seconds": 54471.21875
+            },
+            "cpu_high": {
+              "completed_before_cutoff": 2006,
+              "jobs": 2747,
+              "maximum_wait_seconds": 120559.21875,
+              "percentile": 95,
+              "positive_waits": 1742,
+              "wait_seconds": 54548.15625
+            },
+            "cpu_normal": {
+              "completed_before_cutoff": 62,
+              "jobs": 65,
+              "maximum_wait_seconds": 38048.59375,
+              "percentile": 95,
+              "positive_waits": 12,
+              "wait_seconds": 582.5
+            },
+            "exactly_one_v100": {
+              "completed_before_cutoff": 4118,
+              "jobs": 5082,
+              "maximum_wait_seconds": 154579.96875,
+              "percentile": 99,
+              "positive_waits": 4355,
+              "wait_seconds": 120999.34375
+            },
+            "exactly_two_v100": {
+              "completed_before_cutoff": 72,
+              "jobs": 629,
+              "maximum_wait_seconds": 154817.34375,
+              "percentile": 99,
+              "positive_waits": 623,
+              "wait_seconds": 154135.40625
+            },
+            "v100": {
+              "completed_before_cutoff": 4190,
+              "jobs": 5711,
+              "maximum_wait_seconds": 154817.34375,
+              "percentile": 99,
+              "positive_waits": 4978,
+              "wait_seconds": 151685.125
+            }
+          },
+          "warmup_prefix": {
+            "jobs_started": 141177,
+            "sha256": "25ececb5b8c6a38e67cf539600da0889b46810532c914a7a60c39acd95192aef"
+          }
+        }
+      }
+    },
+    {
+      "cutoff_offset_seconds": 82350.0,
+      "factor": 64,
+      "paired": {
+        "cpu": {
+          "largest_gain_seconds": 8888.21875,
+          "largest_loss_seconds": 11200.578125,
+          "starts_earlier": 1583,
+          "starts_later": 246
+        },
+        "v100": {
+          "largest_gain_seconds": 59594.390625,
+          "largest_loss_seconds": 157855.609375,
+          "starts_earlier": 2781,
+          "starts_later": 2065
+        }
+      },
+      "policies": {
+        "oldest_fit": {
+          "groups": {
+            "all": {
+              "completed_before_cutoff": 4701,
+              "jobs": 8523,
+              "maximum_wait_seconds": 233742.34375,
+              "percentile": 99,
+              "positive_waits": 7085,
+              "wait_seconds": 227393.671875
+            },
+            "cpu": {
+              "completed_before_cutoff": 1859,
+              "jobs": 2812,
+              "maximum_wait_seconds": 183629.78125,
+              "percentile": 95,
+              "positive_waits": 1829,
+              "wait_seconds": 105564.125
+            },
+            "cpu_high": {
+              "completed_before_cutoff": 1841,
+              "jobs": 2792,
+              "maximum_wait_seconds": 183629.78125,
+              "percentile": 95,
+              "positive_waits": 1826,
+              "wait_seconds": 105664.546875
+            },
+            "cpu_normal": {
+              "completed_before_cutoff": 18,
+              "jobs": 20,
+              "maximum_wait_seconds": 90477.609375,
+              "percentile": 95,
+              "positive_waits": 3,
+              "wait_seconds": 88936.890625
+            },
+            "exactly_one_v100": {
+              "completed_before_cutoff": 2838,
+              "jobs": 5082,
+              "maximum_wait_seconds": 233524.640625,
+              "percentile": 99,
+              "positive_waits": 4631,
+              "wait_seconds": 186276.625
+            },
+            "exactly_two_v100": {
+              "completed_before_cutoff": 4,
+              "jobs": 629,
+              "maximum_wait_seconds": 233742.34375,
+              "percentile": 99,
+              "positive_waits": 625,
+              "wait_seconds": 233059.40625
+            },
+            "v100": {
+              "completed_before_cutoff": 2842,
+              "jobs": 5711,
+              "maximum_wait_seconds": 233742.34375,
+              "percentile": 99,
+              "positive_waits": 5256,
+              "wait_seconds": 229613.921875
+            }
+          },
+          "warmup_prefix": {
+            "jobs_started": 141177,
+            "sha256": "74658693835a2e98947a4dfb9e5e0e97d9219c20b77a3748d740838e23bbbe8e"
+          }
+        },
+        "pr51": {
+          "groups": {
+            "all": {
+              "completed_before_cutoff": 4714,
+              "jobs": 8523,
+              "maximum_wait_seconds": 233755.9375,
+              "percentile": 99,
+              "positive_waits": 7040,
+              "wait_seconds": 226875.578125
+            },
+            "cpu": {
+              "completed_before_cutoff": 1866,
+              "jobs": 2812,
+              "maximum_wait_seconds": 184548.9375,
+              "percentile": 95,
+              "positive_waits": 1783,
+              "wait_seconds": 99948.015625
+            },
+            "cpu_high": {
+              "completed_before_cutoff": 1848,
+              "jobs": 2792,
+              "maximum_wait_seconds": 184548.9375,
+              "percentile": 95,
+              "positive_waits": 1780,
+              "wait_seconds": 99974.921875
+            },
+            "cpu_normal": {
+              "completed_before_cutoff": 18,
+              "jobs": 20,
+              "maximum_wait_seconds": 87416.203125,
+              "percentile": 95,
+              "positive_waits": 3,
+              "wait_seconds": 86931.296875
+            },
+            "exactly_one_v100": {
+              "completed_before_cutoff": 2844,
+              "jobs": 5082,
+              "maximum_wait_seconds": 233539.390625,
+              "percentile": 99,
+              "positive_waits": 4632,
+              "wait_seconds": 183950.046875
+            },
+            "exactly_two_v100": {
+              "completed_before_cutoff": 4,
+              "jobs": 629,
+              "maximum_wait_seconds": 233755.9375,
+              "percentile": 99,
+              "positive_waits": 625,
+              "wait_seconds": 233043.96875
+            },
+            "v100": {
+              "completed_before_cutoff": 2848,
+              "jobs": 5711,
+              "maximum_wait_seconds": 233755.9375,
+              "percentile": 99,
+              "positive_waits": 5257,
+              "wait_seconds": 229582.375
+            }
+          },
+          "warmup_prefix": {
+            "jobs_started": 141177,
+            "sha256": "25ececb5b8c6a38e67cf539600da0889b46810532c914a7a60c39acd95192aef"
+          }
+        }
+      }
+    },
+    {
+      "cutoff_offset_seconds": 41175.0,
+      "factor": 128,
+      "paired": {
+        "cpu": {
+          "largest_gain_seconds": 10600.0,
+          "largest_loss_seconds": 637.6015625,
+          "starts_earlier": 1950,
+          "starts_later": 4
+        },
+        "v100": {
+          "largest_gain_seconds": 13906.2890625,
+          "largest_loss_seconds": 29492.8828125,
+          "starts_earlier": 2230,
+          "starts_later": 2648
+        }
+      },
+      "policies": {
+        "oldest_fit": {
+          "groups": {
+            "all": {
+              "completed_before_cutoff": 3195,
+              "jobs": 8523,
+              "maximum_wait_seconds": 268699.4140625,
+              "percentile": 99,
+              "positive_waits": 7263,
+              "wait_seconds": 259731.8046875
+            },
+            "cpu": {
+              "completed_before_cutoff": 1573,
+              "jobs": 2812,
+              "maximum_wait_seconds": 208783.171875,
+              "percentile": 95,
+              "positive_waits": 1954,
+              "wait_seconds": 136133.0859375
+            },
+            "cpu_high": {
+              "completed_before_cutoff": 1571,
+              "jobs": 2810,
+              "maximum_wait_seconds": 208783.171875,
+              "percentile": 95,
+              "positive_waits": 1954,
+              "wait_seconds": 136133.0859375
+            },
+            "cpu_normal": {
+              "completed_before_cutoff": 2,
+              "jobs": 2,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 95,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "exactly_one_v100": {
+              "completed_before_cutoff": 1618,
+              "jobs": 5082,
+              "maximum_wait_seconds": 268273.0625,
+              "percentile": 99,
+              "positive_waits": 4684,
+              "wait_seconds": 206387.546875
+            },
+            "exactly_two_v100": {
+              "completed_before_cutoff": 4,
+              "jobs": 629,
+              "maximum_wait_seconds": 268699.4140625,
+              "percentile": 99,
+              "positive_waits": 625,
+              "wait_seconds": 267846.5625
+            },
+            "v100": {
+              "completed_before_cutoff": 1622,
+              "jobs": 5711,
+              "maximum_wait_seconds": 268699.4140625,
+              "percentile": 99,
+              "positive_waits": 5309,
+              "wait_seconds": 262534.3671875
+            }
+          },
+          "warmup_prefix": {
+            "jobs_started": 141177,
+            "sha256": "74658693835a2e98947a4dfb9e5e0e97d9219c20b77a3748d740838e23bbbe8e"
+          }
+        },
+        "pr51": {
+          "groups": {
+            "all": {
+              "completed_before_cutoff": 3221,
+              "jobs": 8523,
+              "maximum_wait_seconds": 270502.90625,
+              "percentile": 99,
+              "positive_waits": 7239,
+              "wait_seconds": 261763.8515625
+            },
+            "cpu": {
+              "completed_before_cutoff": 1586,
+              "jobs": 2812,
+              "maximum_wait_seconds": 209420.7734375,
+              "percentile": 95,
+              "positive_waits": 1930,
+              "wait_seconds": 127819.6015625
+            },
+            "cpu_high": {
+              "completed_before_cutoff": 1584,
+              "jobs": 2810,
+              "maximum_wait_seconds": 209420.7734375,
+              "percentile": 95,
+              "positive_waits": 1930,
+              "wait_seconds": 127819.6015625
+            },
+            "cpu_normal": {
+              "completed_before_cutoff": 2,
+              "jobs": 2,
+              "maximum_wait_seconds": 0.0,
+              "percentile": 95,
+              "positive_waits": 0,
+              "wait_seconds": 0.0
+            },
+            "exactly_one_v100": {
+              "completed_before_cutoff": 1631,
+              "jobs": 5082,
+              "maximum_wait_seconds": 270332.890625,
+              "percentile": 99,
+              "positive_waits": 4684,
+              "wait_seconds": 206553.21875
+            },
+            "exactly_two_v100": {
+              "completed_before_cutoff": 4,
+              "jobs": 629,
+              "maximum_wait_seconds": 270502.90625,
+              "percentile": 99,
+              "positive_waits": 625,
+              "wait_seconds": 269966.984375
+            },
+            "v100": {
+              "completed_before_cutoff": 1635,
+              "jobs": 5711,
+              "maximum_wait_seconds": 270502.90625,
+              "percentile": 99,
+              "positive_waits": 5309,
+              "wait_seconds": 265153.515625
+            }
+          },
+          "warmup_prefix": {
+            "jobs_started": 141177,
+            "sha256": "25ececb5b8c6a38e67cf539600da0889b46810532c914a7a60c39acd95192aef"
+          }
+        }
+      }
+    }
+  ],
+  "runtime": "3.12.14",
+  "source_sha256": "27259e5b8e6daecd80b7853126af40ba759bc25edc9053fc174ef7a4f186aa01",
+  "target_population": {
+    "accepted": 8523,
+    "accepted_cpu": 2812,
+    "accepted_v100": 5711,
+    "by_requested_class": {
+      "cpu": {
+        "accepted": 2812,
+        "excluded": 72813,
+        "submitted": 75625
+      },
+      "v100": {
+        "accepted": 5711,
+        "excluded": 34401,
+        "submitted": 40112
+      }
+    },
+    "excluded": {
+      "outside_partition_or_constraints": 100377,
+      "request_allocation_mismatch": 3380,
+      "source_outcome_not_successful": 3151,
+      "unsupported_requested_resources": 306
+    },
+    "submitted": 115737
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "exploratory stress replay with synthetic arrival times",
+  "frozen_candidate": "a878d2626d58e5712f2276a2e57f010eab82fa43",
+  "reference": "oldest-fit from the same frozen checkout",
+  "factors": [1, 2, 4, 8, 16, 32, 64, 128],
+  "ticks_per_second": 128,
+  "anchor_utc": "2021-08-01T00:00:00Z",
+  "original_cutoff_utc_exclusive": "2021-10-01T00:00:00Z",
+  "transform": "Keep dates before the anchor unchanged. From the anchor map submission and ready intervals to exactly 1/factor of their lengths, including the cutoff and later ready events of already-submitted jobs. Preserve equal times, order and original cohort membership.",
+  "same_inputs": "Each arm replays the January-July warm-up at original times. Keep job mix, demands, service durations, arrays and 224-node capacity identical. Count the fixed cohort by original submission time.",
+  "metrics": "Nearest-rank P99 of eligible-to-start wait for any V100 job, P95 CPU overall and both 300-second pressure groups using the frozen development P75 threshold, positive waits, p99 by V100 requested count, faster/slower counts, and completed before the matched compressed cutoff (all and CPU).",
+  "interpretation": "Paired deterministic sensitivity only. Compare the two unchanged policies within each factor. Treat 1x as a control and compare full trace digests against the existing independent evidence. No resampling or new formal validation decision.",
+  "audit": "Check exact timeline transforms, full population/durations and per-arm warm-up prefix. Independently reconstruct node and array capacity for both traces under each factor. Check all allocations drain."
+}

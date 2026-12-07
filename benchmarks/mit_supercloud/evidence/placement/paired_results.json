@@ -1,0 +1,340 @@
+{
+  "format_version": 1,
+  "evidence_type": "paired modeled scheduling replay of recorded MIT Supercloud jobs",
+  "decision": "FAIL",
+  "baseline": {
+    "policy": "nonpreemptive oldest-fit",
+    "code_commit": "0aacdf09d36f241bae7275357bdf6d3bb46bac09",
+    "evidence_commit": "4fa2e6f9430216572ee488d0af44e311eb2bb294",
+    "summary_sha256": "b69ee6037d8121fc05cad4b1f77b7f92a0cce8d276a16cc95a5a619ecd42d7b5"
+  },
+  "candidate": {
+    "policy": "oldest-fit with V100-aware CPU/GPU node placement",
+    "code_and_scorer_commit": "a878d2626d58e5712f2276a2e57f010eab82fa43",
+    "protocol_commit": "f1d71baa32c2340e1a08903463c4c16b10c4b49e"
+  },
+  "selection": {
+    "uses_only": "February–May 2021",
+    "results_seconds_columns": [
+      "variant",
+      "v100_p99",
+      "cpu_p95",
+      "cpu_p95_high"
+    ],
+    "attempts": [
+      [
+        "v100_pack",
+        8004,
+        452,
+        477
+      ],
+      [
+        "cpu_prefers_busy_v100_node",
+        8023,
+        452,
+        477
+      ],
+      [
+        "cpu_preserve_v100_plus_v100_pack",
+        8004,
+        451,
+        477
+      ],
+      [
+        "cpu_prefers_free_v100_node",
+        8014,
+        452,
+        477
+      ],
+      [
+        "cpu_prefers_free_v100_node_plus_v100_pack",
+        8014,
+        452,
+        477
+      ],
+      [
+        "v100_pack_cpu_ram_tie_breaks",
+        8004,
+        452,
+        477
+      ],
+      [
+        "selected_combined_v100_cpu_ram",
+        7983,
+        451,
+        477
+      ],
+      [
+        "cpu_core_pack",
+        8023,
+        453,
+        478
+      ],
+      [
+        "cpu_ram_pack",
+        8023,
+        452,
+        478
+      ],
+      [
+        "gpu_first_and_pack",
+        8004,
+        452,
+        477
+      ],
+      [
+        "single_v100_first_and_pack",
+        8014,
+        452,
+        477
+      ],
+      [
+        "cpu_v100_core_pack",
+        8023,
+        453,
+        null
+      ],
+      [
+        "cpu_v100_core_pack_and_gpu_pack",
+        8004,
+        453,
+        null
+      ]
+    ]
+  },
+  "paired": {
+    "development": {
+      "cohort": "dev",
+      "completed_before_cutoff": {
+        "all": {
+          "baseline": 107199,
+          "candidate": 107199
+        },
+        "cpu": {
+          "baseline": 90245,
+          "candidate": 90245
+        }
+      },
+      "decision": "PASS",
+      "dev_pressure_p75_cpu_channel_equivalents": 80,
+      "metrics": {
+        "cpu_p95_all": {
+          "baseline": 452,
+          "candidate": 451,
+          "n": 90245
+        },
+        "cpu_p95_high": {
+          "baseline": 477,
+          "candidate": 477,
+          "n": 75759
+        },
+        "cpu_p95_normal": {
+          "baseline": 0,
+          "candidate": 0,
+          "n": 14486
+        },
+        "v100_p99": {
+          "baseline": 8023,
+          "candidate": 7983,
+          "n": 16973
+        }
+      },
+      "v100_p99_gain_seconds": 40
+    },
+    "calibration": {
+      "cohort": "cal",
+      "completed_before_cutoff": {
+        "all": {
+          "baseline": 13219,
+          "candidate": 13219
+        },
+        "cpu": {
+          "baseline": 1385,
+          "candidate": 1385
+        }
+      },
+      "decision": "PASS",
+      "dev_pressure_p75_cpu_channel_equivalents": 80,
+      "metrics": {
+        "cpu_p95_all": {
+          "baseline": 0,
+          "candidate": 0,
+          "n": 1385
+        },
+        "cpu_p95_high": {
+          "baseline": 4331,
+          "candidate": 4331,
+          "n": 1099
+        },
+        "cpu_p95_normal": {
+          "baseline": 0,
+          "candidate": 0,
+          "n": 286
+        },
+        "v100_p99": {
+          "baseline": 0,
+          "candidate": 0,
+          "n": 11877
+        }
+      },
+      "v100_p99_gain_seconds": 0
+    },
+    "heldout": {
+      "cohort": "holdout",
+      "completed_before_cutoff": {
+        "all": {
+          "baseline": 8503,
+          "candidate": 8503
+        },
+        "cpu": {
+          "baseline": 2807,
+          "candidate": 2807
+        }
+      },
+      "decision": "FAIL",
+      "dev_pressure_p75_cpu_channel_equivalents": 80,
+      "metrics": {
+        "cpu_p95_all": {
+          "baseline": 0,
+          "candidate": 0,
+          "n": 2812
+        },
+        "cpu_p95_high": {
+          "baseline": 0,
+          "candidate": 0,
+          "n": 1661
+        },
+        "cpu_p95_normal": {
+          "baseline": 0,
+          "candidate": 0,
+          "n": 1151
+        },
+        "v100_p99": {
+          "baseline": 0,
+          "candidate": 0,
+          "n": 5711
+        }
+      },
+      "paired_bootstrap_p99_gain_seconds": {
+        "blocks": 9,
+        "high": 0,
+        "low": 0,
+        "resamples": 2000
+      },
+      "v100_p99_gain_seconds": 0
+    }
+  },
+  "heldout_source_population": {
+    "accepted": 8523,
+    "accepted_cpu": 2812,
+    "accepted_v100": 5711,
+    "by_requested_class": {
+      "cpu": {
+        "accepted": 2812,
+        "excluded": 72813,
+        "submitted": 75625
+      },
+      "v100": {
+        "accepted": 5711,
+        "excluded": 34401,
+        "submitted": 40112
+      }
+    },
+    "excluded": {
+      "outside_partition_or_constraints": 100377,
+      "request_allocation_mismatch": 3380,
+      "source_outcome_not_successful": 3151,
+      "unsupported_requested_resources": 306
+    },
+    "submitted": 115737
+  },
+  "heldout_positive_waits": [
+    {
+      "policy": "reference",
+      "waiting": {
+        "v100": {
+          "count_positive": 0,
+          "maximum": 0,
+          "population": 5711
+        },
+        "cpu": {
+          "count_positive": 0,
+          "maximum": 0,
+          "population": 2812
+        }
+      }
+    },
+    {
+      "policy": "candidate",
+      "waiting": {
+        "v100": {
+          "count_positive": 0,
+          "maximum": 0,
+          "population": 5711
+        },
+        "cpu": {
+          "count_positive": 0,
+          "maximum": 0,
+          "population": 2812
+        }
+      }
+    }
+  ],
+  "heldout_manifest": {
+    "artifacts": {
+      "candidate-private.csv": {
+        "sha256": "04cb02734eaf7dbe38b57b12cab23dfbec67afa8468eda863f695beb1b5f8a3c",
+        "size_bytes": 13319731
+      },
+      "reference-private.csv": {
+        "sha256": "83b2a85903c3b2fdf796a187d81fccdc49e9df14b1e10de0126bb3ccb7592d52",
+        "size_bytes": 13310115
+      },
+      "result.json": {
+        "sha256": "85e045ed29c7674c7e12f58d30db842ccf8e04d85acb45208a02f7b00778a0c6",
+        "size_bytes": 9722
+      }
+    },
+    "code": {
+      "commit": "a878d2626d58e5712f2276a2e57f010eab82fa43",
+      "replay_sha256": "108c31ea06dc229565ec11da6644873ed802aadae36095aed1f26d4ce0d51b5f"
+    },
+    "cohort": "holdout",
+    "evaluator_sha256": "a9f31c779438976b4966fcac1f21f662aac35d7984bb3948edb55719eb859990",
+    "format_version": 1,
+    "frozen_baseline_sha256": "b69ee6037d8121fc05cad4b1f77b7f92a0cce8d276a16cc95a5a619ecd42d7b5",
+    "placement_sha256": "a10c41b29a5bd50bacbdab081b0c2eb2712cfa0e94aaebf09324de868f17f7be",
+    "private_traces": "local review only",
+    "protocol_commit": "f1d71baa32c2340e1a08903463c4c16b10c4b49e",
+    "source_sha256": "27259e5b8e6daecd80b7853126af40ba759bc25edc9053fc174ef7a4f186aa01"
+  },
+  "heldout_manifest_sha256": "f1093bf9cf64b92533e95bd50119554357761bfdfa82f6c51274c43b5b57e5cd",
+  "interpreted_outcome": "All 8,523 accepted held-out requests started at their recorded eligible time in both replays. The registered strict V100 P99 improvement was not met.",
+  "reproduction": {
+    "paired_traces_command": [
+      "python3",
+      "benchmarks/mit_supercloud/evaluate_placement.py",
+      "--source",
+      "slurm-log.csv",
+      "--output",
+      "NEW_HOLDOUT_OUTPUT",
+      "--cohort",
+      "holdout",
+      "--frozen-candidate-sha",
+      "a878d2626d58e5712f2276a2e57f010eab82fa43",
+      "--private-trace"
+    ],
+    "score_command": [
+      "python3",
+      "benchmarks/mit_supercloud/score_pair.py",
+      "--base-dev",
+      "BASELINE_DEV_TRACE",
+      "--base",
+      "NEW_HOLDOUT_OUTPUT/reference-private.csv",
+      "--candidate",
+      "NEW_HOLDOUT_OUTPUT/candidate-private.csv",
+      "--cohort",
+      "holdout"
+    ]
+  }
+}

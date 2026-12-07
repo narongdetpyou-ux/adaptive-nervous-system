@@ -62,5 +62,9 @@ jobs:
       - name: Run regression tests
         run: python -m unittest discover -s . -p 'test_*.py' -v
 
+      - name: Test MIT Supercloud replay and placement
+        working-directory: .
+        run: python -m unittest discover -s benchmarks/mit_supercloud -v
+
       - name: Check tracked files remain unchanged
         run: git diff --exit-code --stat HEAD
