@@ -1,0 +1,2682 @@
+{
+  "protocol": "https://github.com/narongdetpyou-ux/adaptive-nervous-system/issues/61",
+  "base": "c78a2cc75639ea41aac42d3a9cb6e5bb05512228",
+  "stage": "confirmation",
+  "simulation": true,
+  "candidate": "no_repeat",
+  "metadata": {
+    "reference_commit": "9c860cadc7d67eada74287a29d0e74ee32cd1487",
+    "checkout_commit": "b202d10ca99f119752e4771da877c270df306720",
+    "trial_sources_dirty": false,
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "source_sha256": {
+      "benchmarks/mosaic_runner/cpu_gpu_tradeoff/khamq_mosaic_trial.py": "f9511ca81d9ff2b9d84d2c103f62160c72a4b853fa5b0f8a6b662165a7b53896",
+      "benchmarks/mosaic_runner/cpu_gpu_tradeoff/khamq_mosaic_policies.py": "3541c734e5ec3e1c227e691b72d72015ebf3c9eed12d8a9fff035772ee6df821",
+      "docs/protocols/ANS_CPU_GPU_TRADEOFF_PROTOCOL_TH.md": "44fce3abf6a7e29c7945bc84597e9727f2273362026d9df9546f695af7a3bb70",
+      "benchmarks/mosaic_runner/heterogeneous_replay/replay.py": "a52aceb4cfa36161d77b449512ad0cc9afc498183ae31a03eebaf14da50f91a8",
+      "benchmarks/mosaic_runner/heterogeneous_replay/protocol.json": "113d11068943d4ccb3b2232081d6c667a353535bdcdf17797d4d9a1c710e3a21",
+      "benchmarks/mosaic_runner/heterogeneous_replay/cpu_calibration.json": "aba33701dd7d32c492cc27309a79fdb6a767c9eaaef9523f7879aed52aa77e28",
+      "benchmarks/mosaic_runner/cpu_gpu_tradeoff/buffer_gate_policy.py": "3eb62bca9ade8e63bb1353f6228f9cb9e2e9441bb67c9e83629fd87aac3188c6",
+      "benchmarks/mosaic_runner/cpu_gpu_tradeoff/buffer_gate_trial.py": "d4fcbdd24e669bb910dc478288d963d57c42fd846d54348ded0d89c065e598f9",
+      "benchmarks/mosaic_runner/cpu_gpu_tradeoff/evaluate.py": "b4dc2f2795dcfab0d4732057de38cda40b019c1054526bce6c9f144e5f095f25",
+      "benchmarks/mosaic_runner/cpu_gpu_tradeoff/scheduler.py": "68d299aec9c8bff889486acecd1bc8a30ca688032aac406589dc413b6e621b32",
+      "benchmarks/mosaic_runner/cpu_gpu_tradeoff/workload.py": "920b0b0e95682d74e85a25303c9874c209206c38fc5c9eb3778cc912afb8c4da",
+      "benchmarks/mosaic_runner/cpu_gpu_tradeoff/freeze.json": "76218f24689e9eba7bca47809c71e45ef8099031bdc0893ebeb10549a363315f",
+      "benchmarks/mosaic_runner/cpu_gpu_tradeoff/holdout.json": "b7ec354ff37e5e6b4afbf5cd706043e133f92e2e3c1f0903a29e2c37701813a7",
+      "benchmarks/mosaic_runner/cpu_gpu_tradeoff/khamq_switch.py": "b530fe58a6605476628f2fb5a60f6934c440d57755feff412ad699f802591d97",
+      "benchmarks/mosaic_runner/cpu_gpu_tradeoff/khamq_switch_trial.py": "23111acb0df68d8e67c00a97d99b7e2bc99fd1b94578d8bbe7c120eff6136ea9",
+      "benchmarks/mosaic_runner/cpu_gpu_tradeoff/cpu_remaining_audit.py": "92cf6a7230608f5e0c5977fee1d117c3897c0978b9772aa151643008a8a6eb53",
+      "benchmarks/mosaic_runner/cpu_gpu_tradeoff/khamq_repeat.py": "eddae0ec8a17b4dcef115b88617afa0da9a8c6297663f853705a264bb90f016a",
+      "benchmarks/mosaic_runner/cpu_gpu_tradeoff/khamq_repeat_trial.py": "3e72e7c945b4bb09813485083f4391516ffb29acd68b0dad6f620f68ba7c9623"
+    },
+    "full_policy_commit": "694bfcadcd17868f154f658f91ff5e706fd9a714",
+    "baseline_commit": "24ed93b786057978a0c86ccb0f05ec08e6e5a55d",
+    "development_seeds": {
+      "normal_seed": 202612060401,
+      "burst_seed": 202612060402,
+      "fault_seed": 202612060403
+    },
+    "settings": {
+      "p1-d0.50-a0.65": {
+        "preparations": 1,
+        "max_delay_s": 0.5,
+        "stop_age_s": 0.65
+      },
+      "p1-d0.50-a3.00": {
+        "preparations": 1,
+        "max_delay_s": 0.5,
+        "stop_age_s": 3.0
+      },
+      "p1-d1.00-a0.65": {
+        "preparations": 1,
+        "max_delay_s": 1.0,
+        "stop_age_s": 0.65
+      },
+      "p1-d1.00-a3.00": {
+        "preparations": 1,
+        "max_delay_s": 1.0,
+        "stop_age_s": 3.0
+      },
+      "p2-d0.50-a0.65": {
+        "preparations": 2,
+        "max_delay_s": 0.5,
+        "stop_age_s": 0.65
+      },
+      "p2-d0.50-a3.00": {
+        "preparations": 2,
+        "max_delay_s": 0.5,
+        "stop_age_s": 3.0
+      },
+      "p2-d1.00-a0.65": {
+        "preparations": 2,
+        "max_delay_s": 1.0,
+        "stop_age_s": 0.65
+      },
+      "p2-d1.00-a3.00": {
+        "preparations": 2,
+        "max_delay_s": 1.0,
+        "stop_age_s": 3.0
+      }
+    },
+    "command": "python -B benchmarks/mosaic_runner/cpu_gpu_tradeoff/khamq_confirm.py --seed-pack $PACK --seed-sha256 564247787df57a308654fe0e7fa8ee2ddf24fb5525fe7937bb1e741d77443fc3 --expected-commit b202d10ca99f119752e4771da877c270df306720 --output $OUT",
+    "frozen_input_digest": "183abb6f9257c352624ee473ee0b03300c0d025833f44a855f2c539b9a4874ec",
+    "runner_sha256": "d6390b82deea27250494a9cf4a217a31800731d568a92ece23d34d7a501e6729",
+    "seed_pack": {
+      "burst_seed": 10244922476821286072,
+      "fault_seed": 12214348160567962939,
+      "normal_seed": 4717243266587113117,
+      "pack": "khamq-pr60-confirmation"
+    },
+    "seed_commitment_sha256": "564247787df57a308654fe0e7fa8ee2ddf24fb5525fe7937bb1e741d77443fc3"
+  },
+  "results": {
+    "khamq-pr60-confirmation": {
+      "gates": {
+        "no_priority": {
+          "decision": "FAIL",
+          "nominal": {
+            "normal": {
+              "metrics": {
+                "reference": {
+                  "cpu_n": 240,
+                  "gpu_eligible_n": 240,
+                  "products": 1425,
+                  "cpu_deadline_misses": 0,
+                  "cpu_p95": 3.2223470954015694,
+                  "gpu_p99": 4.063204211667877,
+                  "gpu_on_time": 240,
+                  "cpu_seconds_per_image": 0.5291100028247365,
+                  "peaks": {
+                    "host_bytes": 223591168,
+                    "vram_bytes": 133693440,
+                    "staged_bytes": 59834368,
+                    "staged_jobs": 4
+                  },
+                  "priority_preparations": 0
+                },
+                "guarded": {
+                  "cpu_n": 240,
+                  "gpu_eligible_n": 240,
+                  "products": 1425,
+                  "cpu_deadline_misses": 0,
+                  "cpu_p95": 3.2766514127464688,
+                  "gpu_p99": 4.024103987937441,
+                  "gpu_on_time": 240,
+                  "cpu_seconds_per_image": 0.5320678975615787,
+                  "peaks": {
+                    "host_bytes": 229771840,
+                    "vram_bytes": 133169152,
+                    "staged_bytes": 59834368,
+                    "staged_jobs": 4
+                  },
+                  "priority_preparations": 0
+                }
+              },
+              "differences": {
+                "cpu_p95_change": 0.05430431734489938,
+                "cpu_seconds_per_image_change_fraction": 0.005590320956041284,
+                "gpu_p99_gain": 0.039100223730435424,
+                "gpu_on_time_change": 0
+              },
+              "checks": {
+                "simulation_completed_without_leaks": true,
+                "memory_budgets": true,
+                "cpu_deadline": true,
+                "cpu_p95": true,
+                "cpu_cost": true
+              }
+            },
+            "burst": {
+              "metrics": {
+                "reference": {
+                  "cpu_n": 240,
+                  "gpu_eligible_n": 240,
+                  "products": 1419,
+                  "cpu_deadline_misses": 0,
+                  "cpu_p95": 3.7275032466544986,
+                  "gpu_p99": 12.11412241919535,
+                  "gpu_on_time": 240,
+                  "cpu_seconds_per_image": 0.5360175029460885,
+                  "peaks": {
+                    "host_bytes": 232500160,
+                    "vram_bytes": 134217728,
+                    "staged_bytes": 66846720,
+                    "staged_jobs": 7
+                  },
+                  "priority_preparations": 0
+                },
+                "guarded": {
+                  "cpu_n": 240,
+                  "gpu_eligible_n": 240,
+                  "products": 1419,
+                  "cpu_deadline_misses": 0,
+                  "cpu_p95": 3.603413703738881,
+                  "gpu_p99": 11.937478996490754,
+                  "gpu_on_time": 240,
+                  "cpu_seconds_per_image": 0.5389456213393231,
+                  "peaks": {
+                    "host_bytes": 233936000,
+                    "vram_bytes": 134217728,
+                    "staged_bytes": 66846720,
+                    "staged_jobs": 7
+                  },
+                  "priority_preparations": 0
+                }
+              },
+              "differences": {
+                "cpu_p95_change": -0.12408954291561747,
+                "cpu_seconds_per_image_change_fraction": 0.00546272906601164,
+                "gpu_p99_gain": 0.176643422704597,
+                "gpu_on_time_change": 0
+              },
+              "checks": {
+                "simulation_completed_without_leaks": true,
+                "memory_budgets": true,
+                "cpu_deadline": true,
+                "cpu_p95": true,
+                "cpu_cost": true,
+                "gpu_p99_gain": false,
+                "gpu_on_time": true
+              }
+            }
+          },
+          "fault": {
+            "blocks": 8,
+            "checks": {
+              "release_after_fault": true,
+              "gpu_resumed": true,
+              "outage_exercised": true
+            },
+            "cpu_only_starts_during_fault": 64,
+            "gpu_extra_delay_p95": 4.826402295390901
+          },
+          "within_caps_all_runs": true
+        },
+        "full": {
+          "decision": "PASS",
+          "nominal": {
+            "normal": {
+              "metrics": {
+                "reference": {
+                  "cpu_n": 240,
+                  "gpu_eligible_n": 240,
+                  "products": 1425,
+                  "cpu_deadline_misses": 0,
+                  "cpu_p95": 3.2223470954015694,
+                  "gpu_p99": 4.063204211667877,
+                  "gpu_on_time": 240,
+                  "cpu_seconds_per_image": 0.5291100028247365,
+                  "peaks": {
+                    "host_bytes": 223591168,
+                    "vram_bytes": 133693440,
+                    "staged_bytes": 59834368,
+                    "staged_jobs": 4
+                  },
+                  "priority_preparations": 0
+                },
+                "guarded": {
+                  "cpu_n": 240,
+                  "gpu_eligible_n": 240,
+                  "products": 1425,
+                  "cpu_deadline_misses": 0,
+                  "cpu_p95": 3.277529400429802,
+                  "gpu_p99": 4.024103987937441,
+                  "gpu_on_time": 240,
+                  "cpu_seconds_per_image": 0.5320678975615787,
+                  "peaks": {
+                    "host_bytes": 229771840,
+                    "vram_bytes": 133169152,
+                    "staged_bytes": 59834368,
+                    "staged_jobs": 4
+                  },
+                  "priority_preparations": 8
+                }
+              },
+              "differences": {
+                "cpu_p95_change": 0.05518230502823274,
+                "cpu_seconds_per_image_change_fraction": 0.005590320956041284,
+                "gpu_p99_gain": 0.039100223730435424,
+                "gpu_on_time_change": 0
+              },
+              "checks": {
+                "simulation_completed_without_leaks": true,
+                "memory_budgets": true,
+                "cpu_deadline": true,
+                "cpu_p95": true,
+                "cpu_cost": true
+              }
+            },
+            "burst": {
+              "metrics": {
+                "reference": {
+                  "cpu_n": 240,
+                  "gpu_eligible_n": 240,
+                  "products": 1419,
+                  "cpu_deadline_misses": 0,
+                  "cpu_p95": 3.7275032466544986,
+                  "gpu_p99": 12.11412241919535,
+                  "gpu_on_time": 240,
+                  "cpu_seconds_per_image": 0.5360175029460885,
+                  "peaks": {
+                    "host_bytes": 232500160,
+                    "vram_bytes": 134217728,
+                    "staged_bytes": 66846720,
+                    "staged_jobs": 7
+                  },
+                  "priority_preparations": 0
+                },
+                "guarded": {
+                  "cpu_n": 240,
+                  "gpu_eligible_n": 240,
+                  "products": 1419,
+                  "cpu_deadline_misses": 0,
+                  "cpu_p95": 4.016830620594018,
+                  "gpu_p99": 10.857908718845074,
+                  "gpu_on_time": 240,
+                  "cpu_seconds_per_image": 0.538945621339323,
+                  "peaks": {
+                    "host_bytes": 229267840,
+                    "vram_bytes": 134217728,
+                    "staged_bytes": 66846720,
+                    "staged_jobs": 7
+                  },
+                  "priority_preparations": 93
+                }
+              },
+              "differences": {
+                "cpu_p95_change": 0.289327373939519,
+                "cpu_seconds_per_image_change_fraction": 0.005462729066011418,
+                "gpu_p99_gain": 1.2562137003502762,
+                "gpu_on_time_change": 0
+              },
+              "checks": {
+                "simulation_completed_without_leaks": true,
+                "memory_budgets": true,
+                "cpu_deadline": true,
+                "cpu_p95": true,
+                "cpu_cost": true,
+                "gpu_p99_gain": true,
+                "gpu_on_time": true
+              }
+            }
+          },
+          "fault": {
+            "blocks": 8,
+            "checks": {
+              "release_after_fault": true,
+              "gpu_resumed": true,
+              "outage_exercised": true
+            },
+            "cpu_only_starts_during_fault": 64,
+            "gpu_extra_delay_p95": 4.883526522031695
+          },
+          "within_caps_all_runs": true
+        },
+        "p2-d1.00-a3.00": {
+          "decision": "FAIL",
+          "nominal": {
+            "normal": {
+              "metrics": {
+                "reference": {
+                  "cpu_n": 240,
+                  "gpu_eligible_n": 240,
+                  "products": 1425,
+                  "cpu_deadline_misses": 0,
+                  "cpu_p95": 3.2223470954015694,
+                  "gpu_p99": 4.063204211667877,
+                  "gpu_on_time": 240,
+                  "cpu_seconds_per_image": 0.5291100028247365,
+                  "peaks": {
+                    "host_bytes": 223591168,
+                    "vram_bytes": 133693440,
+                    "staged_bytes": 59834368,
+                    "staged_jobs": 4
+                  },
+                  "priority_preparations": 0
+                },
+                "guarded": {
+                  "cpu_n": 240,
+                  "gpu_eligible_n": 240,
+                  "products": 1425,
+                  "cpu_deadline_misses": 0,
+                  "cpu_p95": 3.2766514127464688,
+                  "gpu_p99": 4.024103987937441,
+                  "gpu_on_time": 240,
+                  "cpu_seconds_per_image": 0.5320678975615787,
+                  "peaks": {
+                    "host_bytes": 229771840,
+                    "vram_bytes": 133169152,
+                    "staged_bytes": 59834368,
+                    "staged_jobs": 4
+                  },
+                  "priority_preparations": 2
+                }
+              },
+              "differences": {
+                "cpu_p95_change": 0.05430431734489938,
+                "cpu_seconds_per_image_change_fraction": 0.005590320956041284,
+                "gpu_p99_gain": 0.039100223730435424,
+                "gpu_on_time_change": 0
+              },
+              "checks": {
+                "simulation_completed_without_leaks": true,
+                "memory_budgets": true,
+                "cpu_deadline": true,
+                "cpu_p95": true,
+                "cpu_cost": true
+              }
+            },
+            "burst": {
+              "metrics": {
+                "reference": {
+                  "cpu_n": 240,
+                  "gpu_eligible_n": 240,
+                  "products": 1419,
+                  "cpu_deadline_misses": 0,
+                  "cpu_p95": 3.7275032466544986,
+                  "gpu_p99": 12.11412241919535,
+                  "gpu_on_time": 240,
+                  "cpu_seconds_per_image": 0.5360175029460885,
+                  "peaks": {
+                    "host_bytes": 232500160,
+                    "vram_bytes": 134217728,
+                    "staged_bytes": 66846720,
+                    "staged_jobs": 7
+                  },
+                  "priority_preparations": 0
+                },
+                "guarded": {
+                  "cpu_n": 240,
+                  "gpu_eligible_n": 240,
+                  "products": 1419,
+                  "cpu_deadline_misses": 0,
+                  "cpu_p95": 3.9432748874235264,
+                  "gpu_p99": 11.414604373213416,
+                  "gpu_on_time": 240,
+                  "cpu_seconds_per_image": 0.538945621339323,
+                  "peaks": {
+                    "host_bytes": 229004224,
+                    "vram_bytes": 134021120,
+                    "staged_bytes": 66846720,
+                    "staged_jobs": 7
+                  },
+                  "priority_preparations": 58
+                }
+              },
+              "differences": {
+                "cpu_p95_change": 0.21577164076902777,
+                "cpu_seconds_per_image_change_fraction": 0.005462729066011418,
+                "gpu_p99_gain": 0.6995180459819341,
+                "gpu_on_time_change": 0
+              },
+              "checks": {
+                "simulation_completed_without_leaks": true,
+                "memory_budgets": true,
+                "cpu_deadline": true,
+                "cpu_p95": true,
+                "cpu_cost": true,
+                "gpu_p99_gain": false,
+                "gpu_on_time": true
+              }
+            }
+          },
+          "fault": {
+            "blocks": 8,
+            "checks": {
+              "release_after_fault": true,
+              "gpu_resumed": true,
+              "outage_exercised": true
+            },
+            "cpu_only_starts_during_fault": 64,
+            "gpu_extra_delay_p95": 4.8488902810265815
+          },
+          "within_caps_all_runs": true
+        },
+        "no_repeat": {
+          "decision": "FAIL",
+          "nominal": {
+            "normal": {
+              "metrics": {
+                "reference": {
+                  "cpu_n": 240,
+                  "gpu_eligible_n": 240,
+                  "products": 1425,
+                  "cpu_deadline_misses": 0,
+                  "cpu_p95": 3.2223470954015694,
+                  "gpu_p99": 4.063204211667877,
+                  "gpu_on_time": 240,
+                  "cpu_seconds_per_image": 0.5291100028247365,
+                  "peaks": {
+                    "host_bytes": 223591168,
+                    "vram_bytes": 133693440,
+                    "staged_bytes": 59834368,
+                    "staged_jobs": 4
+                  },
+                  "priority_preparations": 0
+                },
+                "guarded": {
+                  "cpu_n": 240,
+                  "gpu_eligible_n": 240,
+                  "products": 1425,
+                  "cpu_deadline_misses": 0,
+                  "cpu_p95": 3.277529400429802,
+                  "gpu_p99": 4.024103987937441,
+                  "gpu_on_time": 240,
+                  "cpu_seconds_per_image": 0.5320678975615787,
+                  "peaks": {
+                    "host_bytes": 229771840,
+                    "vram_bytes": 133169152,
+                    "staged_bytes": 59834368,
+                    "staged_jobs": 4
+                  },
+                  "priority_preparations": 6
+                }
+              },
+              "differences": {
+                "cpu_p95_change": 0.05518230502823274,
+                "cpu_seconds_per_image_change_fraction": 0.005590320956041284,
+                "gpu_p99_gain": 0.039100223730435424,
+                "gpu_on_time_change": 0
+              },
+              "checks": {
+                "simulation_completed_without_leaks": true,
+                "memory_budgets": true,
+                "cpu_deadline": true,
+                "cpu_p95": true,
+                "cpu_cost": true
+              }
+            },
+            "burst": {
+              "metrics": {
+                "reference": {
+                  "cpu_n": 240,
+                  "gpu_eligible_n": 240,
+                  "products": 1419,
+                  "cpu_deadline_misses": 0,
+                  "cpu_p95": 3.7275032466544986,
+                  "gpu_p99": 12.11412241919535,
+                  "gpu_on_time": 240,
+                  "cpu_seconds_per_image": 0.5360175029460885,
+                  "peaks": {
+                    "host_bytes": 232500160,
+                    "vram_bytes": 134217728,
+                    "staged_bytes": 66846720,
+                    "staged_jobs": 7
+                  },
+                  "priority_preparations": 0
+                },
+                "guarded": {
+                  "cpu_n": 240,
+                  "gpu_eligible_n": 240,
+                  "products": 1419,
+                  "cpu_deadline_misses": 0,
+                  "cpu_p95": 3.9670375506869133,
+                  "gpu_p99": 11.238358931228575,
+                  "gpu_on_time": 240,
+                  "cpu_seconds_per_image": 0.538945621339323,
+                  "peaks": {
+                    "host_bytes": 233936000,
+                    "vram_bytes": 134217728,
+                    "staged_bytes": 66846720,
+                    "staged_jobs": 7
+                  },
+                  "priority_preparations": 64
+                }
+              },
+              "differences": {
+                "cpu_p95_change": 0.2395343040324147,
+                "cpu_seconds_per_image_change_fraction": 0.005462729066011418,
+                "gpu_p99_gain": 0.8757634879667755,
+                "gpu_on_time_change": 0
+              },
+              "checks": {
+                "simulation_completed_without_leaks": true,
+                "memory_budgets": true,
+                "cpu_deadline": true,
+                "cpu_p95": true,
+                "cpu_cost": true,
+                "gpu_p99_gain": false,
+                "gpu_on_time": true
+              }
+            }
+          },
+          "fault": {
+            "blocks": 8,
+            "checks": {
+              "release_after_fault": true,
+              "gpu_resumed": true,
+              "outage_exercised": true
+            },
+            "cpu_only_starts_during_fault": 64,
+            "gpu_extra_delay_p95": 4.862597387898565
+          },
+          "within_caps_all_runs": true
+        }
+      },
+      "budgets": {
+        "host_bytes": 268435456,
+        "vram_bytes": 134217728,
+        "staged_bytes": 67108864,
+        "staged_jobs": 8
+      },
+      "regimes": {
+        "normal": {
+          "cpu_first": {
+            "metrics": {
+              "cpu_n": 240,
+              "gpu_eligible_n": 240,
+              "products": 1425,
+              "cpu_deadline_misses": 0,
+              "cpu_p95": 3.2223470954015694,
+              "gpu_p99": 4.063204211667877,
+              "gpu_on_time": 240,
+              "cpu_seconds_per_image": 0.5291100028247365,
+              "peaks": {
+                "host_bytes": 223591168,
+                "vram_bytes": 133693440,
+                "staged_bytes": 59834368,
+                "staged_jobs": 4
+              },
+              "priority_preparations": 0
+            },
+            "within_caps": true,
+            "gpu_gap_total_s": 5.521056148438088,
+            "waits": {
+              "gpu_eligible_requests": 240,
+              "gpu_eligible_requests_waiting": 239,
+              "waiting_fraction": 0.9958333333333333,
+              "phase_group_waits": {
+                "cpu": {
+                  "groups": 0,
+                  "waiting": 0,
+                  "p95_s": null
+                },
+                "prepare": {
+                  "groups": 603,
+                  "waiting": 185,
+                  "p95_s": 0.6416585246447783
+                },
+                "upload": {
+                  "groups": 603,
+                  "waiting": 43,
+                  "p95_s": 0.006367843629970683
+                },
+                "gpu": {
+                  "groups": 603,
+                  "waiting": 553,
+                  "p95_s": 2.034990473418707
+                },
+                "download": {
+                  "groups": 603,
+                  "waiting": 18,
+                  "p95_s": 0.0
+                },
+                "publish": {
+                  "groups": 603,
+                  "waiting": 238,
+                  "p95_s": 0.32254341723296837
+                }
+              }
+            }
+          },
+          "no_priority": {
+            "metrics": {
+              "cpu_n": 240,
+              "gpu_eligible_n": 240,
+              "products": 1425,
+              "cpu_deadline_misses": 0,
+              "cpu_p95": 3.2766514127464688,
+              "gpu_p99": 4.024103987937441,
+              "gpu_on_time": 240,
+              "cpu_seconds_per_image": 0.5320678975615787,
+              "peaks": {
+                "host_bytes": 229771840,
+                "vram_bytes": 133169152,
+                "staged_bytes": 59834368,
+                "staged_jobs": 4
+              },
+              "priority_preparations": 0
+            },
+            "within_caps": true,
+            "gpu_gap_total_s": 5.523807111425463,
+            "waits": {
+              "gpu_eligible_requests": 240,
+              "gpu_eligible_requests_waiting": 239,
+              "waiting_fraction": 0.9958333333333333,
+              "phase_group_waits": {
+                "cpu": {
+                  "groups": 0,
+                  "waiting": 0,
+                  "p95_s": null
+                },
+                "prepare": {
+                  "groups": 603,
+                  "waiting": 191,
+                  "p95_s": 0.6783947669575718
+                },
+                "upload": {
+                  "groups": 603,
+                  "waiting": 35,
+                  "p95_s": 0.002028212313234156
+                },
+                "gpu": {
+                  "groups": 603,
+                  "waiting": 553,
+                  "p95_s": 2.52303095406935
+                },
+                "download": {
+                  "groups": 603,
+                  "waiting": 17,
+                  "p95_s": 0.0
+                },
+                "publish": {
+                  "groups": 603,
+                  "waiting": 240,
+                  "p95_s": 0.33420221099310476
+                }
+              }
+            }
+          },
+          "full": {
+            "metrics": {
+              "cpu_n": 240,
+              "gpu_eligible_n": 240,
+              "products": 1425,
+              "cpu_deadline_misses": 0,
+              "cpu_p95": 3.277529400429802,
+              "gpu_p99": 4.024103987937441,
+              "gpu_on_time": 240,
+              "cpu_seconds_per_image": 0.5320678975615787,
+              "peaks": {
+                "host_bytes": 229771840,
+                "vram_bytes": 133169152,
+                "staged_bytes": 59834368,
+                "staged_jobs": 4
+              },
+              "priority_preparations": 8
+            },
+            "within_caps": true,
+            "gpu_gap_total_s": 5.23881631599936,
+            "waits": {
+              "gpu_eligible_requests": 240,
+              "gpu_eligible_requests_waiting": 239,
+              "waiting_fraction": 0.9958333333333333,
+              "phase_group_waits": {
+                "cpu": {
+                  "groups": 0,
+                  "waiting": 0,
+                  "p95_s": null
+                },
+                "prepare": {
+                  "groups": 603,
+                  "waiting": 193,
+                  "p95_s": 0.6361775302028904
+                },
+                "upload": {
+                  "groups": 603,
+                  "waiting": 40,
+                  "p95_s": 0.004062754441899003
+                },
+                "gpu": {
+                  "groups": 603,
+                  "waiting": 551,
+                  "p95_s": 2.519098251501427
+                },
+                "download": {
+                  "groups": 603,
+                  "waiting": 18,
+                  "p95_s": 0.0
+                },
+                "publish": {
+                  "groups": 603,
+                  "waiting": 239,
+                  "p95_s": 0.33513839375612137
+                }
+              }
+            }
+          },
+          "p2-d1.00-a3.00": {
+            "metrics": {
+              "cpu_n": 240,
+              "gpu_eligible_n": 240,
+              "products": 1425,
+              "cpu_deadline_misses": 0,
+              "cpu_p95": 3.2766514127464688,
+              "gpu_p99": 4.024103987937441,
+              "gpu_on_time": 240,
+              "cpu_seconds_per_image": 0.5320678975615787,
+              "peaks": {
+                "host_bytes": 229771840,
+                "vram_bytes": 133169152,
+                "staged_bytes": 59834368,
+                "staged_jobs": 4
+              },
+              "priority_preparations": 2
+            },
+            "within_caps": true,
+            "gpu_gap_total_s": 5.5449438301754626,
+            "waits": {
+              "gpu_eligible_requests": 240,
+              "gpu_eligible_requests_waiting": 239,
+              "waiting_fraction": 0.9958333333333333,
+              "phase_group_waits": {
+                "cpu": {
+                  "groups": 0,
+                  "waiting": 0,
+                  "p95_s": null
+                },
+                "prepare": {
+                  "groups": 603,
+                  "waiting": 194,
+                  "p95_s": 0.6746291193735874
+                },
+                "upload": {
+                  "groups": 603,
+                  "waiting": 38,
+                  "p95_s": 0.002088598842450738
+                },
+                "gpu": {
+                  "groups": 603,
+                  "waiting": 552,
+                  "p95_s": 2.52303095406935
+                },
+                "download": {
+                  "groups": 603,
+                  "waiting": 18,
+                  "p95_s": 0.0
+                },
+                "publish": {
+                  "groups": 603,
+                  "waiting": 240,
+                  "p95_s": 0.33513839375612137
+                }
+              }
+            }
+          },
+          "no_repeat": {
+            "metrics": {
+              "cpu_n": 240,
+              "gpu_eligible_n": 240,
+              "products": 1425,
+              "cpu_deadline_misses": 0,
+              "cpu_p95": 3.277529400429802,
+              "gpu_p99": 4.024103987937441,
+              "gpu_on_time": 240,
+              "cpu_seconds_per_image": 0.5320678975615787,
+              "peaks": {
+                "host_bytes": 229771840,
+                "vram_bytes": 133169152,
+                "staged_bytes": 59834368,
+                "staged_jobs": 4
+              },
+              "priority_preparations": 6
+            },
+            "within_caps": true,
+            "gpu_gap_total_s": 5.165226603100305,
+            "waits": {
+              "gpu_eligible_requests": 240,
+              "gpu_eligible_requests_waiting": 239,
+              "waiting_fraction": 0.9958333333333333,
+              "phase_group_waits": {
+                "cpu": {
+                  "groups": 0,
+                  "waiting": 0,
+                  "p95_s": null
+                },
+                "prepare": {
+                  "groups": 603,
+                  "waiting": 194,
+                  "p95_s": 0.6366729249809555
+                },
+                "upload": {
+                  "groups": 603,
+                  "waiting": 39,
+                  "p95_s": 0.004062754441899003
+                },
+                "gpu": {
+                  "groups": 603,
+                  "waiting": 549,
+                  "p95_s": 2.52303095406935
+                },
+                "download": {
+                  "groups": 603,
+                  "waiting": 19,
+                  "p95_s": 0.0
+                },
+                "publish": {
+                  "groups": 603,
+                  "waiting": 240,
+                  "p95_s": 0.33420221099310476
+                }
+              }
+            }
+          }
+        },
+        "burst": {
+          "cpu_first": {
+            "metrics": {
+              "cpu_n": 240,
+              "gpu_eligible_n": 240,
+              "products": 1419,
+              "cpu_deadline_misses": 0,
+              "cpu_p95": 3.7275032466544986,
+              "gpu_p99": 12.11412241919535,
+              "gpu_on_time": 240,
+              "cpu_seconds_per_image": 0.5360175029460885,
+              "peaks": {
+                "host_bytes": 232500160,
+                "vram_bytes": 134217728,
+                "staged_bytes": 66846720,
+                "staged_jobs": 7
+              },
+              "priority_preparations": 0
+            },
+            "within_caps": true,
+            "gpu_gap_total_s": 38.42732181508028,
+            "waits": {
+              "gpu_eligible_requests": 240,
+              "gpu_eligible_requests_waiting": 240,
+              "waiting_fraction": 1.0,
+              "phase_group_waits": {
+                "cpu": {
+                  "groups": 0,
+                  "waiting": 0,
+                  "p95_s": null
+                },
+                "prepare": {
+                  "groups": 591,
+                  "waiting": 508,
+                  "p95_s": 5.9057696533076
+                },
+                "upload": {
+                  "groups": 591,
+                  "waiting": 126,
+                  "p95_s": 1.3710910834725833
+                },
+                "gpu": {
+                  "groups": 591,
+                  "waiting": 525,
+                  "p95_s": 3.0911844187968596
+                },
+                "download": {
+                  "groups": 591,
+                  "waiting": 14,
+                  "p95_s": 0.0
+                },
+                "publish": {
+                  "groups": 591,
+                  "waiting": 275,
+                  "p95_s": 0.5072328866945572
+                }
+              }
+            }
+          },
+          "no_priority": {
+            "metrics": {
+              "cpu_n": 240,
+              "gpu_eligible_n": 240,
+              "products": 1419,
+              "cpu_deadline_misses": 0,
+              "cpu_p95": 3.603413703738881,
+              "gpu_p99": 11.937478996490754,
+              "gpu_on_time": 240,
+              "cpu_seconds_per_image": 0.5389456213393231,
+              "peaks": {
+                "host_bytes": 233936000,
+                "vram_bytes": 134217728,
+                "staged_bytes": 66846720,
+                "staged_jobs": 7
+              },
+              "priority_preparations": 0
+            },
+            "within_caps": true,
+            "gpu_gap_total_s": 42.0316229112738,
+            "waits": {
+              "gpu_eligible_requests": 240,
+              "gpu_eligible_requests_waiting": 240,
+              "waiting_fraction": 1.0,
+              "phase_group_waits": {
+                "cpu": {
+                  "groups": 0,
+                  "waiting": 0,
+                  "p95_s": null
+                },
+                "prepare": {
+                  "groups": 591,
+                  "waiting": 510,
+                  "p95_s": 5.931621294570785
+                },
+                "upload": {
+                  "groups": 591,
+                  "waiting": 119,
+                  "p95_s": 1.043581070336793
+                },
+                "gpu": {
+                  "groups": 591,
+                  "waiting": 528,
+                  "p95_s": 4.467455938622489
+                },
+                "download": {
+                  "groups": 591,
+                  "waiting": 12,
+                  "p95_s": 0.0
+                },
+                "publish": {
+                  "groups": 591,
+                  "waiting": 257,
+                  "p95_s": 0.5036901794222133
+                }
+              }
+            }
+          },
+          "full": {
+            "metrics": {
+              "cpu_n": 240,
+              "gpu_eligible_n": 240,
+              "products": 1419,
+              "cpu_deadline_misses": 0,
+              "cpu_p95": 4.016830620594018,
+              "gpu_p99": 10.857908718845074,
+              "gpu_on_time": 240,
+              "cpu_seconds_per_image": 0.538945621339323,
+              "peaks": {
+                "host_bytes": 229267840,
+                "vram_bytes": 134217728,
+                "staged_bytes": 66846720,
+                "staged_jobs": 7
+              },
+              "priority_preparations": 93
+            },
+            "within_caps": true,
+            "gpu_gap_total_s": 21.356725175292105,
+            "waits": {
+              "gpu_eligible_requests": 240,
+              "gpu_eligible_requests_waiting": 240,
+              "waiting_fraction": 1.0,
+              "phase_group_waits": {
+                "cpu": {
+                  "groups": 0,
+                  "waiting": 0,
+                  "p95_s": null
+                },
+                "prepare": {
+                  "groups": 591,
+                  "waiting": 510,
+                  "p95_s": 5.833676872691536
+                },
+                "upload": {
+                  "groups": 591,
+                  "waiting": 79,
+                  "p95_s": 0.37860333744454744
+                },
+                "gpu": {
+                  "groups": 591,
+                  "waiting": 503,
+                  "p95_s": 3.531543988677057
+                },
+                "download": {
+                  "groups": 591,
+                  "waiting": 11,
+                  "p95_s": 0.0
+                },
+                "publish": {
+                  "groups": 591,
+                  "waiting": 334,
+                  "p95_s": 0.5557758562785176
+                }
+              }
+            }
+          },
+          "p2-d1.00-a3.00": {
+            "metrics": {
+              "cpu_n": 240,
+              "gpu_eligible_n": 240,
+              "products": 1419,
+              "cpu_deadline_misses": 0,
+              "cpu_p95": 3.9432748874235264,
+              "gpu_p99": 11.414604373213416,
+              "gpu_on_time": 240,
+              "cpu_seconds_per_image": 0.538945621339323,
+              "peaks": {
+                "host_bytes": 229004224,
+                "vram_bytes": 134021120,
+                "staged_bytes": 66846720,
+                "staged_jobs": 7
+              },
+              "priority_preparations": 58
+            },
+            "within_caps": true,
+            "gpu_gap_total_s": 28.090127293051808,
+            "waits": {
+              "gpu_eligible_requests": 240,
+              "gpu_eligible_requests_waiting": 240,
+              "waiting_fraction": 1.0,
+              "phase_group_waits": {
+                "cpu": {
+                  "groups": 0,
+                  "waiting": 0,
+                  "p95_s": null
+                },
+                "prepare": {
+                  "groups": 591,
+                  "waiting": 510,
+                  "p95_s": 5.8696238330453046
+                },
+                "upload": {
+                  "groups": 591,
+                  "waiting": 88,
+                  "p95_s": 0.41598993355265135
+                },
+                "gpu": {
+                  "groups": 591,
+                  "waiting": 501,
+                  "p95_s": 3.854343049326005
+                },
+                "download": {
+                  "groups": 591,
+                  "waiting": 11,
+                  "p95_s": 0.0
+                },
+                "publish": {
+                  "groups": 591,
+                  "waiting": 311,
+                  "p95_s": 0.5299539954902404
+                }
+              }
+            }
+          },
+          "no_repeat": {
+            "metrics": {
+              "cpu_n": 240,
+              "gpu_eligible_n": 240,
+              "products": 1419,
+              "cpu_deadline_misses": 0,
+              "cpu_p95": 3.9670375506869133,
+              "gpu_p99": 11.238358931228575,
+              "gpu_on_time": 240,
+              "cpu_seconds_per_image": 0.538945621339323,
+              "peaks": {
+                "host_bytes": 233936000,
+                "vram_bytes": 134217728,
+                "staged_bytes": 66846720,
+                "staged_jobs": 7
+              },
+              "priority_preparations": 64
+            },
+            "within_caps": true,
+            "gpu_gap_total_s": 26.189040526996727,
+            "waits": {
+              "gpu_eligible_requests": 240,
+              "gpu_eligible_requests_waiting": 240,
+              "waiting_fraction": 1.0,
+              "phase_group_waits": {
+                "cpu": {
+                  "groups": 0,
+                  "waiting": 0,
+                  "p95_s": null
+                },
+                "prepare": {
+                  "groups": 591,
+                  "waiting": 510,
+                  "p95_s": 5.8050473203498525
+                },
+                "upload": {
+                  "groups": 591,
+                  "waiting": 88,
+                  "p95_s": 0.4732032268609636
+                },
+                "gpu": {
+                  "groups": 591,
+                  "waiting": 494,
+                  "p95_s": 3.7931033906720453
+                },
+                "download": {
+                  "groups": 591,
+                  "waiting": 13,
+                  "p95_s": 0.0
+                },
+                "publish": {
+                  "groups": 591,
+                  "waiting": 319,
+                  "p95_s": 0.5367119242538407
+                }
+              }
+            }
+          }
+        },
+        "fault": {
+          "cpu_first": {
+            "metrics": {
+              "cpu_n": 80,
+              "gpu_eligible_n": 80,
+              "products": 480,
+              "cpu_deadline_misses": 0,
+              "cpu_p95": 3.377842924220696,
+              "gpu_p99": 14.801266084858408,
+              "gpu_on_time": 80,
+              "cpu_seconds_per_image": 0.5426400105421876,
+              "peaks": {
+                "host_bytes": 224238720,
+                "vram_bytes": 134152192,
+                "staged_bytes": 67043328,
+                "staged_jobs": 8
+              },
+              "priority_preparations": 0
+            },
+            "within_caps": true,
+            "gpu_gap_total_s": 38.567866191248044,
+            "waits": {
+              "gpu_eligible_requests": 80,
+              "gpu_eligible_requests_waiting": 80,
+              "waiting_fraction": 1.0,
+              "phase_group_waits": {
+                "cpu": {
+                  "groups": 0,
+                  "waiting": 0,
+                  "p95_s": null
+                },
+                "prepare": {
+                  "groups": 203,
+                  "waiting": 175,
+                  "p95_s": 8.051623348994141
+                },
+                "upload": {
+                  "groups": 203,
+                  "waiting": 112,
+                  "p95_s": 4.683111066158132
+                },
+                "gpu": {
+                  "groups": 203,
+                  "waiting": 194,
+                  "p95_s": 5.216619239414719
+                },
+                "download": {
+                  "groups": 203,
+                  "waiting": 0,
+                  "p95_s": 0.0
+                },
+                "publish": {
+                  "groups": 203,
+                  "waiting": 29,
+                  "p95_s": 0.11195717995643768
+                }
+              }
+            }
+          },
+          "no_priority": {
+            "metrics": {
+              "cpu_n": 80,
+              "gpu_eligible_n": 80,
+              "products": 480,
+              "cpu_deadline_misses": 0,
+              "cpu_p95": 3.344476066319131,
+              "gpu_p99": 14.536443963737314,
+              "gpu_on_time": 80,
+              "cpu_seconds_per_image": 0.5455879272088541,
+              "peaks": {
+                "host_bytes": 232934720,
+                "vram_bytes": 134217728,
+                "staged_bytes": 67043328,
+                "staged_jobs": 8
+              },
+              "priority_preparations": 0
+            },
+            "within_caps": true,
+            "gpu_gap_total_s": 38.43746365181364,
+            "waits": {
+              "gpu_eligible_requests": 80,
+              "gpu_eligible_requests_waiting": 80,
+              "waiting_fraction": 1.0,
+              "phase_group_waits": {
+                "cpu": {
+                  "groups": 0,
+                  "waiting": 0,
+                  "p95_s": null
+                },
+                "prepare": {
+                  "groups": 203,
+                  "waiting": 175,
+                  "p95_s": 7.167851910300413
+                },
+                "upload": {
+                  "groups": 203,
+                  "waiting": 90,
+                  "p95_s": 4.678506587368694
+                },
+                "gpu": {
+                  "groups": 203,
+                  "waiting": 194,
+                  "p95_s": 6.7461570437842635
+                },
+                "download": {
+                  "groups": 203,
+                  "waiting": 2,
+                  "p95_s": 0.0
+                },
+                "publish": {
+                  "groups": 203,
+                  "waiting": 27,
+                  "p95_s": 0.11287593858191566
+                }
+              }
+            }
+          },
+          "full": {
+            "metrics": {
+              "cpu_n": 80,
+              "gpu_eligible_n": 80,
+              "products": 480,
+              "cpu_deadline_misses": 0,
+              "cpu_p95": 3.344476066319131,
+              "gpu_p99": 14.536443963737314,
+              "gpu_on_time": 80,
+              "cpu_seconds_per_image": 0.5455879272088541,
+              "peaks": {
+                "host_bytes": 232934720,
+                "vram_bytes": 134217728,
+                "staged_bytes": 67043328,
+                "staged_jobs": 8
+              },
+              "priority_preparations": 1
+            },
+            "within_caps": true,
+            "gpu_gap_total_s": 38.43746365181364,
+            "waits": {
+              "gpu_eligible_requests": 80,
+              "gpu_eligible_requests_waiting": 80,
+              "waiting_fraction": 1.0,
+              "phase_group_waits": {
+                "cpu": {
+                  "groups": 0,
+                  "waiting": 0,
+                  "p95_s": null
+                },
+                "prepare": {
+                  "groups": 203,
+                  "waiting": 175,
+                  "p95_s": 7.167851910300413
+                },
+                "upload": {
+                  "groups": 203,
+                  "waiting": 90,
+                  "p95_s": 4.678506587368694
+                },
+                "gpu": {
+                  "groups": 203,
+                  "waiting": 194,
+                  "p95_s": 6.7461570437842635
+                },
+                "download": {
+                  "groups": 203,
+                  "waiting": 2,
+                  "p95_s": 0.0
+                },
+                "publish": {
+                  "groups": 203,
+                  "waiting": 27,
+                  "p95_s": 0.11287593858191566
+                }
+              }
+            }
+          },
+          "p2-d1.00-a3.00": {
+            "metrics": {
+              "cpu_n": 80,
+              "gpu_eligible_n": 80,
+              "products": 480,
+              "cpu_deadline_misses": 0,
+              "cpu_p95": 3.344476066319131,
+              "gpu_p99": 14.536443963737314,
+              "gpu_on_time": 80,
+              "cpu_seconds_per_image": 0.5455879272088541,
+              "peaks": {
+                "host_bytes": 232934720,
+                "vram_bytes": 134217728,
+                "staged_bytes": 67043328,
+                "staged_jobs": 8
+              },
+              "priority_preparations": 0
+            },
+            "within_caps": true,
+            "gpu_gap_total_s": 38.43746365181364,
+            "waits": {
+              "gpu_eligible_requests": 80,
+              "gpu_eligible_requests_waiting": 80,
+              "waiting_fraction": 1.0,
+              "phase_group_waits": {
+                "cpu": {
+                  "groups": 0,
+                  "waiting": 0,
+                  "p95_s": null
+                },
+                "prepare": {
+                  "groups": 203,
+                  "waiting": 175,
+                  "p95_s": 7.167851910300413
+                },
+                "upload": {
+                  "groups": 203,
+                  "waiting": 90,
+                  "p95_s": 4.678506587368694
+                },
+                "gpu": {
+                  "groups": 203,
+                  "waiting": 194,
+                  "p95_s": 6.7461570437842635
+                },
+                "download": {
+                  "groups": 203,
+                  "waiting": 2,
+                  "p95_s": 0.0
+                },
+                "publish": {
+                  "groups": 203,
+                  "waiting": 27,
+                  "p95_s": 0.11287593858191566
+                }
+              }
+            }
+          },
+          "no_repeat": {
+            "metrics": {
+              "cpu_n": 80,
+              "gpu_eligible_n": 80,
+              "products": 480,
+              "cpu_deadline_misses": 0,
+              "cpu_p95": 3.344476066319131,
+              "gpu_p99": 14.536443963737314,
+              "gpu_on_time": 80,
+              "cpu_seconds_per_image": 0.5455879272088541,
+              "peaks": {
+                "host_bytes": 232934720,
+                "vram_bytes": 134217728,
+                "staged_bytes": 67043328,
+                "staged_jobs": 8
+              },
+              "priority_preparations": 1
+            },
+            "within_caps": true,
+            "gpu_gap_total_s": 38.43746365181364,
+            "waits": {
+              "gpu_eligible_requests": 80,
+              "gpu_eligible_requests_waiting": 80,
+              "waiting_fraction": 1.0,
+              "phase_group_waits": {
+                "cpu": {
+                  "groups": 0,
+                  "waiting": 0,
+                  "p95_s": null
+                },
+                "prepare": {
+                  "groups": 203,
+                  "waiting": 175,
+                  "p95_s": 7.167851910300413
+                },
+                "upload": {
+                  "groups": 203,
+                  "waiting": 90,
+                  "p95_s": 4.678506587368694
+                },
+                "gpu": {
+                  "groups": 203,
+                  "waiting": 194,
+                  "p95_s": 6.7461570437842635
+                },
+                "download": {
+                  "groups": 203,
+                  "waiting": 2,
+                  "p95_s": 0.0
+                },
+                "publish": {
+                  "groups": 203,
+                  "waiting": 27,
+                  "p95_s": 0.11287593858191566
+                }
+              }
+            }
+          }
+        }
+      },
+      "sensitivity": {
+        "bootstrap_seed": 261207,
+        "draws": 2000,
+        "queues": 24,
+        "gpu_p99_gain_s": [
+          0.48053271782712237,
+          1.19771766601135
+        ],
+        "cpu_p95_change_s": [
+          -0.02043763574567725,
+          0.5705887224554204
+        ]
+      },
+      "exploration": {
+        "original-64mib": {
+          "budgets": {
+            "host_bytes": 268435456,
+            "vram_bytes": 134217728,
+            "staged_bytes": 67108864,
+            "staged_jobs": 8
+          },
+          "arms": {
+            "cpu_first": {
+              "metrics": {
+                "cpu_n": 240,
+                "gpu_eligible_n": 240,
+                "products": 1419,
+                "cpu_deadline_misses": 0,
+                "cpu_p95": 3.7275032466544986,
+                "gpu_p99": 12.11412241919535,
+                "gpu_on_time": 240,
+                "cpu_seconds_per_image": 0.5360175029460885,
+                "peaks": {
+                  "host_bytes": 232500160,
+                  "vram_bytes": 134217728,
+                  "staged_bytes": 66846720,
+                  "staged_jobs": 7
+                },
+                "priority_preparations": 0
+              },
+              "within_caps": true,
+              "gpu_gap_total_s": 38.42732181508028,
+              "waits": {
+                "gpu_eligible_requests": 240,
+                "gpu_eligible_requests_waiting": 240,
+                "waiting_fraction": 1.0,
+                "phase_group_waits": {
+                  "cpu": {
+                    "groups": 0,
+                    "waiting": 0,
+                    "p95_s": null
+                  },
+                  "prepare": {
+                    "groups": 591,
+                    "waiting": 508,
+                    "p95_s": 5.9057696533076
+                  },
+                  "upload": {
+                    "groups": 591,
+                    "waiting": 126,
+                    "p95_s": 1.3710910834725833
+                  },
+                  "gpu": {
+                    "groups": 591,
+                    "waiting": 525,
+                    "p95_s": 3.0911844187968596
+                  },
+                  "download": {
+                    "groups": 591,
+                    "waiting": 14,
+                    "p95_s": 0.0
+                  },
+                  "publish": {
+                    "groups": 591,
+                    "waiting": 275,
+                    "p95_s": 0.5072328866945572
+                  }
+                }
+              }
+            },
+            "no_priority": {
+              "metrics": {
+                "cpu_n": 240,
+                "gpu_eligible_n": 240,
+                "products": 1419,
+                "cpu_deadline_misses": 0,
+                "cpu_p95": 3.603413703738881,
+                "gpu_p99": 11.937478996490754,
+                "gpu_on_time": 240,
+                "cpu_seconds_per_image": 0.5389456213393231,
+                "peaks": {
+                  "host_bytes": 233936000,
+                  "vram_bytes": 134217728,
+                  "staged_bytes": 66846720,
+                  "staged_jobs": 7
+                },
+                "priority_preparations": 0
+              },
+              "within_caps": true,
+              "gpu_gap_total_s": 42.0316229112738,
+              "waits": {
+                "gpu_eligible_requests": 240,
+                "gpu_eligible_requests_waiting": 240,
+                "waiting_fraction": 1.0,
+                "phase_group_waits": {
+                  "cpu": {
+                    "groups": 0,
+                    "waiting": 0,
+                    "p95_s": null
+                  },
+                  "prepare": {
+                    "groups": 591,
+                    "waiting": 510,
+                    "p95_s": 5.931621294570785
+                  },
+                  "upload": {
+                    "groups": 591,
+                    "waiting": 119,
+                    "p95_s": 1.043581070336793
+                  },
+                  "gpu": {
+                    "groups": 591,
+                    "waiting": 528,
+                    "p95_s": 4.467455938622489
+                  },
+                  "download": {
+                    "groups": 591,
+                    "waiting": 12,
+                    "p95_s": 0.0
+                  },
+                  "publish": {
+                    "groups": 591,
+                    "waiting": 257,
+                    "p95_s": 0.5036901794222133
+                  }
+                }
+              }
+            },
+            "full": {
+              "metrics": {
+                "cpu_n": 240,
+                "gpu_eligible_n": 240,
+                "products": 1419,
+                "cpu_deadline_misses": 0,
+                "cpu_p95": 4.016830620594018,
+                "gpu_p99": 10.857908718845074,
+                "gpu_on_time": 240,
+                "cpu_seconds_per_image": 0.538945621339323,
+                "peaks": {
+                  "host_bytes": 229267840,
+                  "vram_bytes": 134217728,
+                  "staged_bytes": 66846720,
+                  "staged_jobs": 7
+                },
+                "priority_preparations": 93
+              },
+              "within_caps": true,
+              "gpu_gap_total_s": 21.356725175292105,
+              "waits": {
+                "gpu_eligible_requests": 240,
+                "gpu_eligible_requests_waiting": 240,
+                "waiting_fraction": 1.0,
+                "phase_group_waits": {
+                  "cpu": {
+                    "groups": 0,
+                    "waiting": 0,
+                    "p95_s": null
+                  },
+                  "prepare": {
+                    "groups": 591,
+                    "waiting": 510,
+                    "p95_s": 5.833676872691536
+                  },
+                  "upload": {
+                    "groups": 591,
+                    "waiting": 79,
+                    "p95_s": 0.37860333744454744
+                  },
+                  "gpu": {
+                    "groups": 591,
+                    "waiting": 503,
+                    "p95_s": 3.531543988677057
+                  },
+                  "download": {
+                    "groups": 591,
+                    "waiting": 11,
+                    "p95_s": 0.0
+                  },
+                  "publish": {
+                    "groups": 591,
+                    "waiting": 334,
+                    "p95_s": 0.5557758562785176
+                  }
+                }
+              }
+            },
+            "p2-d1.00-a3.00": {
+              "metrics": {
+                "cpu_n": 240,
+                "gpu_eligible_n": 240,
+                "products": 1419,
+                "cpu_deadline_misses": 0,
+                "cpu_p95": 3.9432748874235264,
+                "gpu_p99": 11.414604373213416,
+                "gpu_on_time": 240,
+                "cpu_seconds_per_image": 0.538945621339323,
+                "peaks": {
+                  "host_bytes": 229004224,
+                  "vram_bytes": 134021120,
+                  "staged_bytes": 66846720,
+                  "staged_jobs": 7
+                },
+                "priority_preparations": 58
+              },
+              "within_caps": true,
+              "gpu_gap_total_s": 28.090127293051808,
+              "waits": {
+                "gpu_eligible_requests": 240,
+                "gpu_eligible_requests_waiting": 240,
+                "waiting_fraction": 1.0,
+                "phase_group_waits": {
+                  "cpu": {
+                    "groups": 0,
+                    "waiting": 0,
+                    "p95_s": null
+                  },
+                  "prepare": {
+                    "groups": 591,
+                    "waiting": 510,
+                    "p95_s": 5.8696238330453046
+                  },
+                  "upload": {
+                    "groups": 591,
+                    "waiting": 88,
+                    "p95_s": 0.41598993355265135
+                  },
+                  "gpu": {
+                    "groups": 591,
+                    "waiting": 501,
+                    "p95_s": 3.854343049326005
+                  },
+                  "download": {
+                    "groups": 591,
+                    "waiting": 11,
+                    "p95_s": 0.0
+                  },
+                  "publish": {
+                    "groups": 591,
+                    "waiting": 311,
+                    "p95_s": 0.5299539954902404
+                  }
+                }
+              }
+            },
+            "no_repeat": {
+              "metrics": {
+                "cpu_n": 240,
+                "gpu_eligible_n": 240,
+                "products": 1419,
+                "cpu_deadline_misses": 0,
+                "cpu_p95": 3.9670375506869133,
+                "gpu_p99": 11.238358931228575,
+                "gpu_on_time": 240,
+                "cpu_seconds_per_image": 0.538945621339323,
+                "peaks": {
+                  "host_bytes": 233936000,
+                  "vram_bytes": 134217728,
+                  "staged_bytes": 66846720,
+                  "staged_jobs": 7
+                },
+                "priority_preparations": 64
+              },
+              "within_caps": true,
+              "gpu_gap_total_s": 26.189040526996727,
+              "waits": {
+                "gpu_eligible_requests": 240,
+                "gpu_eligible_requests_waiting": 240,
+                "waiting_fraction": 1.0,
+                "phase_group_waits": {
+                  "cpu": {
+                    "groups": 0,
+                    "waiting": 0,
+                    "p95_s": null
+                  },
+                  "prepare": {
+                    "groups": 591,
+                    "waiting": 510,
+                    "p95_s": 5.8050473203498525
+                  },
+                  "upload": {
+                    "groups": 591,
+                    "waiting": 88,
+                    "p95_s": 0.4732032268609636
+                  },
+                  "gpu": {
+                    "groups": 591,
+                    "waiting": 494,
+                    "p95_s": 3.7931033906720453
+                  },
+                  "download": {
+                    "groups": 591,
+                    "waiting": 13,
+                    "p95_s": 0.0
+                  },
+                  "publish": {
+                    "groups": 591,
+                    "waiting": 319,
+                    "p95_s": 0.5367119242538407
+                  }
+                }
+              }
+            }
+          }
+        },
+        "original-32mib": {
+          "budgets": {
+            "host_bytes": 268435456,
+            "vram_bytes": 134217728,
+            "staged_bytes": 33554432,
+            "staged_jobs": 8
+          },
+          "arms": {
+            "cpu_first": {
+              "metrics": {
+                "cpu_n": 240,
+                "gpu_eligible_n": 240,
+                "products": 1419,
+                "cpu_deadline_misses": 0,
+                "cpu_p95": 3.744541887521015,
+                "gpu_p99": 12.241291350108625,
+                "gpu_on_time": 240,
+                "cpu_seconds_per_image": 0.5360175029460884,
+                "peaks": {
+                  "host_bytes": 206135744,
+                  "vram_bytes": 134217728,
+                  "staged_bytes": 33554432,
+                  "staged_jobs": 4
+                },
+                "priority_preparations": 0
+              },
+              "within_caps": true,
+              "gpu_gap_total_s": 44.08918577840058,
+              "waits": {
+                "gpu_eligible_requests": 240,
+                "gpu_eligible_requests_waiting": 240,
+                "waiting_fraction": 1.0,
+                "phase_group_waits": {
+                  "cpu": {
+                    "groups": 0,
+                    "waiting": 0,
+                    "p95_s": null
+                  },
+                  "prepare": {
+                    "groups": 591,
+                    "waiting": 513,
+                    "p95_s": 6.988447380567413
+                  },
+                  "upload": {
+                    "groups": 591,
+                    "waiting": 66,
+                    "p95_s": 0.16611850745171886
+                  },
+                  "gpu": {
+                    "groups": 591,
+                    "waiting": 517,
+                    "p95_s": 2.9373976107986817
+                  },
+                  "download": {
+                    "groups": 591,
+                    "waiting": 16,
+                    "p95_s": 0.0
+                  },
+                  "publish": {
+                    "groups": 591,
+                    "waiting": 232,
+                    "p95_s": 0.4215143299772901
+                  }
+                }
+              }
+            },
+            "no_priority": {
+              "metrics": {
+                "cpu_n": 240,
+                "gpu_eligible_n": 240,
+                "products": 1419,
+                "cpu_deadline_misses": 0,
+                "cpu_p95": 3.628605510508868,
+                "gpu_p99": 12.048891337392124,
+                "gpu_on_time": 240,
+                "cpu_seconds_per_image": 0.5389456213393231,
+                "peaks": {
+                  "host_bytes": 207184320,
+                  "vram_bytes": 133103616,
+                  "staged_bytes": 33554432,
+                  "staged_jobs": 5
+                },
+                "priority_preparations": 0
+              },
+              "within_caps": true,
+              "gpu_gap_total_s": 44.04956494229215,
+              "waits": {
+                "gpu_eligible_requests": 240,
+                "gpu_eligible_requests_waiting": 240,
+                "waiting_fraction": 1.0,
+                "phase_group_waits": {
+                  "cpu": {
+                    "groups": 0,
+                    "waiting": 0,
+                    "p95_s": null
+                  },
+                  "prepare": {
+                    "groups": 591,
+                    "waiting": 513,
+                    "p95_s": 6.920395971468675
+                  },
+                  "upload": {
+                    "groups": 591,
+                    "waiting": 72,
+                    "p95_s": 0.11949385841831228
+                  },
+                  "gpu": {
+                    "groups": 591,
+                    "waiting": 529,
+                    "p95_s": 4.917290437289584
+                  },
+                  "download": {
+                    "groups": 591,
+                    "waiting": 14,
+                    "p95_s": 0.0
+                  },
+                  "publish": {
+                    "groups": 591,
+                    "waiting": 248,
+                    "p95_s": 0.4348960415851295
+                  }
+                }
+              }
+            },
+            "full": {
+              "metrics": {
+                "cpu_n": 240,
+                "gpu_eligible_n": 240,
+                "products": 1419,
+                "cpu_deadline_misses": 0,
+                "cpu_p95": 4.189690057857288,
+                "gpu_p99": 10.820204491725441,
+                "gpu_on_time": 240,
+                "cpu_seconds_per_image": 0.538945621339323,
+                "peaks": {
+                  "host_bytes": 207184320,
+                  "vram_bytes": 133693440,
+                  "staged_bytes": 33554432,
+                  "staged_jobs": 5
+                },
+                "priority_preparations": 105
+              },
+              "within_caps": true,
+              "gpu_gap_total_s": 21.815327277804254,
+              "waits": {
+                "gpu_eligible_requests": 240,
+                "gpu_eligible_requests_waiting": 240,
+                "waiting_fraction": 1.0,
+                "phase_group_waits": {
+                  "cpu": {
+                    "groups": 0,
+                    "waiting": 0,
+                    "p95_s": null
+                  },
+                  "prepare": {
+                    "groups": 591,
+                    "waiting": 513,
+                    "p95_s": 6.474930858692726
+                  },
+                  "upload": {
+                    "groups": 591,
+                    "waiting": 45,
+                    "p95_s": 0.011193515260971232
+                  },
+                  "gpu": {
+                    "groups": 591,
+                    "waiting": 500,
+                    "p95_s": 3.8689640598162827
+                  },
+                  "download": {
+                    "groups": 591,
+                    "waiting": 12,
+                    "p95_s": 0.0
+                  },
+                  "publish": {
+                    "groups": 591,
+                    "waiting": 324,
+                    "p95_s": 0.5103845950187123
+                  }
+                }
+              }
+            },
+            "p2-d1.00-a3.00": {
+              "metrics": {
+                "cpu_n": 240,
+                "gpu_eligible_n": 240,
+                "products": 1419,
+                "cpu_deadline_misses": 0,
+                "cpu_p95": 3.9500614806307164,
+                "gpu_p99": 11.335521662599202,
+                "gpu_on_time": 240,
+                "cpu_seconds_per_image": 0.5389456213393231,
+                "peaks": {
+                  "host_bytes": 207184320,
+                  "vram_bytes": 133693440,
+                  "staged_bytes": 33554432,
+                  "staged_jobs": 5
+                },
+                "priority_preparations": 62
+              },
+              "within_caps": true,
+              "gpu_gap_total_s": 30.085113820024166,
+              "waits": {
+                "gpu_eligible_requests": 240,
+                "gpu_eligible_requests_waiting": 240,
+                "waiting_fraction": 1.0,
+                "phase_group_waits": {
+                  "cpu": {
+                    "groups": 0,
+                    "waiting": 0,
+                    "p95_s": null
+                  },
+                  "prepare": {
+                    "groups": 591,
+                    "waiting": 513,
+                    "p95_s": 6.488576243065705
+                  },
+                  "upload": {
+                    "groups": 591,
+                    "waiting": 54,
+                    "p95_s": 0.01292583418767368
+                  },
+                  "gpu": {
+                    "groups": 591,
+                    "waiting": 493,
+                    "p95_s": 4.344155120659371
+                  },
+                  "download": {
+                    "groups": 591,
+                    "waiting": 9,
+                    "p95_s": 0.0
+                  },
+                  "publish": {
+                    "groups": 591,
+                    "waiting": 293,
+                    "p95_s": 0.49000373290758614
+                  }
+                }
+              }
+            },
+            "no_repeat": {
+              "metrics": {
+                "cpu_n": 240,
+                "gpu_eligible_n": 240,
+                "products": 1419,
+                "cpu_deadline_misses": 0,
+                "cpu_p95": 4.064574849891554,
+                "gpu_p99": 11.266108944008403,
+                "gpu_on_time": 240,
+                "cpu_seconds_per_image": 0.538945621339323,
+                "peaks": {
+                  "host_bytes": 207184320,
+                  "vram_bytes": 133693440,
+                  "staged_bytes": 33554432,
+                  "staged_jobs": 4
+                },
+                "priority_preparations": 64
+              },
+              "within_caps": true,
+              "gpu_gap_total_s": 28.217487784882856,
+              "waits": {
+                "gpu_eligible_requests": 240,
+                "gpu_eligible_requests_waiting": 240,
+                "waiting_fraction": 1.0,
+                "phase_group_waits": {
+                  "cpu": {
+                    "groups": 0,
+                    "waiting": 0,
+                    "p95_s": null
+                  },
+                  "prepare": {
+                    "groups": 591,
+                    "waiting": 513,
+                    "p95_s": 6.392031689899986
+                  },
+                  "upload": {
+                    "groups": 591,
+                    "waiting": 45,
+                    "p95_s": 0.011918328607870343
+                  },
+                  "gpu": {
+                    "groups": 591,
+                    "waiting": 487,
+                    "p95_s": 4.120252272348324
+                  },
+                  "download": {
+                    "groups": 591,
+                    "waiting": 13,
+                    "p95_s": 0.0
+                  },
+                  "publish": {
+                    "groups": 591,
+                    "waiting": 297,
+                    "p95_s": 0.48292176431774614
+                  }
+                }
+              }
+            }
+          }
+        },
+        "compressed-64mib": {
+          "budgets": {
+            "host_bytes": 268435456,
+            "vram_bytes": 134217728,
+            "staged_bytes": 67108864,
+            "staged_jobs": 8
+          },
+          "arms": {
+            "cpu_first": {
+              "metrics": {
+                "cpu_n": 240,
+                "gpu_eligible_n": 240,
+                "products": 1419,
+                "cpu_deadline_misses": 0,
+                "cpu_p95": 4.952036304820686,
+                "gpu_p99": 14.669238155264717,
+                "gpu_on_time": 240,
+                "cpu_seconds_per_image": 0.5360175029460884,
+                "peaks": {
+                  "host_bytes": 234460800,
+                  "vram_bytes": 134152192,
+                  "staged_bytes": 67108864,
+                  "staged_jobs": 6
+                },
+                "priority_preparations": 0
+              },
+              "within_caps": true,
+              "gpu_gap_total_s": 61.20489209234607,
+              "waits": {
+                "gpu_eligible_requests": 240,
+                "gpu_eligible_requests_waiting": 240,
+                "waiting_fraction": 1.0,
+                "phase_group_waits": {
+                  "cpu": {
+                    "groups": 0,
+                    "waiting": 0,
+                    "p95_s": null
+                  },
+                  "prepare": {
+                    "groups": 591,
+                    "waiting": 519,
+                    "p95_s": 7.976088036617811
+                  },
+                  "upload": {
+                    "groups": 591,
+                    "waiting": 176,
+                    "p95_s": 2.091732046753024
+                  },
+                  "gpu": {
+                    "groups": 591,
+                    "waiting": 499,
+                    "p95_s": 2.939381056804458
+                  },
+                  "download": {
+                    "groups": 591,
+                    "waiting": 11,
+                    "p95_s": 0.0
+                  },
+                  "publish": {
+                    "groups": 591,
+                    "waiting": 222,
+                    "p95_s": 0.5876915948430068
+                  }
+                }
+              }
+            },
+            "no_priority": {
+              "metrics": {
+                "cpu_n": 240,
+                "gpu_eligible_n": 240,
+                "products": 1419,
+                "cpu_deadline_misses": 0,
+                "cpu_p95": 4.584668136198606,
+                "gpu_p99": 14.667572135293044,
+                "gpu_on_time": 240,
+                "cpu_seconds_per_image": 0.5389456213393231,
+                "peaks": {
+                  "host_bytes": 230403008,
+                  "vram_bytes": 134217728,
+                  "staged_bytes": 67108864,
+                  "staged_jobs": 5
+                },
+                "priority_preparations": 0
+              },
+              "within_caps": true,
+              "gpu_gap_total_s": 66.98025127418062,
+              "waits": {
+                "gpu_eligible_requests": 240,
+                "gpu_eligible_requests_waiting": 240,
+                "waiting_fraction": 1.0,
+                "phase_group_waits": {
+                  "cpu": {
+                    "groups": 0,
+                    "waiting": 0,
+                    "p95_s": null
+                  },
+                  "prepare": {
+                    "groups": 591,
+                    "waiting": 519,
+                    "p95_s": 7.786706056439689
+                  },
+                  "upload": {
+                    "groups": 591,
+                    "waiting": 159,
+                    "p95_s": 1.6044436347498916
+                  },
+                  "gpu": {
+                    "groups": 591,
+                    "waiting": 513,
+                    "p95_s": 6.176831914460775
+                  },
+                  "download": {
+                    "groups": 591,
+                    "waiting": 9,
+                    "p95_s": 0.0
+                  },
+                  "publish": {
+                    "groups": 591,
+                    "waiting": 189,
+                    "p95_s": 0.527600128499166
+                  }
+                }
+              }
+            },
+            "full": {
+              "metrics": {
+                "cpu_n": 240,
+                "gpu_eligible_n": 240,
+                "products": 1419,
+                "cpu_deadline_misses": 0,
+                "cpu_p95": 5.403782189001193,
+                "gpu_p99": 13.487851738398994,
+                "gpu_on_time": 240,
+                "cpu_seconds_per_image": 0.5389456213393231,
+                "peaks": {
+                  "host_bytes": 229545088,
+                  "vram_bytes": 133890048,
+                  "staged_bytes": 67043328,
+                  "staged_jobs": 5
+                },
+                "priority_preparations": 169
+              },
+              "within_caps": true,
+              "gpu_gap_total_s": 35.99496587782905,
+              "waits": {
+                "gpu_eligible_requests": 240,
+                "gpu_eligible_requests_waiting": 240,
+                "waiting_fraction": 1.0,
+                "phase_group_waits": {
+                  "cpu": {
+                    "groups": 0,
+                    "waiting": 0,
+                    "p95_s": null
+                  },
+                  "prepare": {
+                    "groups": 591,
+                    "waiting": 519,
+                    "p95_s": 7.3971562456342586
+                  },
+                  "upload": {
+                    "groups": 591,
+                    "waiting": 113,
+                    "p95_s": 1.025563771026646
+                  },
+                  "gpu": {
+                    "groups": 591,
+                    "waiting": 474,
+                    "p95_s": 4.629297678468626
+                  },
+                  "download": {
+                    "groups": 591,
+                    "waiting": 8,
+                    "p95_s": 0.0
+                  },
+                  "publish": {
+                    "groups": 591,
+                    "waiting": 320,
+                    "p95_s": 0.6948628260716396
+                  }
+                }
+              }
+            },
+            "p2-d1.00-a3.00": {
+              "metrics": {
+                "cpu_n": 240,
+                "gpu_eligible_n": 240,
+                "products": 1419,
+                "cpu_deadline_misses": 0,
+                "cpu_p95": 5.233607572957903,
+                "gpu_p99": 13.826036251116067,
+                "gpu_on_time": 240,
+                "cpu_seconds_per_image": 0.5389456213393231,
+                "peaks": {
+                  "host_bytes": 230005888,
+                  "vram_bytes": 133627904,
+                  "staged_bytes": 66977792,
+                  "staged_jobs": 5
+                },
+                "priority_preparations": 113
+              },
+              "within_caps": true,
+              "gpu_gap_total_s": 45.561913765342595,
+              "waits": {
+                "gpu_eligible_requests": 240,
+                "gpu_eligible_requests_waiting": 240,
+                "waiting_fraction": 1.0,
+                "phase_group_waits": {
+                  "cpu": {
+                    "groups": 0,
+                    "waiting": 0,
+                    "p95_s": null
+                  },
+                  "prepare": {
+                    "groups": 591,
+                    "waiting": 519,
+                    "p95_s": 7.554505872405395
+                  },
+                  "upload": {
+                    "groups": 591,
+                    "waiting": 126,
+                    "p95_s": 1.2117482250490026
+                  },
+                  "gpu": {
+                    "groups": 591,
+                    "waiting": 458,
+                    "p95_s": 5.071107042196734
+                  },
+                  "download": {
+                    "groups": 591,
+                    "waiting": 7,
+                    "p95_s": 0.0
+                  },
+                  "publish": {
+                    "groups": 591,
+                    "waiting": 279,
+                    "p95_s": 0.6070838925515403
+                  }
+                }
+              }
+            },
+            "no_repeat": {
+              "metrics": {
+                "cpu_n": 240,
+                "gpu_eligible_n": 240,
+                "products": 1419,
+                "cpu_deadline_misses": 0,
+                "cpu_p95": 5.128094480394502,
+                "gpu_p99": 13.807290345767976,
+                "gpu_on_time": 240,
+                "cpu_seconds_per_image": 0.5389456213393231,
+                "peaks": {
+                  "host_bytes": 230820416,
+                  "vram_bytes": 134021120,
+                  "staged_bytes": 67108864,
+                  "staged_jobs": 5
+                },
+                "priority_preparations": 112
+              },
+              "within_caps": true,
+              "gpu_gap_total_s": 47.2755139710281,
+              "waits": {
+                "gpu_eligible_requests": 240,
+                "gpu_eligible_requests_waiting": 240,
+                "waiting_fraction": 1.0,
+                "phase_group_waits": {
+                  "cpu": {
+                    "groups": 0,
+                    "waiting": 0,
+                    "p95_s": null
+                  },
+                  "prepare": {
+                    "groups": 591,
+                    "waiting": 519,
+                    "p95_s": 7.519918217296883
+                  },
+                  "upload": {
+                    "groups": 591,
+                    "waiting": 127,
+                    "p95_s": 1.223442065648876
+                  },
+                  "gpu": {
+                    "groups": 591,
+                    "waiting": 455,
+                    "p95_s": 5.144663282167288
+                  },
+                  "download": {
+                    "groups": 591,
+                    "waiting": 7,
+                    "p95_s": 0.0
+                  },
+                  "publish": {
+                    "groups": 591,
+                    "waiting": 271,
+                    "p95_s": 0.636372457402125
+                  }
+                }
+              }
+            }
+          }
+        },
+        "compressed-32mib": {
+          "budgets": {
+            "host_bytes": 268435456,
+            "vram_bytes": 134217728,
+            "staged_bytes": 33554432,
+            "staged_jobs": 8
+          },
+          "arms": {
+            "cpu_first": {
+              "metrics": {
+                "cpu_n": 240,
+                "gpu_eligible_n": 240,
+                "products": 1419,
+                "cpu_deadline_misses": 0,
+                "cpu_p95": 4.945215380868831,
+                "gpu_p99": 14.669238155264717,
+                "gpu_on_time": 240,
+                "cpu_seconds_per_image": 0.5360175029460884,
+                "peaks": {
+                  "host_bytes": 209401344,
+                  "vram_bytes": 134021120,
+                  "staged_bytes": 33554432,
+                  "staged_jobs": 5
+                },
+                "priority_preparations": 0
+              },
+              "within_caps": true,
+              "gpu_gap_total_s": 62.66543071131881,
+              "waits": {
+                "gpu_eligible_requests": 240,
+                "gpu_eligible_requests_waiting": 240,
+                "waiting_fraction": 1.0,
+                "phase_group_waits": {
+                  "cpu": {
+                    "groups": 0,
+                    "waiting": 0,
+                    "p95_s": null
+                  },
+                  "prepare": {
+                    "groups": 591,
+                    "waiting": 523,
+                    "p95_s": 9.444885798743933
+                  },
+                  "upload": {
+                    "groups": 591,
+                    "waiting": 118,
+                    "p95_s": 0.4931249496289305
+                  },
+                  "gpu": {
+                    "groups": 591,
+                    "waiting": 504,
+                    "p95_s": 2.709073945693774
+                  },
+                  "download": {
+                    "groups": 591,
+                    "waiting": 8,
+                    "p95_s": 0.0
+                  },
+                  "publish": {
+                    "groups": 591,
+                    "waiting": 200,
+                    "p95_s": 0.4878874424949765
+                  }
+                }
+              }
+            },
+            "no_priority": {
+              "metrics": {
+                "cpu_n": 240,
+                "gpu_eligible_n": 240,
+                "products": 1419,
+                "cpu_deadline_misses": 0,
+                "cpu_p95": 4.584668136198606,
+                "gpu_p99": 14.690717125298342,
+                "gpu_on_time": 240,
+                "cpu_seconds_per_image": 0.5389456213393231,
+                "peaks": {
+                  "host_bytes": 209401344,
+                  "vram_bytes": 134086656,
+                  "staged_bytes": 33554432,
+                  "staged_jobs": 5
+                },
+                "priority_preparations": 0
+              },
+              "within_caps": true,
+              "gpu_gap_total_s": 68.19692337804621,
+              "waits": {
+                "gpu_eligible_requests": 240,
+                "gpu_eligible_requests_waiting": 240,
+                "waiting_fraction": 1.0,
+                "phase_group_waits": {
+                  "cpu": {
+                    "groups": 0,
+                    "waiting": 0,
+                    "p95_s": null
+                  },
+                  "prepare": {
+                    "groups": 591,
+                    "waiting": 523,
+                    "p95_s": 9.317356739774198
+                  },
+                  "upload": {
+                    "groups": 591,
+                    "waiting": 95,
+                    "p95_s": 0.4199062453527498
+                  },
+                  "gpu": {
+                    "groups": 591,
+                    "waiting": 516,
+                    "p95_s": 6.70067645672607
+                  },
+                  "download": {
+                    "groups": 591,
+                    "waiting": 12,
+                    "p95_s": 0.0
+                  },
+                  "publish": {
+                    "groups": 591,
+                    "waiting": 182,
+                    "p95_s": 0.5264459051867051
+                  }
+                }
+              }
+            },
+            "full": {
+              "metrics": {
+                "cpu_n": 240,
+                "gpu_eligible_n": 240,
+                "products": 1419,
+                "cpu_deadline_misses": 0,
+                "cpu_p95": 5.403782189001193,
+                "gpu_p99": 13.569176881277409,
+                "gpu_on_time": 240,
+                "cpu_seconds_per_image": 0.5389456213393231,
+                "peaks": {
+                  "host_bytes": 220677440,
+                  "vram_bytes": 133955584,
+                  "staged_bytes": 33554432,
+                  "staged_jobs": 4
+                },
+                "priority_preparations": 163
+              },
+              "within_caps": true,
+              "gpu_gap_total_s": 36.77345325084032,
+              "waits": {
+                "gpu_eligible_requests": 240,
+                "gpu_eligible_requests_waiting": 240,
+                "waiting_fraction": 1.0,
+                "phase_group_waits": {
+                  "cpu": {
+                    "groups": 0,
+                    "waiting": 0,
+                    "p95_s": null
+                  },
+                  "prepare": {
+                    "groups": 591,
+                    "waiting": 523,
+                    "p95_s": 8.595936539112362
+                  },
+                  "upload": {
+                    "groups": 591,
+                    "waiting": 55,
+                    "p95_s": 0.0461832105246911
+                  },
+                  "gpu": {
+                    "groups": 591,
+                    "waiting": 466,
+                    "p95_s": 4.444178541077475
+                  },
+                  "download": {
+                    "groups": 591,
+                    "waiting": 13,
+                    "p95_s": 0.0
+                  },
+                  "publish": {
+                    "groups": 591,
+                    "waiting": 292,
+                    "p95_s": 0.6743455486836514
+                  }
+                }
+              }
+            },
+            "p2-d1.00-a3.00": {
+              "metrics": {
+                "cpu_n": 240,
+                "gpu_eligible_n": 240,
+                "products": 1419,
+                "cpu_deadline_misses": 0,
+                "cpu_p95": 5.189576396434465,
+                "gpu_p99": 14.01424661533691,
+                "gpu_on_time": 240,
+                "cpu_seconds_per_image": 0.5389456213393231,
+                "peaks": {
+                  "host_bytes": 209401344,
+                  "vram_bytes": 134086656,
+                  "staged_bytes": 33554432,
+                  "staged_jobs": 5
+                },
+                "priority_preparations": 113
+              },
+              "within_caps": true,
+              "gpu_gap_total_s": 46.82118075445364,
+              "waits": {
+                "gpu_eligible_requests": 240,
+                "gpu_eligible_requests_waiting": 240,
+                "waiting_fraction": 1.0,
+                "phase_group_waits": {
+                  "cpu": {
+                    "groups": 0,
+                    "waiting": 0,
+                    "p95_s": null
+                  },
+                  "prepare": {
+                    "groups": 591,
+                    "waiting": 523,
+                    "p95_s": 8.730228243856644
+                  },
+                  "upload": {
+                    "groups": 591,
+                    "waiting": 66,
+                    "p95_s": 0.18257887599767564
+                  },
+                  "gpu": {
+                    "groups": 591,
+                    "waiting": 461,
+                    "p95_s": 5.131367535286876
+                  },
+                  "download": {
+                    "groups": 591,
+                    "waiting": 10,
+                    "p95_s": 0.0
+                  },
+                  "publish": {
+                    "groups": 591,
+                    "waiting": 262,
+                    "p95_s": 0.5622000774577458
+                  }
+                }
+              }
+            },
+            "no_repeat": {
+              "metrics": {
+                "cpu_n": 240,
+                "gpu_eligible_n": 240,
+                "products": 1419,
+                "cpu_deadline_misses": 0,
+                "cpu_p95": 5.1505853616448904,
+                "gpu_p99": 13.693568091092407,
+                "gpu_on_time": 240,
+                "cpu_seconds_per_image": 0.5389456213393231,
+                "peaks": {
+                  "host_bytes": 209401344,
+                  "vram_bytes": 133693440,
+                  "staged_bytes": 33554432,
+                  "staged_jobs": 4
+                },
+                "priority_preparations": 112
+              },
+              "within_caps": true,
+              "gpu_gap_total_s": 46.62759634768466,
+              "waits": {
+                "gpu_eligible_requests": 240,
+                "gpu_eligible_requests_waiting": 240,
+                "waiting_fraction": 1.0,
+                "phase_group_waits": {
+                  "cpu": {
+                    "groups": 0,
+                    "waiting": 0,
+                    "p95_s": null
+                  },
+                  "prepare": {
+                    "groups": 591,
+                    "waiting": 523,
+                    "p95_s": 8.726145133712444
+                  },
+                  "upload": {
+                    "groups": 591,
+                    "waiting": 66,
+                    "p95_s": 0.18172829907337062
+                  },
+                  "gpu": {
+                    "groups": 591,
+                    "waiting": 452,
+                    "p95_s": 4.8949556353950605
+                  },
+                  "download": {
+                    "groups": 591,
+                    "waiting": 8,
+                    "p95_s": 0.0
+                  },
+                  "publish": {
+                    "groups": 591,
+                    "waiting": 261,
+                    "p95_s": 0.5534424085801729
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "decision": "FAIL",
+  "public_parity": null,
+  "queue_manifests_sha256": "cb93a809823330462725d82452793ff74196981cee2b122413d9d899d2878d6b",
+  "episodes_sha256": "6b98f7bb291023d02dc74916239ce4b7bce55141c305e68d52830d96922acf0f"
+}
