@@ -24,6 +24,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -88,6 +89,49 @@ jobs:
             --reference "$RUNNER_TEMP/buffer-gate/no-repeat" \
             --output "$RUNNER_TEMP/buffer-gate/confirm-readiness"
           cat "$RUNNER_TEMP/buffer-gate/confirm-readiness/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Reproduce the first NoRepeat confirmation on the frozen runner (issue 61)
+        env:
+          FROZEN_SHA: b202d10ca99f119752e4771da877c270df306720
+          PACK_SHA256: 564247787df57a308654fe0e7fa8ee2ddf24fb5525fe7937bb1e741d77443fc3
+        run: |
+          trial=benchmarks/mosaic_runner/cpu_gpu_tradeoff
+          frozen="$RUNNER_TEMP/pr60-frozen"
+          output="$RUNNER_TEMP/buffer-gate/confirm-pr60"
+          # Later pull requests can be more than one commit from this public revision.
+          if ! git cat-file -e "$FROZEN_SHA^{commit}" 2>/dev/null; then
+            git fetch --no-tags --depth=1 origin "$FROZEN_SHA"
+          fi
+          git worktree add --detach "$frozen" "$FROZEN_SHA"
+          python "$frozen/$trial/khamq_confirm.py" \
+            --seed-pack "$GITHUB_WORKSPACE/$trial/validation/pr60/pack.json" \
+            --seed-sha256 "$PACK_SHA256" --expected-commit "$FROZEN_SHA" --output "$output"
+          cat "$output/report.md" >> "$GITHUB_STEP_SUMMARY"
+          python - "$trial/validation/pr60/first.json" "$output" <<'PY'
+          import json
+          import os
+          import sys
+          from hashlib import sha256
+          from pathlib import Path
+
+          first = json.loads(Path(sys.argv[1]).read_bytes())
+          folder = Path(sys.argv[2])
+          replay = json.loads((folder / "result.json").read_bytes())
+          for record in (first, replay):
+              if record["stage"] != "confirmation" or record["candidate"] != "no_repeat":
+                  raise SystemExit("Unexpected confirmation stage or candidate")
+              if record["metadata"]["checkout_commit"] != os.environ["FROZEN_SHA"]:
+                  raise SystemExit("Frozen runner mismatch")
+              if record["metadata"]["seed_commitment_sha256"] != os.environ["PACK_SHA256"]:
+                  raise SystemExit("Seed commitment mismatch")
+          # A reproduced scientific FAIL is a successful evidence check.
+          for key in ("decision", "results", "episodes_sha256", "queue_manifests_sha256"):
+              if replay[key] != first[key]:
+                  raise SystemExit(f"First confirmation mismatch: {key}")
+          for filename, key in (("episodes.json.gz", "episodes_sha256"),
+                                ("queue-manifests.json", "queue_manifests_sha256")):
+              if sha256((folder / filename).read_bytes()).hexdigest() != first[key]:
+                  raise SystemExit(f"Replay artifact mismatch: {filename}")
+          PY
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
         with:
           name: ans-buffer-gate
