@@ -75,6 +75,13 @@ jobs:
             --reference "$RUNNER_TEMP/buffer-gate/switch-development" \
             --output "$RUNNER_TEMP/buffer-gate/cpu-remaining"
           cat "$RUNNER_TEMP/buffer-gate/cpu-remaining/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Test repeat priority at archived decisions and across public queues (issue 59)
+        run: |
+          python benchmarks/mosaic_runner/cpu_gpu_tradeoff/khamq_repeat_trial.py \
+            --reference "$RUNNER_TEMP/buffer-gate/switch-development" \
+            --cpu-reference "$RUNNER_TEMP/buffer-gate/cpu-remaining" \
+            --output "$RUNNER_TEMP/buffer-gate/no-repeat"
+          cat "$RUNNER_TEMP/buffer-gate/no-repeat/report.md" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
         with:
           name: ans-buffer-gate
