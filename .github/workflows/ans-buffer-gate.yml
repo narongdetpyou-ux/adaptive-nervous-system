@@ -82,6 +82,12 @@ jobs:
             --cpu-reference "$RUNNER_TEMP/buffer-gate/cpu-remaining" \
             --output "$RUNNER_TEMP/buffer-gate/no-repeat"
           cat "$RUNNER_TEMP/buffer-gate/no-repeat/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify confirmation runner against both public PR 60 sets (issue 61)
+        run: |
+          python benchmarks/mosaic_runner/cpu_gpu_tradeoff/khamq_confirm.py \
+            --reference "$RUNNER_TEMP/buffer-gate/no-repeat" \
+            --output "$RUNNER_TEMP/buffer-gate/confirm-readiness"
+          cat "$RUNNER_TEMP/buffer-gate/confirm-readiness/report.md" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
         with:
           name: ans-buffer-gate
