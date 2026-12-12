@@ -69,6 +69,12 @@ jobs:
         run: |
           python benchmarks/mosaic_runner/cpu_gpu_tradeoff/khamq_switch_trial.py --output "$RUNNER_TEMP/buffer-gate/switch-development"
           cat "$RUNNER_TEMP/buffer-gate/switch-development/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Audit CPU estimates against the archived issue 54 replay (issue 57)
+        run: |
+          python benchmarks/mosaic_runner/cpu_gpu_tradeoff/cpu_remaining_audit.py \
+            --reference "$RUNNER_TEMP/buffer-gate/switch-development" \
+            --output "$RUNNER_TEMP/buffer-gate/cpu-remaining"
+          cat "$RUNNER_TEMP/buffer-gate/cpu-remaining/report.md" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
         with:
           name: ans-buffer-gate
