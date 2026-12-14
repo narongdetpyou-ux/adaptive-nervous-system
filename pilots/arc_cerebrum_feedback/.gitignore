@@ -1,0 +1,9 @@
+__pycache__/
+raw_dev/
+targets.json
+qa/
+locks/*.json
+!locks/budget.json
+!locks/dev.json
+evidence/part*.jsonl.gz
+evidence/*.log
