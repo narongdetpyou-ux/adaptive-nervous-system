@@ -1,0 +1,402 @@
+[
+ {
+  "id": "o_cc4_max",
+  "family": "O",
+  "length": 2
+ },
+ {
+  "id": "o_cc4_min",
+  "family": "O",
+  "length": 2
+ },
+ {
+  "id": "o_cc8_max",
+  "family": "O",
+  "length": 2
+ },
+ {
+  "id": "o_cc8_min",
+  "family": "O",
+  "length": 2
+ },
+ {
+  "id": "o_blob4_max",
+  "family": "O",
+  "length": 2
+ },
+ {
+  "id": "o_blob4_min",
+  "family": "O",
+  "length": 2
+ },
+ {
+  "id": "o_blob8_max",
+  "family": "O",
+  "length": 2
+ },
+ {
+  "id": "o_blob8_min",
+  "family": "O",
+  "length": 2
+ },
+ {
+  "id": "o_color_max",
+  "family": "O",
+  "length": 2
+ },
+ {
+  "id": "o_color_min",
+  "family": "O",
+  "length": 2
+ },
+ {
+  "id": "o_keep_max",
+  "family": "O",
+  "length": 2
+ },
+ {
+  "id": "o_keep_min",
+  "family": "O",
+  "length": 2
+ },
+ {
+  "id": "o_most",
+  "family": "O",
+  "length": 2
+ },
+ {
+  "id": "o_least",
+  "family": "O",
+  "length": 2
+ },
+ {
+  "id": "o_most_fg",
+  "family": "O",
+  "length": 2
+ },
+ {
+  "id": "o_least_fg",
+  "family": "O",
+  "length": 2
+ },
+ {
+  "id": "o_keep_big",
+  "family": "O",
+  "length": 2
+ },
+ {
+  "id": "o_keep_small",
+  "family": "O",
+  "length": 2
+ },
+ {
+  "id": "o_unique_size",
+  "family": "O",
+  "length": 2
+ },
+ {
+  "id": "o_colorful",
+  "family": "O",
+  "length": 2
+ },
+ {
+  "id": "r_down",
+  "family": "R",
+  "length": 2
+ },
+ {
+  "id": "r_up",
+  "family": "R",
+  "length": 2
+ },
+ {
+  "id": "r_left",
+  "family": "R",
+  "length": 2
+ },
+ {
+  "id": "r_right",
+  "family": "R",
+  "length": 2
+ },
+ {
+  "id": "r_row",
+  "family": "R",
+  "length": 2
+ },
+ {
+  "id": "r_col",
+  "family": "R",
+  "length": 2
+ },
+ {
+  "id": "r_cross",
+  "family": "R",
+  "length": 2
+ },
+ {
+  "id": "r_diag",
+  "family": "R",
+  "length": 2
+ },
+ {
+  "id": "r_holes",
+  "family": "R",
+  "length": 2
+ },
+ {
+  "id": "r_boxes",
+  "family": "R",
+  "length": 2
+ },
+ {
+  "id": "r_or",
+  "family": "R",
+  "length": 2
+ },
+ {
+  "id": "r_and",
+  "family": "R",
+  "length": 2
+ },
+ {
+  "id": "r_xor",
+  "family": "R",
+  "length": 2
+ },
+ {
+  "id": "r_nor",
+  "family": "R",
+  "length": 2
+ },
+ {
+  "id": "r_nand",
+  "family": "R",
+  "length": 2
+ },
+ {
+  "id": "r_xnor",
+  "family": "R",
+  "length": 2
+ },
+ {
+  "id": "r_ab",
+  "family": "R",
+  "length": 2
+ },
+ {
+  "id": "r_ba",
+  "family": "R",
+  "length": 2
+ },
+ {
+  "id": "r_first",
+  "family": "R",
+  "length": 2
+ },
+ {
+  "id": "r_second",
+  "family": "R",
+  "length": 2
+ },
+ {
+  "id": "s_right",
+  "family": "S",
+  "length": 2
+ },
+ {
+  "id": "s_left",
+  "family": "S",
+  "length": 2
+ },
+ {
+  "id": "s_down",
+  "family": "S",
+  "length": 2
+ },
+ {
+  "id": "s_up",
+  "family": "S",
+  "length": 2
+ },
+ {
+  "id": "s_right_join",
+  "family": "S",
+  "length": 2
+ },
+ {
+  "id": "s_left_join",
+  "family": "S",
+  "length": 2
+ },
+ {
+  "id": "s_down_join",
+  "family": "S",
+  "length": 2
+ },
+ {
+  "id": "s_up_join",
+  "family": "S",
+  "length": 2
+ },
+ {
+  "id": "s_rd",
+  "family": "S",
+  "length": 3
+ },
+ {
+  "id": "s_ld",
+  "family": "S",
+  "length": 3
+ },
+ {
+  "id": "s_ru",
+  "family": "S",
+  "length": 3
+ },
+ {
+  "id": "s_lu",
+  "family": "S",
+  "length": 3
+ },
+ {
+  "id": "s_fill_lr",
+  "family": "S",
+  "length": 2
+ },
+ {
+  "id": "s_fill_ud",
+  "family": "S",
+  "length": 2
+ },
+ {
+  "id": "s_fill_rot",
+  "family": "S",
+  "length": 2
+ },
+ {
+  "id": "s_fill_diag",
+  "family": "S",
+  "length": 2
+ },
+ {
+  "id": "s_rot_r",
+  "family": "S",
+  "length": 2
+ },
+ {
+  "id": "s_rot_l",
+  "family": "S",
+  "length": 2
+ },
+ {
+  "id": "s_rot_d",
+  "family": "S",
+  "length": 2
+ },
+ {
+  "id": "s_rot_u",
+  "family": "S",
+  "length": 2
+ },
+ {
+  "id": "p_crop_lr",
+  "family": "P",
+  "length": 2
+ },
+ {
+  "id": "p_crop_ud",
+  "family": "P",
+  "length": 2
+ },
+ {
+  "id": "p_crop_t",
+  "family": "P",
+  "length": 2
+ },
+ {
+  "id": "p_crop_at",
+  "family": "P",
+  "length": 2
+ },
+ {
+  "id": "p_crop_90",
+  "family": "P",
+  "length": 2
+ },
+ {
+  "id": "p_crop_180",
+  "family": "P",
+  "length": 2
+ },
+ {
+  "id": "p_crop_270",
+  "family": "P",
+  "length": 2
+ },
+ {
+  "id": "p_map_lr",
+  "family": "P",
+  "length": 2
+ },
+ {
+  "id": "p_map_ud",
+  "family": "P",
+  "length": 2
+ },
+ {
+  "id": "p_map_t",
+  "family": "P",
+  "length": 2
+ },
+ {
+  "id": "p_map_at",
+  "family": "P",
+  "length": 2
+ },
+ {
+  "id": "p_map_90",
+  "family": "P",
+  "length": 2
+ },
+ {
+  "id": "p_map_180",
+  "family": "P",
+  "length": 2
+ },
+ {
+  "id": "p_map_270",
+  "family": "P",
+  "length": 2
+ },
+ {
+  "id": "p_self",
+  "family": "P",
+  "length": 2
+ },
+ {
+  "id": "p_stamp",
+  "family": "P",
+  "length": 2
+ },
+ {
+  "id": "p_compress",
+  "family": "P",
+  "length": 2
+ },
+ {
+  "id": "p_empty",
+  "family": "P",
+  "length": 2
+ },
+ {
+  "id": "p_crop_zoom",
+  "family": "P",
+  "length": 2
+ },
+ {
+  "id": "p_crop_tile",
+  "family": "P",
+  "length": 2
+ }
+]

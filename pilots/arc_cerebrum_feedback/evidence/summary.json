@@ -1,0 +1,529 @@
+{
+  "2": {
+    "D_disagreements": {
+      "fit": 0,
+      "joint": 0,
+      "top": 0,
+      "two": 0
+    },
+    "F": {
+      "D_fit": 69,
+      "D_joint": 56,
+      "D_top": 57,
+      "D_two": 57,
+      "attempts": 117991,
+      "first_round_hit": 1,
+      "fit": 76,
+      "joint": 58,
+      "rounds": {
+        "median": 10,
+        "n": 264,
+        "p95": 271,
+        "total": 19915
+      },
+      "top": 58,
+      "two": 58,
+      "vs_D": {
+        "fit": {
+          "both": 69,
+          "gain": 7,
+          "gains": [
+            "d90796e8",
+            "b7256dcd",
+            "ba97ae07",
+            "fc754716",
+            "60b61512",
+            "c7d4e6ad",
+            "cd3c21df"
+          ],
+          "loss": 0,
+          "losses": [],
+          "neither": 317,
+          "points": 1.78117
+        },
+        "joint": {
+          "both": 56,
+          "gain": 2,
+          "gains": [
+            "d90796e8",
+            "cd3c21df"
+          ],
+          "loss": 0,
+          "losses": [],
+          "neither": 335,
+          "points": 0.50891
+        },
+        "top": {
+          "both": 57,
+          "gain": 1,
+          "gains": [
+            "d90796e8"
+          ],
+          "loss": 0,
+          "losses": [],
+          "neither": 335,
+          "points": 0.25445
+        },
+        "two": {
+          "both": 57,
+          "gain": 1,
+          "gains": [
+            "d90796e8"
+          ],
+          "loss": 0,
+          "losses": [],
+          "neither": 335,
+          "points": 0.25445
+        }
+      }
+    },
+    "R": {
+      "D_fit": 69,
+      "D_joint": 56,
+      "D_top": 57,
+      "D_two": 57,
+      "attempts": 144093,
+      "first_round_hit": 0,
+      "fit": 79,
+      "joint": 59,
+      "rounds": {
+        "median": 14,
+        "n": 278,
+        "p95": 236,
+        "total": 20554
+      },
+      "top": 59,
+      "two": 59,
+      "vs_D": {
+        "fit": {
+          "both": 69,
+          "gain": 10,
+          "gains": [
+            "d90796e8",
+            "b7256dcd",
+            "ea32f347",
+            "ba97ae07",
+            "fc754716",
+            "60b61512",
+            "6ecd11f4",
+            "c7d4e6ad",
+            "c0f76784",
+            "cd3c21df"
+          ],
+          "loss": 0,
+          "losses": [],
+          "neither": 314,
+          "points": 2.54453
+        },
+        "joint": {
+          "both": 56,
+          "gain": 3,
+          "gains": [
+            "d90796e8",
+            "c0f76784",
+            "cd3c21df"
+          ],
+          "loss": 0,
+          "losses": [],
+          "neither": 334,
+          "points": 0.76336
+        },
+        "top": {
+          "both": 57,
+          "gain": 2,
+          "gains": [
+            "d90796e8",
+            "c0f76784"
+          ],
+          "loss": 0,
+          "losses": [],
+          "neither": 334,
+          "points": 0.50891
+        },
+        "two": {
+          "both": 57,
+          "gain": 2,
+          "gains": [
+            "d90796e8",
+            "c0f76784"
+          ],
+          "loss": 0,
+          "losses": [],
+          "neither": 334,
+          "points": 0.50891
+        }
+      }
+    },
+    "R-F": {
+      "fit": {
+        "both": 76,
+        "gain": 3,
+        "gains": [
+          "ea32f347",
+          "6ecd11f4",
+          "c0f76784"
+        ],
+        "loss": 0,
+        "losses": [],
+        "neither": 314,
+        "points": 0.76336
+      },
+      "joint": {
+        "both": 58,
+        "ci95": [
+          0.0,
+          0.76336
+        ],
+        "gain": 1,
+        "gains": [
+          "c0f76784"
+        ],
+        "loss": 0,
+        "losses": [],
+        "neither": 334,
+        "points": 0.25445
+      },
+      "top": {
+        "both": 58,
+        "gain": 1,
+        "gains": [
+          "c0f76784"
+        ],
+        "loss": 0,
+        "losses": [],
+        "neither": 334,
+        "points": 0.25445
+      },
+      "two": {
+        "both": 58,
+        "gain": 1,
+        "gains": [
+          "c0f76784"
+        ],
+        "loss": 0,
+        "losses": [],
+        "neither": 334,
+        "points": 0.25445
+      }
+    },
+    "submitted_differences": 6
+  },
+  "5": {
+    "D_disagreements": {
+      "fit": 0,
+      "joint": 0,
+      "top": 0,
+      "two": 0
+    },
+    "F": {
+      "D_fit": 69,
+      "D_joint": 56,
+      "D_top": 57,
+      "D_two": 57,
+      "attempts": 371077,
+      "cost": {
+        "base_ns": {
+          "median": 455163362,
+          "n": 393,
+          "p95": 1666270600,
+          "total": 240051639237
+        },
+        "cpu_ns": {
+          "median": 5000961411,
+          "n": 393,
+          "p95": 5010126158,
+          "total": 1601283498258
+        },
+        "peak": {
+          "median": 12197888,
+          "n": 393,
+          "p95": 14209024,
+          "total": 4835483648
+        },
+        "wall_ns": {
+          "median": 5029596580,
+          "n": 393,
+          "p95": 5055600821,
+          "total": 1612263013070
+        }
+      },
+      "first": {
+        "AB": 308
+      },
+      "first_round_hit": 1,
+      "fit": 80,
+      "joint": 59,
+      "overshoot": 1041190274,
+      "reset": {
+        "D_raw_fit": 69,
+        "eligible": 11,
+        "entered": 324,
+        "hit": 12,
+        "matched": 3,
+        "stamped": 308
+      },
+      "rounds": {
+        "median": 26,
+        "n": 308,
+        "p95": 724,
+        "total": 57821
+      },
+      "stop": {
+        "complete": 81,
+        "cpu": 312
+      },
+      "top": 59,
+      "two": 59,
+      "vs_D": {
+        "fit": {
+          "both": 69,
+          "gain": 11,
+          "gains": [
+            "3618c87e",
+            "d90796e8",
+            "b7256dcd",
+            "ba97ae07",
+            "db3e9e38",
+            "782b5218",
+            "351d6448",
+            "fc754716",
+            "60b61512",
+            "c7d4e6ad",
+            "cd3c21df"
+          ],
+          "loss": 0,
+          "losses": [],
+          "neither": 313,
+          "points": 2.79898
+        },
+        "joint": {
+          "both": 56,
+          "gain": 3,
+          "gains": [
+            "3618c87e",
+            "d90796e8",
+            "cd3c21df"
+          ],
+          "loss": 0,
+          "losses": [],
+          "neither": 334,
+          "points": 0.76336
+        },
+        "top": {
+          "both": 57,
+          "gain": 2,
+          "gains": [
+            "3618c87e",
+            "d90796e8"
+          ],
+          "loss": 0,
+          "losses": [],
+          "neither": 334,
+          "points": 0.50891
+        },
+        "two": {
+          "both": 57,
+          "gain": 2,
+          "gains": [
+            "3618c87e",
+            "d90796e8"
+          ],
+          "loss": 0,
+          "losses": [],
+          "neither": 334,
+          "points": 0.50891
+        }
+      }
+    },
+    "R": {
+      "D_fit": 69,
+      "D_joint": 56,
+      "D_top": 57,
+      "D_two": 57,
+      "attempts": 395503,
+      "cost": {
+        "base_ns": {
+          "median": 455731082,
+          "n": 393,
+          "p95": 1632734583,
+          "total": 240242421447
+        },
+        "cpu_ns": {
+          "median": 5000939516,
+          "n": 393,
+          "p95": 5010001436,
+          "total": 1596206470831
+        },
+        "peak": {
+          "median": 12197888,
+          "n": 393,
+          "p95": 14209024,
+          "total": 4838498304
+        },
+        "wall_ns": {
+          "median": 5029238071,
+          "n": 393,
+          "p95": 5057858023,
+          "total": 1607415263134
+        }
+      },
+      "first": {
+        "A": 80,
+        "B": 48,
+        "BC": 3,
+        "C": 1,
+        "D": 87,
+        "H3": 9,
+        "H4": 42,
+        "W3": 4,
+        "W4": 39
+      },
+      "first_round_hit": 0,
+      "fit": 82,
+      "joint": 60,
+      "overshoot": 993912507,
+      "reset": {
+        "D_raw_fit": 69,
+        "eligible": 13,
+        "entered": 324,
+        "hit": 13,
+        "matched": 4,
+        "stamped": 313
+      },
+      "rounds": {
+        "median": 31,
+        "n": 313,
+        "p95": 686,
+        "total": 57070
+      },
+      "stop": {
+        "complete": 82,
+        "cpu": 311
+      },
+      "top": 60,
+      "two": 60,
+      "vs_D": {
+        "fit": {
+          "both": 69,
+          "gain": 13,
+          "gains": [
+            "3618c87e",
+            "d90796e8",
+            "b7256dcd",
+            "ea32f347",
+            "ba97ae07",
+            "93b4f4b3",
+            "351d6448",
+            "fc754716",
+            "60b61512",
+            "6ecd11f4",
+            "c7d4e6ad",
+            "c0f76784",
+            "cd3c21df"
+          ],
+          "loss": 0,
+          "losses": [],
+          "neither": 311,
+          "points": 3.30789
+        },
+        "joint": {
+          "both": 56,
+          "gain": 4,
+          "gains": [
+            "3618c87e",
+            "d90796e8",
+            "c0f76784",
+            "cd3c21df"
+          ],
+          "loss": 0,
+          "losses": [],
+          "neither": 333,
+          "points": 1.01781
+        },
+        "top": {
+          "both": 57,
+          "gain": 3,
+          "gains": [
+            "3618c87e",
+            "d90796e8",
+            "c0f76784"
+          ],
+          "loss": 0,
+          "losses": [],
+          "neither": 333,
+          "points": 0.76336
+        },
+        "two": {
+          "both": 57,
+          "gain": 3,
+          "gains": [
+            "3618c87e",
+            "d90796e8",
+            "c0f76784"
+          ],
+          "loss": 0,
+          "losses": [],
+          "neither": 333,
+          "points": 0.76336
+        }
+      }
+    },
+    "R-F": {
+      "fit": {
+        "both": 78,
+        "gain": 4,
+        "gains": [
+          "ea32f347",
+          "93b4f4b3",
+          "6ecd11f4",
+          "c0f76784"
+        ],
+        "loss": 2,
+        "losses": [
+          "db3e9e38",
+          "782b5218"
+        ],
+        "neither": 309,
+        "points": 0.50891
+      },
+      "joint": {
+        "both": 59,
+        "ci95": [
+          0.0,
+          0.76336
+        ],
+        "gain": 1,
+        "gains": [
+          "c0f76784"
+        ],
+        "loss": 0,
+        "losses": [],
+        "neither": 333,
+        "points": 0.25445
+      },
+      "top": {
+        "both": 59,
+        "gain": 1,
+        "gains": [
+          "c0f76784"
+        ],
+        "loss": 0,
+        "losses": [],
+        "neither": 333,
+        "points": 0.25445
+      },
+      "two": {
+        "both": 59,
+        "gain": 1,
+        "gains": [
+          "c0f76784"
+        ],
+        "loss": 0,
+        "losses": [],
+        "neither": 333,
+        "points": 0.25445
+      }
+    },
+    "submitted_differences": 10
+  }
+}
