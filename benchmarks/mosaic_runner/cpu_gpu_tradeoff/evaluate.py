@@ -11,8 +11,14 @@ import numpy as np
 
 from scheduler import Dispatch
 from workload import FREEZE, HERE, UPSTREAM, fit, load_inputs, materialize, split
+from replay import MIB
 
 ARMS = ('reference', 'guarded')
+MEMORY_BUDGETS = (
+    ('host_bytes', 'host_mib', 'RAM รวมสูงสุด'),
+    ('vram_bytes', 'vram_mib', 'VRAM สูงสุด'),
+    ('staged_bytes', 'staging_mib', 'RAM พักข้อมูล GPU สูงสุด'),
+)
 
 
 def summarize(runs, thresholds):
@@ -39,6 +45,10 @@ def summarize(runs, thresholds):
     }
 
 
+def memory_overage(peak_bytes, limit_mib):
+    return max(0, peak_bytes - limit_mib * MIB)
+
+
 def compare(episode_runs, freeze):
     limits = freeze['thresholds']
     budgets = freeze['service']
@@ -55,10 +65,9 @@ def compare(episode_runs, freeze):
         }
         checks = {
             'simulation_completed_without_leaks': all(row['guarded']['released'] for row in blocks),
-            'memory_budgets': (
-                guarded['peaks'].get('host_bytes', 0) <= budgets['host_mib'] * 1024**2
-                and guarded['peaks'].get('vram_bytes', 0) <= budgets['vram_mib'] * 1024**2
-                and guarded['peaks'].get('staged_bytes', 0) <= budgets['staging_mib'] * 1024**2
+            'memory_budgets': not any(
+                memory_overage(guarded['peaks'].get(peak_key, 0), budgets[budget_key])
+                for peak_key, budget_key, _ in MEMORY_BUDGETS
             ),
             'cpu_deadline': guarded['cpu_deadline_misses'] == 0,
             'cpu_p95': differences['cpu_p95_change'] <= limits['max_cpu_p95_increase_seconds'],
@@ -89,7 +98,7 @@ def compare(episode_runs, freeze):
     return {'decision': 'PASS' if passed else 'FAIL', 'nominal': nominal, 'fault': fault}
 
 
-def render(result):
+def render(result, budgets):
     lines = [
         '# ANS · ผลตามเกณฑ์ CPU/GPU ที่ประกาศล่วงหน้า', '',
         f"**{result['decision']} ในแบบจำลอง** · เกณฑ์ `{result['protocol_commit']}` · "
@@ -115,11 +124,16 @@ def render(result):
         for key, metric, check, digits in rows:
             status = 'ผ่าน' if data['checks'][check] else 'ไม่ผ่าน'
             lines.append(f"| {label} | {metric} | {left[key]:.{digits}f} | {right[key]:.{digits}f} | {status} |")
-        memory = 'ผ่าน' if data['checks']['memory_budgets'] else 'ไม่ผ่าน'
-        lines.append(
-            f"| {label} | RAM พักข้อมูล GPU สูงสุด MiB | {left['peaks'].get('staged_bytes',0)/1024**2:.2f} | "
-            f"{right['peaks'].get('staged_bytes',0)/1024**2:.2f} | {memory} |"
-        )
+        for peak_key, budget_key, metric in MEMORY_BUDGETS:
+            limit_mib = budgets[budget_key]
+            reference_peak = left['peaks'].get(peak_key, 0)
+            candidate_peak = right['peaks'].get(peak_key, 0)
+            overage = memory_overage(candidate_peak, limit_mib)
+            status = f'ไม่ผ่าน (+{overage:,} ไบต์)' if overage else 'ผ่าน'
+            lines.append(
+                f'| {label} | {metric} (MiB, เพดาน {limit_mib:g}) | '
+                f'{reference_peak / MIB:.2f} | {candidate_peak / MIB:.2f} | {status} |'
+            )
     fault = result['fault']
     lines.extend([
         '',
@@ -165,7 +179,7 @@ def main():
                    episodes=runs)
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / 'result.json').write_text(json.dumps(outcome, indent=2, allow_nan=False) + '\n')
-    report = render(outcome)
+    report = render(outcome, service)
     (args.output / 'report.md').write_text(report)
     print(report)
 
